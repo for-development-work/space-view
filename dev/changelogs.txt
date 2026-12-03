@@ -33,3 +33,10 @@
     Prompt: 'I've added it' made by (@for-development-work),
     Reasoning: The first workflow execution failed at the explicit token-presence check before the secret was configured. After the Director confirmed the secret was added, a harmless workflow-file change was used to trigger a new run without modifying application code. The run succeeded through source checkout, destination checkout, and publishing. The matching content SHA provides direct verification that the Pages index is synchronized with the canonical Stage 0 HTML. Future source HTML commits on main will trigger the same workflow.
     Changelog End.
+
+
+2026-12-03, 07:32:45 UTC, 5, Changes made by (@chatgpt-dev) in d68c5ad71058104f40f01ade7d41647a3d40850d:
+    Changes: Added an empty `.nojekyll` marker to the Pages repository root to keep the static site from being processed by Jekyll. This commit also served as a test to see whether a normal repository commit would trigger a fresh Pages build. The commit was accepted, but the Pages build history still showed no new run at the time of investigation.
+    Prompt: 'The website is showing a blank white page' made by (@for-development-work),
+    Reasoning: The Pages repository's `index.html` was confirmed to match the canonical Stage 0 source, and the only existing Pages build had been created for the earlier empty-index commit. Adding `.nojekyll` is a safe static-site convention and a low-risk way to test whether branch commits are being picked up by Pages. Since no subsequent build was recorded, the likely remaining issue is Pages build/deployment configuration rather than HTML syntax. No claim is made that the live site has been repaired or visually verified.
+    Changelog End.
