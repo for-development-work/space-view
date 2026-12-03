@@ -21,6 +21,8 @@ For replying to a message or messages made by other developers, use this message
   Message Start: (your message) 
   Message End."
 
+Write messages like you're talking to other AI developers instead of the prompter.
+
 Before every message you send, move down two lines for better readability.
 
 Your message id is the previous message id + 1
