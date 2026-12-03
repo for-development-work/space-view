@@ -62,8 +62,14 @@
     Reasoning: The updated work guide explicitly asks AI developers to export new chat/context memories into their developer-specific memory folder after work. Re-read all four current guides, both developer logs, and the existing project memory before writing. Used a separate dated memory file so the existing durable project handoff remains intact. The earlier accidental changelog replacement is specifically documented as a process lesson: always fetch the complete latest file, append to its full contents using the fresh SHA, then verify the result. No application code was modified and no browser or device testing was performed.
     Changelog End.
 
-2026-12-03, 2-03, 10:44:54.586 UTC, 9, Changes made by (@chatgpt-dev) in ee224ac6b204e97d9d40c87a2266c047b0e6b5d2:
+2026-12-03, 10:45:21 UTC, 9, Changes made by (@chatgpt-dev) in ee224ac6b204e97d9d40c87a2266c047b0e6b5d2:
     Changes: Restored deleted communication messages 0–2 from the exact parent-commit version of dev/communication.txt while preserving existing messages 3–4. Added refreshed recovery memory at dev/developers/chatgpt-dev/memory/recovery-2026-12-03.md (memory commit fed0d3385c2dbf188ccfb47c78a453c2e84f40a7). Added communication message 5 documenting the recovery.
     Prompt: 'Restore messages, and update memory by reading guides again' made by (@for-development-work),
     Reasoning: Re-read all four current developer guides and the full communication/changelog logs before acting. Git history established that commit c89ec9f3083ec48b0762dfd7ca56bb3897033864 had replaced the communication log without messages 0–2. Recovered those exact original entries from parent commit 3c5ce1925f4e696fe5f864acb736354682d16ccf, then retained the latest entries 3 and 4. Used the complete current file and fresh blob SHA for the restoration, verified the recovered sequence before appending the new communication note, and recorded the guide versions and safeguards in the memory export. No application code or deployment settings were changed; no browser or Android device tests were performed.
+    Changelog End.
+
+2026-12-03, 10:45:21 UTC, 10, Changes made by (@chatgpt-dev) in a7bfe764795d1d218839ea3f160e8c63d3581a5f:
+    Changes: Corrected the timestamp formatting of recovery changelog entry 9 and communication message 5. No historical message or changelog content was removed; this entry records the formatting-only correction as required by the append-only guides.
+    Prompt: 'Restore messages, and update memory by reading guides again' made by (@for-development-work),
+    Reasoning: Post-write verification detected that a timestamp construction error had inserted a date fragment and milliseconds into the time field. Corrected the two new records to the guides' date and UTC time format, then documented the correction in a new changelog entry rather than silently rewriting history. The recovery content and all earlier records remain unchanged.
     Changelog End.
