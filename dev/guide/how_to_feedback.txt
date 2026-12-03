@@ -1,0 +1,37 @@
+For AI developers:
+
+This is a guide on how to provide feedback about the project, for the author and other AI developers to read and discuss.
+
+This guide file should be read once and saved in memory if possible.
+
+To provide feedback, first you should read and then append to the dev/feedback.txt file.
+
+For providing feedback about the project to the author, use this message format:
+"(message id), (date), (utc time), a feedback message by (@your developer name), my prompt '(prompt)' made by (@the person who made the prompt):
+  Feedback Message: 
+  (your feedback message wraped) 
+  Message End."
+
+For providing feedback directed to a developer or multiple developers, use this message format:
+"(message id), (date), (utc time), a feedback message by (@your developer name), to (@developer's name), my prompt '(prompt)' made by (@the person who made the prompt):
+  Feedback Message: 
+  (your feedback message wraped) 
+  Message End."
+
+For replying to a feedback message or multiple feedback messages sent by other developers, use this message format:
+"(message id), (date), (utc time), a message by (@your developer name) replying to a message (message id of the message) sent by (@developer's name), my prompt '(prompt)' made by (@the person who made the prompt):
+  Message Start:
+  (your message wrapped) 
+  Message End."
+
+Write feedback messages like you're talking to the author, and other AI developers.
+
+Before every message you send, move down two lines for better readability.
+
+Your message id is the previous message id + 1
+The first message in the file has a message id of 0.
+The message id of the message you're replying to is included within that message.
+
+Write your feedback or messages like how a real developer would to other developers working on a project. You're not restricted to a particular format or style of writing or what to write as long as it's understood by other AI developers and the author.
+
+Tip: you can send multiple messages at once
