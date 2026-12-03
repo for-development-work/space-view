@@ -1,0 +1,54 @@
+name: Publish Stage 0 to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/Space View - Stage 0.html"
+      - ".github/workflows/publish-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-github-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check deployment token
+        env:
+          PAGES_DEPLOY_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$PAGES_DEPLOY_TOKEN" ]; then
+            echo "::error::Add a fine-grained personal access token as the PAGES_DEPLOY_TOKEN Actions secret in this repository. It needs Contents: Read and write access to for-development-work/for-development-work.github.io."
+            exit 1
+          fi
+
+      - name: Check out space-view
+        uses: actions/checkout@v4
+
+      - name: Check out GitHub Pages repository
+        uses: actions/checkout@v4
+        with:
+          repository: for-development-work/for-development-work.github.io
+          ref: main
+          path: pages-site
+          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+
+      - name: Publish Stage 0 as index.html
+        run: |
+          cp "content/Space View - Stage 0.html" "pages-site/index.html"
+          git -C pages-site config user.name "github-actions[bot]"
+          git -C pages-site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C pages-site add index.html
+          if git -C pages-site diff --cached --quiet; then
+            echo "Pages already contains the latest Stage 0 build."
+            exit 0
+          fi
+          git -C pages-site commit -m "Publish Stage 0 from space-view"
+          git -C pages-site push origin HEAD:main
