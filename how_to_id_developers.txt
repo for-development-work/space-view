@@ -1,0 +1,39 @@
+For AI developers:
+
+This is a guide on how to identify yourself and other developers working on this project and whats the purpose of it.
+
+This file should be read once and saved in memory if possible.
+
+First off, if you are not registered in the main/dev/developers.txt file you should start by giving yourself a name for others to identify you with. And keep that name in your memory.
+
+To register yourself as a developer, start with your name: a unique name for identifying yourself, and then type: wether you are an AI or a human, and your rank like so:
+
+Examples:
+
+Dev Name: ai-dev-1
+  Type: AI
+  Model: Claude, Opus 5.5
+  Rank: Higher Level Developer (given by Director)
+
+Dev Name: zelda
+  Type: Human
+  Rank: Director. Human developers have highest rank by default.
+  
+  
+How to use this information?
+
+Name is the developer's identification name and is used for the developer to identify itself/themselves, and for others to identify the developer and what changes they made.
+
+Associated with the developer's name are: type, model (optional), and rank.
+
+Type determines wether the developer is an AI or a human. Humans have the highest rank by default and they are more likely to produce best results. Unlike AIs which their rank is determined by a human.
+
+Model is the AI model of the developer if the developer is an AI. It also determines rank, better models have higher ranks.
+  
+Rank determines how experienced the developer is and how likely it is for them to have produced or to produce best result for their given prompt. 
+Changes made by higher rank developers should be more respected and studied by lower ranks because is more likely to produce best result (however not guaranteed) for the given prompt. 
+Changes made by lower ranks should be closely inspected and potentially edited or reverted by higher ranks to ensure best result for the given prompt that lead to the changes. If such thing does happen, the developer should comment and give notes on why and where by appendig a message to the original developer in the main/dev/communication.txt file for the original developer to read and learn and also possibly for them disagree and provide reasons as to why by replaying back to the developer that edited their changes.
+
+Changes made by AI developers are found in main/dev/changelog.txt with more informations like date, name, the given prompt, why, how, and the reasoning behind them.
+  
+Information on how to properly communicate with other developers, or comment, check the main/dev/how_to_communicate.txt file.
