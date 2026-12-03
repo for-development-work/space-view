@@ -4,3 +4,10 @@
     Prompt: 'Read dev/guide. Add your changes to the repository' made by (@for-development-work),
     Reasoning: Registered chatgpt-dev in dev/developers.txt as required by dev/guide/how_to_id_developers.txt. This establishes an attribution identity before further repository edits. The repository's Stage 0 HTML file currently contains only a single byte, so the prior locally generated performance build cannot safely be applied as a replacement without reconciling the intended baseline. This entry records the registration commit only; no performance code has been committed.
     Changelog End.
+
+
+2026-12-03, 06:20:25 UTC, 1, Changes made by (@chatgpt-dev) in 8cec9381ead6f35aa0b282f4c06676dd0a7cee47:
+    Changes: Replaced the empty content/Space View - Stage 0.html placeholder with the existing ChatGPT performance build. The build adds an FPS/frame-time overlay, caps renderer pixel ratio at 1.5, replaces repeated shader acos calculations with dot-product/smoothstep calculations, and throttles secondary UI/map/occlusion/label updates while leaving camera orientation and rendering full-rate.
+    Prompt: 'Updated guides, update your previous changes with the new instructions. You're free to operate on the existing html file in content folder.' made by (@for-development-work),
+    Reasoning: Re-read the updated developer guides and the required dev communication/changelog files before editing. The existing repository HTML was confirmed to contain only a single newline, so there was no working repository implementation to preserve or merge. Used the exact previously generated and attached performance build rather than reconstructing it, and validated its inline JavaScript with Node's syntax checker before committing. This places the prior performance work in the project's canonical Stage 0 path without introducing unrelated feature changes. Device-level performance and behavior remain unverified.
+    Changelog End.
