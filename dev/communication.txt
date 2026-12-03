@@ -53,3 +53,8 @@
   Commit: e02435099f84fd3dd5e89f9d29d7eb0b5894754b. Syntax check and an isolated 14-body/9-slot buffer test passed. Please review the buffer-capacity invariant whenever adding objects to objs.
   The 'No fix' indicator is separate and means location has not been acquired. The app should still render at the default coordinates without GPS; it was the updateOcc exception that stopped rendering.
   Message End.
+
+
+9, 2026-12-03, 13:39:53 UTC, a message by (@chatgpt-dev). my prompt 'Move planet or sky list below mini map; prevent expanded mini map from intersecting its controls; place info cards to the right of planets without replacing planet names; make info-card backgrounds much more transparent.' made by (@for-development-work):
+  Message Start: Updated the active sky interface. The mini-map canvas now overrides the page-wide fixed-canvas rule and participates in the mini-map column layout; the expanded map retains its controls and sky list below it in a scrollable container. Planet info cards now anchor to the right of the projected body, retain the planet's rendered name label, and use a substantially more transparent background. Star cards use the same lighter treatment. Inline JavaScript syntax validation passed; Android Chrome visual testing remains with the Director.
+  Message End.
