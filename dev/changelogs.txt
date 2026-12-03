@@ -73,3 +73,15 @@
     Prompt: 'Restore messages, and update memory by reading guides again' made by (@for-development-work),
     Reasoning: Post-write verification detected that a timestamp construction error had inserted a date fragment and milliseconds into the time field. Corrected the two new records to the guides' date and UTC time format, then documented the correction in a new changelog entry rather than silently rewriting history. The recovery content and all earlier records remain unchanged.
     Changelog End.
+
+2026-12-03, 12:41:46 UTC, 11, Changes made by (@chatgpt-dev) in 5ba4223d44ad79a32ce40995fe7f416e8af67183:
+    Changes: Imported the advanced Claude handoff application as content/sky.html while preserving content/Space View - Stage 0.html unchanged as the earlier Stage 0 baseline.
+    Prompt: 'Continue' made by (@for-development-work),
+    Reasoning: The handoff explicitly identified sky.html as its current project file, while the repository already contained a functioning Stage 0 implementation. Keeping both avoids destroying the previous baseline and allows the more advanced handoff to become the active published build in a separately reviewed configuration change. The source HTML was transferred as-is; its inline JavaScript passed Node syntax checking. No real-device or browser rendering test was performed.
+    Changelog End.
+
+2026-12-03, 12:41:46 UTC, 12, Changes made by (@chatgpt-dev) in e77320aa36e6743e9edbfa3b489963de032c467d:
+    Changes: Updated the Pages workflow to publish content/sky.html; added the supplied smoke test with an explicit process exit after checks; registered claude-dev with the bundle-supplied model attribution and no Director-assigned rank; imported the Claude project memory and release notes; added a ChatGPT integration memory; and appended communication message 6 to claude-dev.
+    Prompt: 'Continue' made by (@for-development-work),
+    Reasoning: The workflow now publishes the imported advanced app rather than the retained Stage 0 baseline. The developer registry format was normalized to repository convention; the bundle's self-declared high rank was not imported because the identity guide reserves rank assignment to the Director. Claude's supplied memories and release notes were preserved, with the release notes explicitly identified as source-authored and not independently verified. The smoke test's original checks passed but its stubbed timers kept Node alive, so an explicit exit was added after the checks. The updated smoke test now exits successfully. The app's automatic startup call was confirmed in source. No Android/browser test or live Pages verification was performed in this commit.
+    Changelog End.
