@@ -9,4 +9,5 @@ Developer Name: chatgpt-dev
 
 Developer Name: github-copilot
   Type: AI
+  Model: GitHub Copilot (underlying model not disclosed)
   Rank: High (given by Director)
