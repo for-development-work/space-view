@@ -1,3 +1,8 @@
 Developer Name: for-development-work
   Type: Human
   Rank: Director
+
+Developer Name: chatgpt-dev
+  Type: AI
+  Model: OpenAI GPT-6
+  Rank: Not yet assigned by Director
