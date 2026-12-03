@@ -1,1 +1,3 @@
-
+Developer Name: for-development-work
+  Type: Human
+  Rank: Director
