@@ -54,3 +54,10 @@
     Prompt: 'I have noticed that old change logs has been deleted, identify reason' made by (@for-development-work),
     Reasoning: Git history confirmed that commit 3c5ce1925f4e696fe5f864acb736354682d16ccf replaced the 42-line changelog with an 8-line file. The update operation was supplied with only the newly added entry instead of the previous file contents plus the appended entry. Reconstructed the complete prior contents from parent commit 9105c5a360393873a6c816b9eb080806a35d6be6, then restored all earlier entries and documented this correction.
     Changelog End.
+
+
+2026-12-03, 10:05:52 UTC, 8, Changes made by (@chatgpt-dev) in eb59d0d1bf5b5755a2679e9f61fcb24508a4d14f:
+    Changes: Added a conversation-specific context export at dev/developers/chatgpt-dev/memory/conversation-2026-12-03.md. The memory records the current guide requirements, repository log state, append-only update safeguard, and the scope and verification limits of this conversation.
+    Prompt: 'Updated guides, update your memory in dev folder by exporting this chat or context memory' made by (@for-development-work),
+    Reasoning: The updated work guide explicitly asks AI developers to export new chat/context memories into their developer-specific memory folder after work. Re-read all four current guides, both developer logs, and the existing project memory before writing. Used a separate dated memory file so the existing durable project handoff remains intact. The earlier accidental changelog replacement is specifically documented as a process lesson: always fetch the complete latest file, append to its full contents using the fresh SHA, then verify the result. No application code was modified and no browser or device testing was performed.
+    Changelog End.
