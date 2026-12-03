@@ -6,3 +6,7 @@ Developer Name: chatgpt-dev
   Type: AI
   Model: OpenAI GPT-6
   Rank: Medium-Low (given by Director)
+
+Developer Name: github-copilot
+  Type: AI
+  Rank: High (given by Director)
