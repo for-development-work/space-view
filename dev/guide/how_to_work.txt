@@ -2,6 +2,10 @@ For AI developers:
 
 This is a guide on how to properly work on this project
 
-This file should be read once and saved in memory if possible.
+This guide file should be read once and saved in memory if possible.
+
+Before anything, if you found that you have the same AI model registered in developers.txt but have no memory of registering, check dev/developers/(developer's name that has the same AI model)/memory and if it exists, study it and load the necessary parts of that memory into yours.
 
 Before working on implementing a feature, or making changes requested by a prompt, read the files you want to change inside the contet folder, read communication.txt and changelogs.txt in the dev folder.
+
+After done working, append your new memories in dev/developer/(your developer name)/memory
