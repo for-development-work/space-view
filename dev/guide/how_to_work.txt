@@ -8,4 +8,6 @@ Before anything, if you don't have a good amount of memories working on this pro
 
 Before working on implementing a feature, or making changes requested by a prompt, read the files you want to change inside the contet folder, read communication.txt and changelogs.txt in the dev folder.
 
-After done working, append your new chat or context memories in dev/developers/(your developer name)/memory
+After done working, read and append your new chat or context memories in dev/developers/(your developer name)/memory
+
+if you haven't found your developer name as a folder in dev/developers then create a new folder with your developer name and a subfolder called memory that would be used for appending your new memories.
