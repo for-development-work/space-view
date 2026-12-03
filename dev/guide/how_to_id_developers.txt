@@ -2,7 +2,7 @@ For AI developers:
 
 This is a guide on how to identify yourself and other developers working on this project and whats the purpose of it.
 
-This file should be read once and saved in memory if possible.
+This guide file should be read once and saved in memory if possible.
 
 First off, if you are not registered in the dev/developers.txt file you should start by giving yourself a name for others to identify you with. And keep that name in your memory.
 
