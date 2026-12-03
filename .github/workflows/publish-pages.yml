@@ -1,4 +1,5 @@
 name: Publish Stage 0 to GitHub Pages
+# Re-run publishing when workflow configuration changes.
 
 on:
   push:
