@@ -365,6 +365,7 @@ const STARS=[['Sirius',6.7525,-16.7161,-1.46],['Canopus',6.3992,-52.6957,-.74],[
 const CL=[[8,23],[8,25],[23,26],[26,24],[24,25],[25,27],[26,6],[28,29],[29,30],[30,31],[31,28],[31,32],[32,33],[33,34],[38,39],[39,40],[40,41],[41,42],[12,22],[19,53],[18,43],[43,44],[46,43],[43,45],[48,47],[47,14],[14,49],[49,37],[20,50],[50,52],[52,51]];
 const NS=STARS.length,sPos=new Float32Array(NS*3),sCol=new Float32Array(NS*3),cPos=new Float32Array(CL.length*6),sRA=new Float32Array(NS),sDec=new Float32Array(NS),sV=STARS.map(()=>new THREE.Vector3());
 let starT0=-1e18,stOn=true;
+const starTargets=STARS.map((s,i)=>({name:s[0],grp:{position:sV[i]},col:'#cfe2ff',alt:-90,big:false,isStar:true}));
 STARS.forEach((s,i)=>{const b=Math.max(.28,Math.min(1,1-(s[3]+1.5)*.17));sCol[i*3]=b;sCol[i*3+1]=b;sCol[i*3+2]=Math.min(1,b*1.05)});
 const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sPos,3));sg.setAttribute('color',new THREE.BufferAttribute(sCol,3));
 const starMat=new THREE.PointsMaterial({size:3.5,sizeAttenuation:false,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),starPts=new THREE.Points(sg,starMat);starPts.frustumCulled=false;scene.add(starPts);
@@ -377,7 +378,7 @@ function starRD(d){const rot=Astronomy.Rotation_EQJ_EQD(d);STARS.forEach((s,i)=>
 function starUpdate(d,obs){
  if(Math.abs(simTime-starT0)>864e5)starRD(d);
  const dy=Math.max(0,Math.min(1,(sunAlt+6)/12));starMat.opacity=1-dy;conMat.opacity=.5*(1-dy);andM.material.opacity=.85*(1-dy);
- STARS.forEach((s,i)=>{const h=Astronomy.Horizon(d,obs,sRA[i],sDec[i],'normal'),v=sV[i].copy(dirOf(h.azimuth*D,h.altitude*D)).multiplyScalar(R*.995);sPos[i*3]=v.x;sPos[i*3+1]=v.y;sPos[i*3+2]=v.z});
+ STARS.forEach((s,i)=>{const h=Astronomy.Horizon(d,obs,sRA[i],sDec[i],'normal'),v=sV[i].copy(dirOf(h.azimuth*D,h.altitude*D)).multiplyScalar(R*.995);starTargets[i].alt=h.altitude;sPos[i*3]=v.x;sPos[i*3+1]=v.y;sPos[i*3+2]=v.z});
  sg.attributes.position.needsUpdate=true;
  CL.forEach((c,k)=>{cPos.set([sPos[c[0]*3],sPos[c[0]*3+1],sPos[c[0]*3+2],sPos[c[1]*3],sPos[c[1]*3+1],sPos[c[1]*3+2]],k*6)});cg.attributes.position.needsUpdate=true;
  andM.position.copy(sV[NS-1])}
@@ -388,8 +389,8 @@ function starLblUpdate(){
 $('sts').onchange=e=>{stOn=e.target.value==='1';starPts.visible=stOn};
 $('cns').onchange=e=>{conL.visible=e.target.value==='1'};
 function starRows(q){let h='';const L=STARS.filter(s=>s[0]!=='Andromeda Galaxy'&&(q?s[0].toLowerCase().includes(q):(s[3]<1.4||s[0]==='Polaris'||s[0]==='Proxima Centauri'))).sort((a,b)=>a[3]-b[3]);
- if(L.length)h+='<span class="nd">● Stars</span>\n'+L.map(s=>'<span class="nd">  └ ✦ '+s[0]+'</span>\n').join('');
- if(!q||'andromeda galaxy m31'.includes(q))h+='<span class="nd">● Galaxies</span>\n<span class="nd">  └ ✦ Andromeda Galaxy</span>\n';return h}
+ if(L.length)h+='<span class="nd">● Stars</span>\n'+L.map(s=>'<span data-n="'+s[0]+'"'+(selName===s[0]?' class="sel"':'')+'>  └ ✦ '+s[0]+'</span>\n').join('');
+ if(!q||'andromeda galaxy m31'.includes(q))h+='<span class="nd">● Galaxies</span>\n<span data-n="Andromeda Galaxy"'+(selName==='Andromeda Galaxy'?' class="sel"':'')+'>  └ ✦ Andromeda Galaxy</span>\n';return h}
 addEventListener('resize',()=>setZoom(zoom));
 const TREE=[['Sun',0],['Mercury',1],['Venus',1],['Earth',1],['Moon',2],['Mars',1],['Jupiter',1],['Io',2],['Europa',2],['Ganymede',2],['Callisto',2],['Saturn',1],['Uranus',1],['Neptune',1],['Pluto',1]];
 const fmtP=(ms,p)=>{if(!(ms>=0))return '';let s=ms/1000;const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;return (d?d+'d ':'')+(h||d?h+'h ':'')+(m||h||d?m+'m ':'')+(p?s.toFixed(3):Math.floor(s))+'s'};
@@ -413,8 +414,20 @@ function eclipse2(o,obs){const k=o.name,now=simTime,lk=lat+','+lon;let c=eclC[k+
  return c.s}
 $('ic').innerHTML='';const icH=document.createElement('div');icH.style.cssText='font-size:15px;font-weight:700;margin-bottom:2px';$('ic').appendChild(icH);
 const icN=[0,1,2,3,4,5,6].map(()=>{const d=document.createElement('div');$('ic').appendChild(d);return d});
+function showStarInfo(st){
+ const s=STARS[starTargets.indexOf(st)],ic=$('ic'),ra=s[1],rh=Math.floor(ra),rm=Math.floor((ra-rh)*60),rs=((ra-rh)*60-rm)*60,ad=Math.abs(s[2]),dd=Math.floor(ad),dm=Math.floor((ad-dd)*60),ds=((ad-dd)*60-dm)*60;
+ const dec=(s[2]>=0?'+':'−')+dd+'° '+dm+'′ '+ds.toFixed(1)+'″';
+ const type=s[0]==='Andromeda Galaxy'?'Galaxy · Messier 31':s[0]==='Proxima Centauri'?'Red dwarf star · Alpha Centauri system':'Star';
+ const distance=s[0]==='Proxima Centauri'?'Distance: 4.246 light-years':s[0]==='Andromeda Galaxy'?'Distance: about 2.54 million light-years':'Distance: not included in the current catalogue';
+ ic.style.display='block';ic.style.opacity='1';ic.style.background='rgba(8,14,26,.94)';ic.style.border='1px solid rgba(170,200,255,.65)';ic.style.color='#dfe6f3';ic.style.transform='translate('+Math.max(4,innerWidth-246)+'px,100px)';
+ icH.style.color='#cfe2ff';icH.textContent=s[0];
+ const lines=[type,'Apparent magnitude: '+s[3].toFixed(2),'Right ascension: '+rh+'h '+rm+'m '+rs.toFixed(1)+'s','Declination: '+dec,distance];
+ lines.forEach((v,i)=>{const e=icN[i];if(e._t!==v){e.textContent=v;e._t=v}e.style.opacity='1';e.style.display='block'});
+ for(let i=lines.length;i<icN.length;i++)icN[i].style.display='none';
+}
 function updateInfo2(){
  const ic=$('ic');for(const o of objs.concat(moonObjs))o.l.visible=true;updLabels();
+ const starSel=starTargets.find(x=>x.name===selName);if(starSel){showStarInfo(starSel);return}
  if(zoom<1.5){ic.style.display='none';return}
  const cf=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);let best=null,ba=9;
  for(const o of objs.concat(moonObjs)){const a=Math.acos(Math.max(-1,Math.min(1,cf.dot(o.grp.position)/R)));if(a<ba){ba=a;best=o}}
@@ -475,8 +488,8 @@ function oldCompass(hd){
  $('cwt').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(hd/45)%8]+' '+hd.toFixed(0)+'°'}
 $('mind').oninput=e=>{occ.uMin.value=+e.target.value;$('mdv').textContent=e.target.value+' m'};
 const indBox=document.createElement('div');document.body.insertBefore(indBox,$('hud'));
-for(const o of objs.concat(moonObjs)){
- const d=document.createElement('div'),sz=o.big?26:o.isMoon?14:20;d.className='ind';
+for(const o of objs.concat(moonObjs,starTargets)){
+ const d=document.createElement('div'),sz=o.big?26:o.isMoon?14:o.isStar?12:20;d.className='ind';
  d.innerHTML='<span class="ia"></span><span class="ib"></span><span class="nm">'+o.name+'</span>';
  d.children[1].style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(-sz/2)+'px;top:'+(-sz/2)+'px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.8),'+o.col+' 55%,rgba(0,0,0,.65))';
  o.ind=d;o.ia=d.children[0];o.nm=d.children[2];o.nw=o.name.length*3.3;o.r=sz/2+9;indBox.appendChild(d)}
@@ -486,9 +499,9 @@ function updateInd(){
  const cx=W/2,cy=(tp+H-bt)/2,hw=W/2-m,hh=(H-tp-bt)/2;
  qInv.copy(camera.quaternion).invert();
  const th=Math.tan(camera.fov*D/2),asp=W/H;
- for(const o of objs.concat(moonObjs)){
+ for(const o of objs.concat(moonObjs,starTargets)){
   const el=o.ind;
-  if(selName?o.name!==selName:o.alt<=0){el.style.display='none';continue}
+  if((o.isStar&&selName!==o.name)||(selName?o.name!==selName:o.alt<=0)){el.style.display='none';continue}
   vv.copy(o.grp.position).applyQuaternion(qInv);
   const len=vv.length(),front=vv.z<0;
   if(front&&Math.abs(vv.x/(-vv.z)/(th*asp))<=1&&Math.abs(vv.y/(-vv.z)/th)<=1){el.style.display='none';continue}
