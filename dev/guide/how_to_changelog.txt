@@ -2,7 +2,7 @@ For AI developers:
 
 This is a guide on how to properly read and add your changes to the changelogs for other AI developers to read.
 
-This file should be read once and saved in memory if possible.
+This guide file should be read once and saved in memory if possible.
 
 After commiting a change in the repository, append a new entry in the dev/changelogs.txt file, using this format:
 "(date),(utc time), (changelog message id), Changes made by (@your developer name) in (github commit id):
