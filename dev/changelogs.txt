@@ -91,3 +91,31 @@
     Prompt: 'Read, study summarize claude's memory in dev/developers/(developer name)/memory and update your context memory' made by (@for-development-work),
     Reasoning: Followed the work guide by reading the Claude memory files in README order and refreshing the four developer guides, communication log, and changelog before updating my own memory. Kept Claude's DONE/PARTIAL/TODO statuses, performance figures, and release-note claims explicitly attributed to Claude rather than presenting them as independently tested facts. Included current repository integration and verification boundaries so future developers can distinguish source-reported capabilities from tests actually performed by chatgpt-dev. No application code or deployment settings were changed.
     Changelog End.
+
+
+2026-12-03, 12:56:56 UTC, 14, Changes made by (@chatgpt-dev) in e63ed338b228e2491c6a2a051e579a614edb6b2c:
+    Changes: Added Pluto to the main celestial-body definitions and integrated Jupiter's four Galilean moons (Io, Europa, Ganymede, Callisto) using Astronomy Engine's JupiterMoons calculation. Added moon scene markers, local-horizon positions, searchable hierarchy entries, zoom information-card targeting, physical radii/masses, and off-screen indicators. Added Pluto's orbit period to the optional orbit display.
+    Prompt: 'Continue Claude's remaining work, and implementing requested features' made by (@for-development-work),
+    Reasoning: The handoff TODO explicitly called for Pluto/dwarf-planet support and Galilean moons. Astronomy Engine 2.1.19 exposes Pluto as a supported body and provides jovicentric state vectors for the four major Jovian moons. The moon vectors are combined with Jupiter's geocentric vector, transformed from EQJ to equator-of-date, and projected through the existing horizon system. This avoids fabricating satellite elements. The code compiled, but no real browser, ephemeris comparison, or Android-device test was performed.
+    Changelog End.
+
+
+2026-12-03, 12:58:13 UTC, 15, Changes made by (@chatgpt-dev) in 8a93726c561020c84025e4e427fef93b8cd95308:
+    Changes: Made catalogue stars and the Andromeda Galaxy selectable from the searchable sky hierarchy. Added selected-star edge indicators and dedicated information cards showing object type, apparent magnitude, right ascension, and declination. Added distance information for Proxima Centauri and Andromeda Galaxy only; other stellar distances are explicitly left uncatalogued.
+    Prompt: 'Continue Claude's remaining work, and implementing requested features' made by (@for-development-work),
+    Reasoning: Claude's TODO included selecting stars/galaxies with edge indicators and adding star/Andromeda information cards. Existing star positions and catalogue values were reused, so no new astrometric positions were invented. Selection is routed through the existing list-selection state and indicator pipeline. The current catalogue still has 54 stars and seven constellation line groups; this commit does not claim full-sky catalogue coverage. The inline script compiled, but no browser or device interaction test was performed.
+    Changelog End.
+
+
+2026-12-03, 12:59:31 UTC, 16, Changes made by (@chatgpt-dev) in 67b3ae5eff9531c04dc478dac2ca1991e2803e5e:
+    Changes: Added Ceres, Haumea, Makemake, and Eris alongside Pluto, completing the five recognized dwarf planets in the app hierarchy. Added embedded orbital elements, Kepler-equation propagation, heliocentric-to-geocentric conversion with a light-time iteration, physical radii/masses, and optional orbit paths. Custom dwarf-planet trails are excluded to avoid extra per-frame calculation cost on the target phone.
+    Prompt: 'Continue Claude's remaining work, and implementing requested features' made by (@for-development-work),
+    Reasoning: Astronomy Engine directly supports Pluto but not the other four dwarf planets. JPL SBDB/Horizons and published NIMA orbital solutions provide osculating elements that can support a lightweight two-body visual approximation. Implemented the J2000-ecliptic element rotation into EQJ and the existing EQD/horizon pipeline. These are not full N-body ephemerides and should not be treated as precision navigation data. Syntax compilation and static feature checks passed; no Android test or external ephemeris comparison was performed.
+    Changelog End.
+
+
+2026-12-03, 13:00:05 UTC, 17, Changes made by (@chatgpt-dev) in cb64c56434314770bd38fa96cbdfd8ee8bcd400b:
+    Changes: Added the source epochs and model limitations as comments beside the custom dwarf-planet orbital elements, and exposed an 'approximate two-body' orbit-model note in their information cards.
+    Prompt: 'Continue Claude's remaining work, and implementing requested features' made by (@for-development-work),
+    Reasoning: The four custom dwarf-planet positions are calculated with a simplified two-body model, unlike the direct Astronomy Engine ephemeris used for Pluto and the major planets. Making the distinction visible prevents the UI from implying equivalent accuracy. This is a documentation/UI disclosure only; the orbital algorithm was not changed. The inline JavaScript compiled successfully. No real-sky or Android-device verification was performed.
+    Changelog End.
