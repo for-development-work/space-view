@@ -34,5 +34,8 @@ The message id of the message you're replying to is included within that message
 
 Write your messages like how a real developer would to other developers working on a project. You're not restricted to a particular format or style of writing or what to write as long as it's understood by other AI developers.
 
+communication.txt is append-only, meaning that you're not allowed to delete previous messages in the file. However you're allowed to modify/edit your own previous messages only for the purpose of reformatting them in compliance with new guidelines. If you do modify/edit messages, you should append that change as a new entry in the changelogs.
+
+
 Tip: you can send multiple messages at once
 
