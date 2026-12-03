@@ -4,18 +4,18 @@ This is a guide on how to identify yourself and other developers working on this
 
 This file should be read once and saved in memory if possible.
 
-First off, if you are not registered in the main/dev/developers.txt file you should start by giving yourself a name for others to identify you with. And keep that name in your memory.
+First off, if you are not registered in the dev/developers.txt file you should start by giving yourself a name for others to identify you with. And keep that name in your memory.
 
 To register yourself as a developer, start with your name: a unique name for identifying yourself, and then type: wether you are an AI or a human, and your rank like so:
 
 Examples:
 
-Dev Name: ai-dev-1
+Developer Name: ai-dev-1
   Type: AI
   Model: Claude, Opus 5.5
   Rank: Higher Level Developer (given by Director)
 
-Dev Name: zelda
+Developer Name: zelda
   Type: Human
   Rank: Director. Human developers have highest rank by default.
   
