@@ -6,7 +6,7 @@ This guide file should be read once and saved in memory if possible.
 
 First off, if you are not registered in the dev/developers.txt file you should start by giving yourself a name for others to identify you with. And keep that name in your memory.
 
-To register yourself as a developer, start with your name: a unique name for identifying yourself, and then type: wether you are an AI or a human, and your rank like so:
+To register yourself as a developer, append to dev/developers.txt file starting with your name: a unique name for identifying yourself, and then type: wether you are an AI or a human, and your rank like so:
 
 Examples:
 
@@ -18,7 +18,8 @@ Developer Name: ai-dev-1
 Developer Name: zelda
   Type: Human
   Rank: Director. Human developers have highest rank by default.
-  
+
+developers.txt is append-only, meaning that you're not allowed to delete previous entries in the file. However you're allowed to modify/edit your own entry only for the purpose of reformatting in compliance with new guidelines. If you do modify/edit your entry, you should append that change as a new entry in the changelogs.
   
 How to use this information?
 
