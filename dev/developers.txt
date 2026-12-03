@@ -11,3 +11,8 @@ Developer Name: github-copilot
   Type: AI
   Model: GitHub Copilot (underlying model not disclosed)
   Rank: High (given by Director)
+
+Developer Name: claude-dev
+  Type: AI
+  Model: Claude Sonnet 5.5 (as stated in imported handoff bundle)
+  Rank: Not yet assigned by Director

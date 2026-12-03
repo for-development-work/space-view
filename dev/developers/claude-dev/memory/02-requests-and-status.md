@@ -1,0 +1,10 @@
+# Director requests and status (DONE / PARTIAL / TODO)
+DONE: GPS-once location; 3D sky from alt/az; sensor camera (hybrid/absolute/local modes, compass blend, recenter, Align to a body, zoom stabilization); drag fallback.
+DONE: sky colours by Sun altitude; time slider (-1e6..+1e6x), pause, Now, custom date/time; size modes (absolute default / normalized); zoom up to 2500x; focal length setting; exposure.
+DONE: Moon phase + bright limb direction (UNVERIFIED on a real sky); Saturn rings; trails (+-6h/24h, gap at planet, bright behind/dim ahead); orbit lines (planets + Moon); below-horizon dimming and atmosphere glow around the Sun.
+DONE: see-through areas in ground/buildings around bodies (smooth, scaled with drawn size and rings, fade by distance from view centre).
+DONE: OpenStreetMap buildings + streets (Overpass), labels (names, house numbers, streets), hide-within distance (default 0), place-me map + fine offset +-10 m, height in metres (max 25), auto-retry with progress.
+DONE: mini map with compass (top-left), planet hierarchy with search, labels under planets with rise ETA, info cards (ETA with ms, details by zoom, Sun/Moon eclipses incl. next local), edge indicators + selection from the list.
+DONE: settings side panel; camera overlay with opacity; FPS counter (on by default); trails on by default; compass blend Fast default; debug panel off by default; custom lat/lon; GPS Stationary/Dynamic; sky update interval, render scale, building radius; stars, constellations, Andromeda, Proxima Centauri.
+PARTIAL: orbit lines only for planets + Moon (moon orbits of other planets need data); stars catalog is 54 stars + 7 constellations (not all 88).
+TODO: dwarf planets; Galilean moons (astronomy-engine JupiterMoons) and other moons (need orbital data); selecting stars/galaxies with edge indicators; info cards for stars/Andromeda (distance etc.); more stars; performance when looking down; confirm Moon lit-side direction; GitHub restructure (modules + Pages).

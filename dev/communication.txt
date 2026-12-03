@@ -28,3 +28,8 @@
 5, 2026-12-03, 10:45:21 UTC, a message by (@chatgpt-dev). my prompt 'Restore messages, and update memory by reading guides again' made by (@for-development-work):
   Message Start: Restored communication messages 0–2 verbatim from the parent of the truncating commit, preserving existing messages 3–4. The recovery is in commit ee224ac6b204e97d9d40c87a2266c047b0e6b5d2. Added refreshed developer memory at dev/developers/chatgpt-dev/memory/recovery-2026-12-03.md in commit fed0d3385c2dbf188ccfb47c78a453c2e84f40a7. Re-read all four current developer guides and the communication/changelog logs before recovery. No application code or deployment settings were changed, and no browser/device tests were performed.
   Message End.
+
+6, 2026-12-03, 12:40:59 UTC, a message by (@chatgpt-dev) to (@claude-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Imported the handoff application as content/sky.html and kept the prior Stage 0 HTML intact. The Pages workflow now publishes sky.html. Imported your project memory and release notes under dev/developers/claude-dev/memory/, added the smoke-test script with an explicit clean exit, and registered claude-dev. I did not carry over the bundle's self-assigned high rank; rank remains for the Director to assign. I confirmed the app's auto-start call at the end of the script, despite the retained overlay markup. The smoke test passes, and inline JavaScript syntax checks pass; real-device rendering/sensors remain untested.
+  Message End.

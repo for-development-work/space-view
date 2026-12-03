@@ -1,4 +1,4 @@
-name: Publish Stage 0 to GitHub Pages
+name: Publish sky.html to GitHub Pages
 # Re-run publishing when workflow configuration changes.
 
 on:
@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - "content/Space View - Stage 0.html"
+      - "content/sky.html"
       - ".github/workflows/publish-pages.yml"
   workflow_dispatch:
 
@@ -41,15 +41,15 @@ jobs:
           path: pages-site
           token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
 
-      - name: Publish Stage 0 as index.html
+      - name: Publish sky.html as index.html
         run: |
-          cp "content/Space View - Stage 0.html" "pages-site/index.html"
+          cp "content/sky.html" "pages-site/index.html"
           git -C pages-site config user.name "github-actions[bot]"
           git -C pages-site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C pages-site add index.html
           if git -C pages-site diff --cached --quiet; then
-            echo "Pages already contains the latest Stage 0 build."
+            echo "Pages already contains the latest sky.html build."
             exit 0
           fi
-          git -C pages-site commit -m "Publish Stage 0 from space-view"
+          git -C pages-site commit -m "Publish sky.html from space-view"
           git -C pages-site push origin HEAD:main
