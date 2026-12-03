@@ -216,13 +216,24 @@ world.position.y=-EYE;let mapKey='',mapObjs=[];
 function mk3(line){return new THREE.ShaderMaterial({transparent:true,uniforms:{uDir:occ.uDir,uCi:occ.uCi,uCo:occ.uCo,uStr:occ.uStr,uMin:occ.uMin,uDay:occ.uDay,uLine:{value:line?1:0}},
  vertexShader:'varying vec3 vW;varying vec3 vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec3 uDir[9];uniform float uCi[9];uniform float uCo[9];uniform float uStr[9];uniform float uMin;uniform float uDay;uniform float uLine;varying vec3 vW;varying vec3 vN;void main(){vec3 d=normalize(vW);float a=1.;for(int i=0;i<3;i++){float f=0.;float w=uCo[i]-uCi[i];if(w>0.&&uStr[i]>.001){float t=length(d-uDir[i]);if(t<uCo[i]){f=1.-clamp((t-uCi[i])/w,0.,1.);f=f*f*f*(f*(f*6.-15.)+10.)*uStr[i];}}a=min(a,1.-f);}a*=smoothstep(uMin*.7,uMin*1.3+.001,length(vW));vec3 c;if(uLine>.5){c=mix(vec3(.55,.7,1.),vec3(.1,.18,.3),uDay);a*=.95;}else{float sh=.55+.45*dot(normalize(vN),normalize(vec3(.4,.8,.3)));c=mix(vec3(.05,.06,.1),vec3(.62,.64,.68)*sh,uDay);a*=.88;}if(a<.03)discard;gl_FragColor=vec4(c,a);}'})}
+const occView=new THREE.Vector3(),occDir=new THREE.Vector3();
 function updateOcc(){
- let k=0;
- for(const o of objs){const i=k++;
-  
-  occ.uDir.value[i].copy(o.grp.position).normalize();
-  const inn=Math.max(0.008*camera.fov,(o.dsp||o.ang)*(o.ring?1.3:.6)),out=inn+Math.max(0.05*camera.fov,inn*.8),cf=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion),hdg=Math.atan(Math.hypot(1,camera.aspect)*Math.tan(camera.fov*D/2)),ph=Math.acos(Math.max(-1,Math.min(1,cf.dot(occ.uDir.value[i])))),u=Math.max(0,Math.min(1,(ph/hdg-.15)/.85));occ.uStr.value[i]=1-u*u*u*(u*(u*6-15)+10);
-  occ.uCi.value[i]=inn*D;occ.uCo.value[i]=Math.min(out,170)*D}pickTop()}
+ const S=occ.uStr.value,Dv=occ.uDir.value,Ci=occ.uCi.value,Co=occ.uCo.value;
+ for(let i=0;i<9;i++)S[i]=0;
+ occView.set(0,0,-1).applyQuaternion(camera.quaternion);
+ const hdg=Math.atan(Math.hypot(1,camera.aspect)*Math.tan(camera.fov*D/2));
+ for(const o of objs){
+  const dir=occDir.copy(o.grp.position).normalize();
+  const inn=Math.max(0.008*camera.fov,(o.dsp||o.ang)*(o.ring?1.3:.6)),out=inn+Math.max(0.05*camera.fov,inn*.8);
+  const ph=Math.acos(Math.max(-1,Math.min(1,occView.dot(dir)))),u=Math.max(0,Math.min(1,(ph/hdg-.15)/.85));
+  const strength=1-u*u*u*(u*(u*6-15)+10);
+  // Keep the nine strongest candidates; the ground shader evaluates the top three.
+  if(strength<=S[8])continue;
+  let i=8;
+  while(i>0&&strength>S[i-1]){S[i]=S[i-1];Ci[i]=Ci[i-1];Co[i]=Co[i-1];Dv[i].copy(Dv[i-1]);i--}
+  S[i]=strength;Ci[i]=inn*D;Co[i]=Math.min(out,170)*D;Dv[i].copy(dir);
+ }
+}
 function pickTop(){
  const S=occ.uStr.value,Dv=occ.uDir.value,Ci=occ.uCi.value,Co=occ.uCo.value;
  for(let a=0;a<3;a++){let b=a;for(let j=a+1;j<9;j++)if(S[j]>S[b])b=j;
