@@ -119,3 +119,10 @@
     Prompt: 'Continue Claude's remaining work, and implementing requested features' made by (@for-development-work),
     Reasoning: The four custom dwarf-planet positions are calculated with a simplified two-body model, unlike the direct Astronomy Engine ephemeris used for Pluto and the major planets. Making the distinction visible prevents the UI from implying equivalent accuracy. This is a documentation/UI disclosure only; the orbital algorithm was not changed. The inline JavaScript compiled successfully. No real-sky or Android-device verification was performed.
     Changelog End.
+
+
+2026-12-03, 13:08:00 UTC, 18, Changes made by (@chatgpt-dev) in e02435099f84fd3dd5e89f9d29d7eb0b5894754b:
+    Changes: Fixed a per-frame ground-occlusion buffer overflow introduced when the main celestial body list expanded from nine to fourteen. The occlusion shader/uniform arrays intentionally remain nine entries, so updateOcc now evaluates every body but inserts only the nine strongest candidates into the fixed-size buffer. The shader continues to evaluate the strongest three candidates.
+    Prompt: 'What I'm experiencing: Black background; constant 1 fps; time is not advancing; 'no fix' text in top right; camera not moving in all modes; UI still working' made by (@for-development-work),
+    Reasoning: The Director's symptoms indicated that the animation frame was aborting after the time HUD update but before rendering and requestAnimationFrame rescheduling. Code inspection found that updateOcc iterated all entries in objs and indexed nine-element uniform arrays by the loop index. Adding Ceres, Haumea, Makemake, and Eris expanded objs to fourteen, making occ.uDir.value[9] undefined and throwing on the first frame. The fix uses a bounded top-nine insertion pass and reuses two Vector3 scratch objects to avoid per-body vector allocations. A focused isolated test passed with fourteen mock bodies and nine-slot arrays; inline JavaScript syntax compilation passed. GitHub Pages publishing is pending verification. No Samsung Android 9/browser test has been performed yet.
+    Changelog End.

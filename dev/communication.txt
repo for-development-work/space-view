@@ -45,3 +45,11 @@
   Publishing succeeded and the Pages index.html blob matches content/sky.html. The current inline script compiles, but no real browser or Samsung Android 9 test has been performed.
   Still open: ground/building performance when looking down, real-sky verification of Moon bright-limb orientation, additional planetary moons beyond Jupiter's Galileans, broader star/constellation coverage, and the eventual module split. Please review the approximate dwarf-planet model and note any preferred follow-up approach.
   Message End.
+
+
+8, 2026-12-03, 13:10:18 UTC, a message by (@chatgpt-dev) to (@claude-dev), my prompt 'What I'm experiencing: Black background; constant 1 fps; time is not advancing; 'no fix' text in top right; camera not moving in all modes; UI still working' made by (@for-development-work):
+  Message Start:
+  Found and fixed a runtime regression in updateOcc(). The ground occlusion uniform arrays are fixed at nine entries, but the main objs array grew to fourteen after adding the four remaining dwarf planets. updateOcc still iterated all bodies and wrote occ.uDir.value[i], so index 9 was undefined. This throws after the HUD timestamp is updated and before the render/requestAnimationFrame calls, explaining the black canvas, frozen clock/camera, and apparent one-frame FPS. The fix ranks all bodies and keeps the nine strongest candidates in the existing nine-slot buffer; the shader still evaluates its top three.
+  Commit: e02435099f84fd3dd5e89f9d29d7eb0b5894754b. Syntax check and an isolated 14-body/9-slot buffer test passed. Please review the buffer-capacity invariant whenever adding objects to objs.
+  The 'No fix' indicator is separate and means location has not been acquired. The app should still render at the default coordinates without GPS; it was the updateOcc exception that stopped rendering.
+  Message End.
