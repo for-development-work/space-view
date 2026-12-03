@@ -67,16 +67,37 @@ function label(text,color,w){const c=document.createElement('canvas');c.width=25
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
  const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.25,'#fff');gr.addColorStop(.3,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');
  g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
-const DEF=[['Sun','#ffd24a',7],['Moon','#e8e8e0',6],['Mercury','#c0c0c0',2.5],['Venus','#f6e8b8',3.5],['Mars','#ff7a55',3],['Jupiter','#f0cfa5',4],['Saturn','#e6d29a',3.5],['Uranus','#9be3ea',2.5],['Neptune','#6f8cff',2.5],['Pluto','#b7a5c8',1.8]];
+const DEF=[['Sun','#ffd24a',7],['Moon','#e8e8e0',6],['Mercury','#c0c0c0',2.5],['Venus','#f6e8b8',3.5],['Mars','#ff7a55',3],['Ceres','#9b9b88',1.5],['Jupiter','#f0cfa5',4],['Saturn','#e6d29a',3.5],['Uranus','#9be3ea',2.5],['Neptune','#6f8cff',2.5],['Pluto','#b7a5c8',1.8],['Haumea','#b8b8a8',1.5],['Makemake','#c98f70',1.5],['Eris','#d2d4df',1.5]];
 const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
  const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#fff');gr.addColorStop(.55,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(255,255,255,0)');
  g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
-const RKM={Sun:696340,Moon:1737.4,Mercury:2439.7,Venus:6051.8,Mars:3389.5,Jupiter:69911,Saturn:58232,Uranus:25362,Neptune:24622,Pluto:1188.3,Io:1821.6,Europa:1560.8,Ganymede:2634.1,Callisto:2410.3};
+const RKM={Sun:696340,Moon:1737.4,Mercury:2439.7,Venus:6051.8,Mars:3389.5,Ceres:469.7,Jupiter:69911,Saturn:58232,Uranus:25362,Neptune:24622,Pluto:1188.3,Haumea:715,Makemake:714,Eris:1200,Io:1821.6,Europa:1560.8,Ganymede:2634.1,Callisto:2410.3};
+
+const KEPLER={
+ Ceres:{a:2.76562,e:.0795763,i:10.58789,node:80.2496286,peri:73.29974,M:231.53975,epoch:2461000.5},
+ Eris:{a:67.93394688,e:.43823853,i:43.92582795,node:36.004770444172,peri:150.79492358403,M:211.77443427501,epoch:2461200.5},
+ Haumea:{a:42.920225,e:.198319012,i:28.208444387,node:121.865674,peri:240.997564,M:220.879736,epoch:2460600.5},
+ Makemake:{a:45.384038,e:.163531207,i:29.033737873,node:79.260501,peri:296.753585,M:168.417269,epoch:2460600.5}
+};
+// Approximate two-body propagation of J2000-ecliptic osculating elements.
+function dwarfHelioVector(k,date){
+ const jd=date.getTime()/86400000+2440587.5,n=.01720209895/Math.pow(k.a,1.5);
+ const M=((k.M*D+n*(jd-k.epoch))%(2*Math.PI)+2*Math.PI)%(2*Math.PI);let E=M;
+ for(let i=0;i<8;i++)E-=(E-k.e*Math.sin(E)-M)/(1-k.e*Math.cos(E));
+ const x=k.a*(Math.cos(E)-k.e),y=k.a*Math.sqrt(1-k.e*k.e)*Math.sin(E),w=k.peri*D,O=k.node*D,I=k.i*D,co=Math.cos(O),so=Math.sin(O),cw=Math.cos(w),sw=Math.sin(w),ci=Math.cos(I),si=Math.sin(I);
+ const xe=(co*cw-so*sw*ci)*x+(-co*sw-so*cw*ci)*y,ye=(so*cw+co*sw*ci)*x+(-so*sw+co*cw*ci)*y,ze=sw*si*x+cw*si*y,eps=23.439291111*D;
+ return new Astronomy.Vector(xe,ye*Math.cos(eps)-ze*Math.sin(eps),ye*Math.sin(eps)+ze*Math.cos(eps),Astronomy.MakeTime(date))
+}
+function dwarfEquator(k,date){
+ const earth=Astronomy.HelioVector('Earth',date);let body=dwarfHelioVector(k,date),geo=new Astronomy.Vector(body.x-earth.x,body.y-earth.y,body.z-earth.z,body.t),lt=geo.Length()*499.004783836/86400;
+ body=dwarfHelioVector(k,new Date(date.getTime()-lt*86400000));geo=new Astronomy.Vector(body.x-earth.x,body.y-earth.y,body.z-earth.z,body.t);
+ return Astronomy.EquatorFromVector(Astronomy.RotateVector(Astronomy.Rotation_EQJ_EQD(date),geo))
+}
 const objs=DEF.map(([name,col,size])=>{
  const grp=new THREE.Group();
  const m=new THREE.Sprite(new THREE.SpriteMaterial({map:(name==='Sun'||name==='Moon')?glowTex:dotTex,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
  m.scale.set(size*4,size*4,1);grp.add(m);
- const l=label(name,col,16);l.position.y=size*1.6+2;grp.add(l);scene.add(grp);return{name,grp,m,l,col,rkm:RKM[name],ang:0.5,alt:-90,big:name==='Sun'||name==='Moon'}});
+ const l=label(name,col,16);l.position.y=size*1.6+2;grp.add(l);scene.add(grp);return{name,grp,m,l,col,rkm:RKM[name],ang:0.5,alt:-90,big:name==='Sun'||name==='Moon',kepler:KEPLER[name]||null}});
 
 const GALILEAN=[['Io','io','#f5c66d'],['Europa','europa','#d8d2bd'],['Ganymede','ganymede','#a9a09a'],['Callisto','callisto','#8c8177']];
 const moonObjs=GALILEAN.map(([name,key,col])=>{const grp=new THREE.Group(),m=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));m.scale.set(1.5,1.5,1);grp.add(m);const l=label(name,col,12);grp.add(l);scene.add(grp);return{name,key,grp,m,l,col,rkm:RKM[name],ang:0,alt:-90,dist:5,big:false,isMoon:true}});
@@ -95,7 +116,7 @@ const qa=new THREE.Quaternion(),qr=new THREE.Quaternion(),qY2=new THREE.Quaterni
 function updateSky(){
  const d=new Date(simTime),obs=new Astronomy.Observer(lat,lon,0);let rows='';vis=[];
  for(const o of objs){
-  const eq=Astronomy.Equator(o.name,d,obs,true,true);
+  const eq=o.kepler?dwarfEquator(o.kepler,d):Astronomy.Equator(o.name,d,obs,true,true);
   const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,'normal');
   o.grp.position.copy(dirOf(h.azimuth*D,h.altitude*D).multiplyScalar(R));
   {const want=h.altitude<=0?1:-1,lk=lat+','+lon;if(!o.ev||o.ev.k!==want||o.ev.loc!==lk||simTime>=o.ev.t||simTime<o.ev.t0){try{const rr=Astronomy.SearchRiseSet(o.name,obs,want,d,2);o.ev={k:want,t:rr?rr.date.getTime():Infinity,t0:simTime,loc:lk}}catch(e){o.ev={k:want,t:Infinity,t0:simTime,loc:lk}}}}if(h.altitude>2)vis.push(o.name);if(o.name==='Sun')sunAlt=h.altitude;o.alt=h.altitude;o.dist=eq.dist;o.ang=2*Math.atan(o.rkm/(eq.dist*149597870.7))/D;o.st=(h.altitude<=0?(o.ev&&o.ev.k===1&&isFinite(o.ev.t)?'rises in '+fmtP(o.ev.t-simTime,false):''):(o.ev&&o.ev.k===-1&&isFinite(o.ev.t)?'sets in '+fmtP(o.ev.t-simTime,false):''));o.st2='\n'}
@@ -313,12 +334,12 @@ function ringUpdate(d,obs){try{const t=Astronomy.Illumination('Saturn',d).ring_t
  const ax=Astronomy.RotationAxis('Saturn',d),h=Astronomy.Horizon(d,obs,ax.ra,ax.dec,'normal');satPole.copy(dirOf(h.azimuth*D,h.altitude*D))}catch(e){if(ringTilt===99){ringTilt=20;ringDraw(20)}}}
 function ringRot(){const s=sat.grp.position.clone().normalize(),p=satPole.clone();p.addScaledVector(s,-p.dot(s)).applyQuaternion(qInv.copy(camera.quaternion).invert());sat.ring.material.rotation=Math.atan2(p.y,p.x)-Math.PI/2}
 const TN=61;let trWin=6,trT0=0,trLast=0,trLoc='';
-const trails=objs.map(o=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TN*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(TN*3),3));
+const trails=objs.filter(o=>!o.kepler).map(o=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TN*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(TN*3),3));
  const l=new THREE.Line(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));l.frustumCulled=false;l.visible=false;scene.add(l);return{o,l,c:new THREE.Color(o.col)}});
 function trailPos(d){
  const obs=new Astronomy.Observer(lat,lon,0),W=trWin*3600e3;
  for(const tr of trails){const p=tr.l.geometry.attributes.position.array;
-  for(let i=0;i<TN;i++){const t=new Date(d.getTime()-W+2*W*i/(TN-1)),eq=Astronomy.Equator(tr.o.name,t,obs,true,true),h=Astronomy.Horizon(t,obs,eq.ra,eq.dec,'normal'),v=dirOf(h.azimuth*D,h.altitude*D).multiplyScalar(R*.99);p[i*3]=v.x;p[i*3+1]=v.y;p[i*3+2]=v.z}
+  for(let i=0;i<TN;i++){const t=new Date(d.getTime()-W+2*W*i/(TN-1)),eq=tr.o.kepler?dwarfEquator(tr.o.kepler,t):Astronomy.Equator(tr.o.name,t,obs,true,true),h=Astronomy.Horizon(t,obs,eq.ra,eq.dec,'normal'),v=dirOf(h.azimuth*D,h.altitude*D).multiplyScalar(R*.99);p[i*3]=v.x;p[i*3+1]=v.y;p[i*3+2]=v.z}
   tr.l.geometry.attributes.position.needsUpdate=true}
  trT0=d.getTime()}
 function trailUpdate(){
@@ -342,14 +363,14 @@ $('rq').onchange=e=>{renderer.setPixelRatio(+e.target.value);resize()};
 $('mapr').oninput=e=>{mapRad=+e.target.value;$('maprv').textContent=mapRad+' m';clearTimeout(mapT);mapT=setTimeout(()=>{if(located){mapKey='';loadMap()}},600)};
 $('pz').onclick=()=>{paused=!paused;$('pz').textContent=paused?'▶ Resume':'⏸ Pause'};
 $('sq').oninput=()=>{lT=0;updateSky()};
-const PER={Mercury:87.97,Venus:224.7,Mars:686.98,Jupiter:4332.6,Saturn:10759,Uranus:30688,Neptune:60182,Pluto:90560,Moon:27.32},ON=96;
+const PER={Mercury:87.97,Venus:224.7,Mars:686.98,Ceres:1681.214,Jupiter:4332.6,Saturn:10759,Uranus:30688,Neptune:60182,Pluto:90560,Haumea:102704.6475,Makemake:111675.1875,Eris:204516.6605,Moon:27.32},ON=96;
 const orbs=Object.keys(PER).map(n=>{const o=objs.find(x=>x.name===n),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(ON*3),3));
  const l=new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:o.col,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));l.frustumCulled=false;l.visible=false;scene.add(l);return{o,l,ra:new Float32Array(ON),dec:new Float32Array(ON)}});
 let orbOn=false,orbT0=-1e18,orbH=0;
 function orbRD(d){const rot=Astronomy.Rotation_EQJ_EQD(d),ea=Astronomy.HelioVector('Earth',d);
  for(const ob of orbs){const P=PER[ob.o.name]*864e5;
   for(let i=0;i<ON;i++){const t=new Date(d.getTime()+P*i/ON);let v;
-   if(ob.o.name==='Moon')v=Astronomy.GeoMoon(t);else{const h=Astronomy.HelioVector(ob.o.name,t);v=new Astronomy.Vector(h.x-ea.x,h.y-ea.y,h.z-ea.z,h.t)}
+   if(ob.o.name==='Moon')v=Astronomy.GeoMoon(t);else{const h=ob.o.kepler?dwarfHelioVector(ob.o.kepler,t):Astronomy.HelioVector(ob.o.name,t);v=new Astronomy.Vector(h.x-ea.x,h.y-ea.y,h.z-ea.z,h.t)}
    const e=Astronomy.EquatorFromVector(Astronomy.RotateVector(rot,v));ob.ra[i]=e.ra;ob.dec[i]=e.dec}}
  orbT0=d.getTime()}
 function orbUpdate(){
@@ -392,7 +413,7 @@ function starRows(q){let h='';const L=STARS.filter(s=>s[0]!=='Andromeda Galaxy'&
  if(L.length)h+='<span class="nd">● Stars</span>\n'+L.map(s=>'<span data-n="'+s[0]+'"'+(selName===s[0]?' class="sel"':'')+'>  └ ✦ '+s[0]+'</span>\n').join('');
  if(!q||'andromeda galaxy m31'.includes(q))h+='<span class="nd">● Galaxies</span>\n<span data-n="Andromeda Galaxy"'+(selName==='Andromeda Galaxy'?' class="sel"':'')+'>  └ ✦ Andromeda Galaxy</span>\n';return h}
 addEventListener('resize',()=>setZoom(zoom));
-const TREE=[['Sun',0],['Mercury',1],['Venus',1],['Earth',1],['Moon',2],['Mars',1],['Jupiter',1],['Io',2],['Europa',2],['Ganymede',2],['Callisto',2],['Saturn',1],['Uranus',1],['Neptune',1],['Pluto',1]];
+const TREE=[['Sun',0],['Mercury',1],['Venus',1],['Earth',1],['Moon',2],['Mars',1],['Ceres',1],['Jupiter',1],['Io',2],['Europa',2],['Ganymede',2],['Callisto',2],['Saturn',1],['Uranus',1],['Neptune',1],['Pluto',1],['Haumea',1],['Makemake',1],['Eris',1]];
 const fmtP=(ms,p)=>{if(!(ms>=0))return '';let s=ms/1000;const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;return (d?d+'d ':'')+(h||d?h+'h ':'')+(m||h||d?m+'m ':'')+(p?s.toFixed(3):Math.floor(s))+'s'};
 function treeHTML(){const q=$('sq').value.toLowerCase();let h='';
  for(const [n,dp] of TREE){if(q&&!n.toLowerCase().includes(q))continue;const o=objs.find(x=>x.name===n)||moonObjs.find(x=>x.name===n),pre=(q?'':dp?'  '.repeat(dp-1)+'└ ':'');
@@ -445,7 +466,7 @@ function updateInfo2(){
   'apparent size '+(o.ang<.1?(o.ang*3600).toFixed(1)+'″':o.ang.toFixed(2)+'°'),ec[0],ec[1]];
  const T=[[1.5,2.5],[2,3.5],[2.5,4.5],[3,5.5],[3.5,7],[4,8],[4,8]];
  L.forEach((s,i)=>{const e=icN[i],op=ST(T[i][0],T[i][1],zoom);if(e._t!==s){e.textContent=s;e._t=s}e.style.opacity=op.toFixed(2);e.style.display=op<.02||!s?'none':'block'})}
-const MASS={Sun:1.989e30,Moon:7.342e22,Mercury:3.301e23,Venus:4.867e24,Mars:6.417e23,Jupiter:1.898e27,Saturn:5.683e26,Uranus:8.681e25,Neptune:1.024e26,Pluto:1.303e22,Io:8.9319e22,Europa:4.7998e22,Ganymede:1.4819e23,Callisto:1.0759e23};
+const MASS={Sun:1.989e30,Moon:7.342e22,Mercury:3.301e23,Venus:4.867e24,Mars:6.417e23,Ceres:9.38416e20,Jupiter:1.898e27,Saturn:5.683e26,Uranus:8.681e25,Neptune:1.024e26,Pluto:1.303e22,Haumea:4.006e21,Makemake:3.1e21,Eris:1.66e22,Io:8.9319e22,Europa:4.7998e22,Ganymede:1.4819e23,Callisto:1.0759e23};
 const ST=(a,b,z)=>{const t=Math.max(0,Math.min(1,(z-a)/(b-a)));return t*t*(3-2*t)},icL=[0,1,2,3,4,5].map(()=>{const d=document.createElement('div');$('ic').appendChild(d);return d});
 let eclC={};
 function eclipse(o,obs){const k=o.name,now=simTime,lk=lat+','+lon;let c=eclC[k];
