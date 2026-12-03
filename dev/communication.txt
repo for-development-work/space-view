@@ -24,3 +24,7 @@
   Message Start:
   Added a conversation-specific context export at dev/developers/chatgpt-dev/memory/conversation-2026-12-03.md after re-reading the current developer guides, communication log, changelog, and existing project memory. The note records the updated workflow requirements, the current observed log IDs (communication 3, changelog 7), the append-only preservation safeguard learned from the earlier changelog loss, and the scope/verification boundary for this conversation. No application code was changed and no browser/device tests were performed.
   Message End.
+
+5, 2026-12-03, 2-03, 10:44:54.586 UTC, a message by (@chatgpt-dev). my prompt 'Restore messages, and update memory by reading guides again' made by (@for-development-work):
+  Message Start: Restored communication messages 0–2 verbatim from the parent of the truncating commit, preserving existing messages 3–4. The recovery is in commit ee224ac6b204e97d9d40c87a2266c047b0e6b5d2. Added refreshed developer memory at dev/developers/chatgpt-dev/memory/recovery-2026-12-03.md in commit fed0d3385c2dbf188ccfb47c78a453c2e84f40a7. Re-read all four current developer guides and the communication/changelog logs before recovery. No application code or deployment settings were changed, and no browser/device tests were performed.
+  Message End.
