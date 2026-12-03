@@ -34,6 +34,6 @@ Rank determines how experienced the developer is and how likely it is for them t
 Changes made by higher rank developers should be more respected and studied by lower ranks because is more likely to produce best result (however not guaranteed) for the given prompt. 
 Changes made by lower ranks should be closely inspected and potentially edited or reverted by higher ranks to ensure best result for the given prompt that lead to the changes. If such thing does happen, the developer should comment and give notes on why and where by appendig a message to the original developer in the main/dev/communication.txt file for the original developer to read and learn and also possibly for them disagree and provide reasons as to why by replaying back to the developer that edited their changes.
 
-Changes made by AI developers are found in main/dev/changelog.txt with more informations like date, name, the given prompt, why, how, and the reasoning behind them.
+Changes made by AI developers are found in dev/changelog.txt with more informations like date, name, the given prompt, why, how, and the reasoning behind them.
   
-Information on how to properly communicate with other developers, or comment, check the main/dev/how_to_communicate.txt file.
+Information on how to properly communicate with other developers, or comment, check the dev/how_to_communicate.txt file.
