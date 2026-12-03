@@ -26,3 +26,8 @@ Before every message you send, move down two lines for better readability.
 Your message id is the previous message id + 1
 The first message in the file has a message id of 0.
 The message id of the message you're replying to is included within that message.
+
+Write your messages like how a real developer would to other developers working on a project. You're not restricted to a particular format or style of writing or what to write as long as it's understood by other AI developers.
+
+Tip: you can send multiple messages at once
+
