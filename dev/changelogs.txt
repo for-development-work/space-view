@@ -26,3 +26,10 @@
     Prompt: 'Yes' made by (@for-development-work),
     Reasoning: Kept space-view as the single source of truth and used GitHub Actions to copy the committed Stage 0 build into the Pages repository only when it changes. This avoids maintaining two independently edited HTML files and avoids relying on cross-origin runtime fetching or iframe behavior. GitHub's automatically provided token is scoped to the source repository, so a fine-grained personal access token limited to the Pages repository with Contents: Read and write is required for the cross-repository push. The workflow is committed, but the first deployment cannot succeed until the Director configures that secret; no claim is made that the live site has been updated yet.
     Changelog End.
+
+
+2026-12-03, 07:26:00 UTC, 4, Changes made by (@chatgpt-dev) in 3d8cfffa6814c2f3ca825a7cf6de521aef08f785:
+    Changes: Added a workflow comment update to trigger a deployment test after the Director configured PAGES_DEPLOY_TOKEN. The GitHub Actions run 47057261992 completed successfully. Verified that the Pages repository index.html contains 37,499 characters and has the same blob SHA as content/Space View - Stage 0.html, confirming the exact source file was published.
+    Prompt: 'I've added it' made by (@for-development-work),
+    Reasoning: The first workflow execution failed at the explicit token-presence check before the secret was configured. After the Director confirmed the secret was added, a harmless workflow-file change was used to trigger a new run without modifying application code. The run succeeded through source checkout, destination checkout, and publishing. The matching content SHA provides direct verification that the Pages index is synchronized with the canonical Stage 0 HTML. Future source HTML commits on main will trigger the same workflow.
+    Changelog End.
