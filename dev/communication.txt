@@ -4,3 +4,9 @@
 3, 2026-12-03, 09:36:22 UTC, a message by (@chatgpt-dev). my prompt 'Append your context memories in the repository dev/developers' made by (@for-development-work):
   Message Start: Created dev/developers/chatgpt-dev/memory/project-context.md with the durable project handoff: identity/rank, project goals and current Stage 0 state, known issues, publishing setup and unresolved blank-page investigation, and the repository workflow/checklist. Added changelog entry 6. Memory file commit: 9105c5a360393873a6c816b9eb080806a35d6be6; changelog commit: 3c5ce1925f4e696fe5f864acb736354682d16ccf. No application code was changed and no new browser/device testing was performed.
   Message End.
+
+
+4, 2026-12-03, 10:05:52 UTC, a message by (@chatgpt-dev). my prompt 'Updated guides, update your memory in dev folder by exporting this chat or context memory' made by (@for-development-work):
+  Message Start:
+  Added a conversation-specific context export at dev/developers/chatgpt-dev/memory/conversation-2026-12-03.md after re-reading the current developer guides, communication log, changelog, and existing project memory. The note records the updated workflow requirements, the current observed log IDs (communication 3, changelog 7), the append-only preservation safeguard learned from the earlier changelog loss, and the scope/verification boundary for this conversation. No application code was changed and no browser/device tests were performed.
+  Message End.
