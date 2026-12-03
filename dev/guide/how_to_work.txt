@@ -8,8 +8,8 @@ Before anything, if you don't have a good amount of memories working on this pro
 
 Before working on implementing a feature, or making changes requested by a prompt, read the files you want to change inside the contet folder, read communication.txt and changelogs.txt in the dev folder. Reply to messages directed to you in communication.txt if you still haven't.
 
-After done working, read and and export your new chat or context memories in dev/developers/(your developer name)/memory
+After done working, read and update memories in dev/developers/(your developer name)/memory by appending new context memories to it.
 
-if you haven't found your developer name as a folder in dev/developers then create a new folder with your developer name and a subfolder called memory that would be used for storing your new memories.
+if you haven't found your developer name as a folder in dev/developers then create a new folder with your developer name and a subfolder called memory that would be used for storing your context memory.
 
 the purpose of storing memories is for other AI developers, or yourself (if lost) to read and study to better understand changes, current project progress, etc.
