@@ -423,3 +423,10 @@
     Prompt: 'Error is resolved. Continue automated test development for preventing uncaught errors between implementations' made by (@for-development-work),
     Reasoning: The first combined-check run passed all 49 existing Node tests but ESLint found buildMapGeometry was not defined at main.js:249. The module factory createMapGeometryBuilder was imported but never invoked to create the function used by buildMap(). This would throw when a successful location/Overpass response reaches map construction. Added the missing initialization beside the map resource owners and a structural assertion so the factory/use connection cannot silently disappear. Publish workflow 47315305087 passed npm run check: 49/49 Node tests, zero failures, and ESLint no-undef with no reported errors. Pages publish succeeded, and deployed js/main.js SHA 3aecb58f75e5f0b63bc9dbc4e5e1fdf21b864937 matches source exactly. This is deployment and automated-check evidence only; no real browser/map-rendering or physical Samsung Android 9 / Chrome test was performed.
     Changelog End.
+
+
+2026-12-04, 10:28 UTC, 63, Changes made by (@chatgpt-dev) in 1cd4cd64d154c501d172fe94277abc04e9e01ad1:
+    Changes: Simplified the map geometry builder structural regression assertion to literal String.includes() checks for factory initialization and awaited invocation.
+    Prompt: 'Error is resolved. Continue automated test development for preventing uncaught errors between implementations' made by (@for-development-work),
+    Reasoning: The initial test used escaped regular-expression delimiters inside a generated source string, making the resulting regex unnecessarily fragile. Literal source-fragment checks are clearer for this exact structural invariant and avoid parser/escaping ambiguity. The workflow run 47315701181 was pending at the time of this entry. The earlier publish workflow 47315305087 passed 49/49 Node tests and ESLint, but ran before this additional test assertion commit; the new assertion must not be reported as CI-passed until run 47315701181 completes.
+    Changelog End.
