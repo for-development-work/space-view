@@ -359,3 +359,13 @@ This inventory was based on a fresh fetch of the complete canonical source and c
 - No browser camera-permission/runtime or video-playback test and no physical Samsung Android 9 / Chrome validation. Fakes establish acquisition/race/resource contracts only.
 
 - Deployment follow-up: the GitHub Pages repository's Pages build/deployment workflow [47310635004](https://github.com/for-development-work/for-development-work.github.io/actions/runs/47310635004) completed successfully for the newly published site commit. This is deployment confirmation, not a browser camera test.
+
+
+## Automated validation architecture — Stage 12A (2026-12-04)
+- Existing deterministic Node tests remain the fast unit/contract layer for extracted modules and structural references.
+- Added ESLint 9.20.1 `no-undef` checking through `eslint.config.mjs` for all app JS and test JS. It is intentionally not a style or unused-variable gate. Browser/worker globals are explicit; the eclipse worker's `Astronomy` global comes from its `importScripts()` dependency.
+- `npm run check` runs `npm test` then `npm run lint`. Both the test workflow and Pages publishing workflow invoke this combined gate. Test workflow filters include app JS, HTML, tests, package and lint configuration changes.
+- This catches undeclared lexical references (e.g. a helper removed during a refactor but still called by main.js). It does not catch arbitrary runtime TypeErrors, undefined object properties, mismatched parallel arrays, asynchronous failures, browser API incompatibilities or rendering issues.
+- Stage 12A code/config changes: package scripts `df141fb3ee4ed7925accc91ceafd6593df577def`; test workflow `afa9fbfc7d04c257cbea32448f93a5c69565b056` and follow-up `c1eb2c2219ed9c237f083984ac4df640488a2200`; publish gate `09c41349bcdeab2070e2345000f9ebccede13aea`; lint config `09d945d70f34fc8a400dec6037e58356af2e8981`; README `b3ccb946db654e07d6e223b56bbe655ff1e9082d`.
+- Execution not yet confirmed: npm registry DNS was unavailable in the development container, and workflow-run lookup returned no run for the latest commits. Do not report a pass until CI reports one.
+- Next layer: headless-browser startup/first-frame smoke test with deterministic geolocation, orientation and network mocks, collecting uncaught page errors and unhandled promise rejections. This remains distinct from actual Samsung Android 9 / Chrome verification.
