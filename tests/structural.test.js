@@ -63,6 +63,11 @@ test('classic CDN dependencies load before the application module', () => {
   assert.match(html.slice(entry, entry + 200), /src=["']\.\/js\/main\.js["']/);
 });
 
+test('star labels use the shared label-sprite helper', () => {
+  assert.match(main, /const starLbl=STARS\.map\(s=>[\s\S]*?const l=label\(s\[0\],'#cfe2ff'\)/);
+  assert.doesNotMatch(main, /\blab\s*\(/, 'removed map-label helper must not be referenced');
+});
+
 test('all local imports and module-relative worker assets resolve', () => {
   const visited = new Set();
   const pending = [mainPath];
