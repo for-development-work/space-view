@@ -17,4 +17,4 @@ Current coverage:
 
 These are structural and data-integrity checks. They do not execute the browser application, validate the real CDN libraries, establish astronomical accuracy, test rendering or sensors, or replace physical-device checks. Browser integration tests are a later stage.
 
-The GitHub Actions workflow runs this suite on pushes and pull requests that touch application source, tests, package configuration, or the test workflow itself.
+The test workflow runs this suite for pull requests and for pushes that change the test/configuration files. The Pages publishing workflow also runs the same suite on application-source pushes and will not publish if the tests fail.
