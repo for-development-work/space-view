@@ -30,3 +30,23 @@ The test workflow runs this suite for pull requests and for pushes that change t
 The convention and capture requirements for numeric reference cases are documented in [`tests/fixtures/horizons/README.md`](fixtures/horizons/README.md). The app's standard-body path requests topocentric true-equator-of-date coordinates with aberration enabled. A suitable Horizons comparison uses an Earth topocentric observer table with quantity 2 (apparent RA/Dec), airless output, matching geodetic observer coordinates, and an explicit UT epoch. Horizons additionally models gravitational light deflection and has its own Earth-orientation conventions, so residuals must be measured before setting tolerances. Quantity 1 (astrometric ICRF RA/Dec) is not a direct match.
 
 No numeric reference fixture is committed yet: the live Horizons API response could not be retrieved in the development environment. Stage 10B2 is protocol-defined but not accuracy-validated. Do not claim an independent accuracy pass until fixture data and a real Astronomy Engine 2.1.19 runtime comparison are available.
+
+## Provider-neutral moving-object positions
+
+Moving-body ephemeris providers now return one shared position record through `equatorial-position.js`:
+- `targetId`: stable application object identifier.
+- `epochMs`: calculation epoch as Unix milliseconds.
+- `frame`: `equatorial-of-date`.
+- `rightAscensionDegrees`: right ascension normalized to degrees (provider APIs may use hours internally).
+- `declinationDegrees`: declination in degrees.
+- `distanceAu`: distance in astronomical units when the provider supplies it; omitted for direction-only results.
+- `origin`: `topocentric` or `geocentric`, retained explicitly rather than silently treating the origins as interchangeable.
+- `providerId`: identifies the calculation adapter that produced the record.
+
+The provider dispatcher in `planet-ephemeris.js` knows only the `calculate(body, { date, observer })` provider contract. The Astronomy Engine adapter and the project's approximate two-body Kepler adapter own their respective calculation details. Galilean moon results are normalized to the same output record, while retaining their batch calculation path.
+
+The renderer-facing orchestration remains in `main.js`: it converts right ascension from degrees to the Astronomy Engine Horizon API's hour input and performs the existing observer/horizon and Three.js updates. This stage does not alter the underlying ephemeris algorithms.
+
+This is an initial moving-object boundary, not yet a universal model for every catalogue type. Fixed-star bulk coordinates remain in their existing typed-array path; they should only join a shared interface if a future use case benefits without sacrificing the efficient batch representation. A new provider can be added by implementing the small provider contract and returning the shared position record. It does not need JPL fixtures to be eligible.
+
+The provider-contract tests verify dispatch, output units, epoch, frame, origin and adapter behavior with deterministic stubs. They do not establish independent astronomical accuracy. JPL or another trusted reference remains an optional accuracy benchmark for suitable objects and algorithms, separate from provider compatibility and modularity.
