@@ -1,0 +1,11 @@
+/* Equatorial ephemerides for Jupiter's Galilean moons. */
+export function createGalileanMoonEphemerisCalculator(Astronomy,GALILEAN){
+ return function calculateGalileanMoonEquatorialPositions(date){
+  const moons=Astronomy.JupiterMoons(date),jupiter=Astronomy.GeoVector('Jupiter',date,true),rotation=Astronomy.Rotation_EQJ_EQD(date);
+  return GALILEAN.map(([,key])=>{
+   const q=moons[key],v=new Astronomy.Vector(jupiter.x+q.x,jupiter.y+q.y,jupiter.z+q.z,jupiter.t);
+   const eq=Astronomy.EquatorFromVector(Astronomy.RotateVector(rotation,v));
+   return {ra:eq.ra,dec:eq.dec,dist:eq.dist};
+  });
+ };
+}
