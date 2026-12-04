@@ -401,3 +401,8 @@
 - No application HTML/CSS/JS source changed and no deployment was initiated. The Pages workflow is configured to require this combined check, but its last attempted run occurred before the final Node test-command correction and failed on that test-runner invocation; do not claim a successful publish-gate execution for Stage 12B until it runs again.
 - Scope: this is an actual desktop headless Chromium execution of the app and real CDN libraries, not a physical Samsung Android 9 / Chrome test. Sensors, camera permission/video, real geolocation, real Nominatim/Overpass services, populated map geometry, visual correctness, and independent astronomical accuracy remain untested.
 - Next sensible validation increment: extend browser smoke coverage with a small, separately controlled denied-geolocation or representative Overpass fixture scenario only when useful; keep deterministic and avoid claiming physical-device validation.
+
+
+### Stage 12B record clarification
+- Handoff check: test workflow 47315701181 subsequently completed successfully; the Stage 12A map-builder structural assertion is confirmed passed.
+- Clarification on publishing: Pages workflow 47327548187 was triggered by the workflow-file update, but its automated-check step failed before the Pages repository checkout and publish steps. Therefore no Pages deployment occurred; saying the workflow was not initiated would be inaccurate.
