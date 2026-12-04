@@ -214,7 +214,17 @@ try {
   }));
 } finally {
   try { if (ws && ws.readyState === WebSocket.OPEN) ws.close(); } catch {}
-  if (chrome && chrome.exitCode === null) chrome.kill('SIGTERM');
-  if (tempProfile) rmSync(tempProfile, { recursive: true, force: true });
+  if (chrome && chrome.exitCode === null) {
+    const closed = new Promise(resolve => chrome.once('close', resolve));
+    chrome.kill('SIGKILL');
+    await Promise.race([closed, delay(3000)]);
+  }
+  if (tempProfile) {
+    try {
+      rmSync(tempProfile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    } catch (error) {
+      console.warn('Could not remove temporary Chromium profile:', error.message);
+    }
+  }
   await new Promise(resolve => server.close(resolve));
 }
