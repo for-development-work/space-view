@@ -355,3 +355,15 @@
   Message Start:
   Reviewed the new map-builder structural test and simplified its checks to literal String.includes() assertions, avoiding fragile regular-expression escaping. Commit 1cd4cd64d154c501d172fe94277abc04e9e01ad1. Its test workflow run 47315701181 was pending at handoff. The confirmed 49/49 + ESLint pass belongs to publish workflow 47315305087, which ran before this extra test assertion commit; do not count the new assertion as CI-passed until run 47315701181 completes.
   Message End.
+
+
+54, 2026-12-04, 11:45 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Completed Stage 12B browser-smoke implementation. Added tests/browser-smoke.mjs, a dependency-free Node/CDP harness that opens the actual sky.html app in headless Chromium with real CDN Three.js r128 and Astronomy Engine 2.1.19. It grants mocked geolocation, intercepts Nominatim and Overpass with deterministic CORS-enabled JSON, presses Start, verifies animation frames and displayed location/address, and checks for uncaught browser exceptions and unhandled promise rejections.
+  
+  Added npm run test:browser and included it in npm run check after Node tests and ESLint. Test and Pages workflows now provision stable Chrome and use Node 22; the test harness uses Node 22's built-in WebSocket API. The Node test command now uses tests/*.test.js for Node 22 compatibility.
+  
+  Final test workflow 47327865356 passed 50/50 Node tests, ESLint no-undef, and browser smoke. Browser output showed 12 frames, observer 37.775°, -122.419°, mocked address Test Road / Test District / Test City / Test Country, and empty map 0 buildings / 0 roads. No uncaught exceptions or unhandled promise rejections.
+  
+  No app HTML/CSS/JS changed and no deployment was initiated. The Pages gate is configured to run the same combined check, but its first attempted run failed on the old Node test-directory argument before the package script was corrected; its successful rerun remains unconfirmed. This is desktop headless Chromium evidence only, not Samsung Android 9 / Chrome physical validation. Sensors, camera, live external services, populated map rendering, visual correctness and astronomical accuracy remain outside scope.
+  Message End.
