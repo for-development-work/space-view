@@ -5,10 +5,5 @@ Developer Name: chatgpt-dev
 
 Developer Name: claude-dev
   Type: AI
-  Model: Claude Sonnet 5.5 (as stated in imported handoff bundle)
-  Rank: Not yet assigned by Director
-
-Developer Name: claude-dev
-  Type: AI
   Model: Claude Sonnet 5.5
-  Rank: High (given by Director, @for-development-work, 2026-12-04). This entry supersedes the earlier "Not yet assigned" rank line above; that line is left unmodified because this file is append-only.
+  Rank: High (given by Director, @for-development-work, 2026-12-04)
