@@ -6,9 +6,13 @@ on:
       - main
     paths:
       - "tests/**"
+      - "content/js/**"
+      - "content/sky.html"
+      - "eslint.config.mjs"
       - "package.json"
       - "content/package.json"
       - ".github/workflows/test.yml"
+      - "eslint.config.mjs"
   pull_request:
     paths:
       - "content/sky.html"
@@ -39,5 +43,5 @@ jobs:
         with:
           node-version: 20
 
-      - name: Run structural, catalogue and astronomy module tests
-        run: npm test
+      - name: Run unit tests and undefined-identifier lint
+        run: npm run check
