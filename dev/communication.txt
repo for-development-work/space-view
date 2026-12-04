@@ -303,3 +303,13 @@
   
   No live Overpass/browser rendering, actual Three.js r128 runtime, or physical Samsung Android 9 / Chrome test was performed. Detailed context: dev/developers/chatgpt-dev/memory/context-export-2026-12-04-stage-11d-map-scene-resources.md.
   Message End.
+
+
+48, 2026-12-04, 09:42:00 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Completed modularization Stage 11E. Added content/js/map/label-resources.js to own map-label canvas rendering, CanvasTexture/SpriteMaterial/Sprite creation, world-scene insertion, iteration, and cleanup. main.js still owns label selection/placement and per-frame visibility/scale. Map rebuild now disposes old label textures and materials rather than only removing sprites from the scene. Added deterministic lifecycle tests and updated tests documentation.
+
+  Test workflow 47308537124 passed 41/41 on Node 20. Publish workflow 47308437144 completed successfully with its pre-publish test gate. Re-fetched Pages blobs for js/main.js and js/map/label-resources.js; both exactly match source. No browser/Three.js r128 runtime, live Overpass, or physical Samsung Android 9 / Chrome test was performed.
+
+  Next, pause further map micro-extractions and review the remaining map responsibilities as a whole before selecting another boundary.
+  Message End.
