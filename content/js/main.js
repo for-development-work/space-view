@@ -1,6 +1,7 @@
 import { createDwarfOrbitCalculator } from './astronomy/dwarf-orbits.js';
 import { createStarEphemerisCalculator } from './astronomy/star-ephemeris.js';
 import { createOrbitEphemerisCalculator } from './astronomy/orbit-ephemeris.js';
+import { createGalileanMoonEphemerisCalculator } from './astronomy/galilean-moons.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -61,10 +62,11 @@ const objs=DEF.map(([name,col,size])=>{
 
 
 const moonObjs=GALILEAN.map(([name,key,col])=>{const grp=new THREE.Group(),m=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));m.scale.set(1.5,1.5,1);grp.add(m);const l=label(name,col,12);grp.add(l);scene.add(grp);return{name,key,grp,m,l,col,rkm:RKM[name],ang:0,alt:-90,dist:5,big:false,isMoon:true}});
+const calculateGalileanMoonEquatorialPositions=createGalileanMoonEphemerisCalculator(Astronomy,GALILEAN);
 function updateGalileanMoons(d,obs){
- const jm=Astronomy.JupiterMoons(d),jv=Astronomy.GeoVector('Jupiter',d,true),rot=Astronomy.Rotation_EQJ_EQD(d);
- for(const o of moonObjs){const q=jm[o.key],v=new Astronomy.Vector(jv.x+q.x,jv.y+q.y,jv.z+q.z,jv.t),eq=Astronomy.EquatorFromVector(Astronomy.RotateVector(rot,v)),h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,'normal');
-  o.grp.position.copy(dirOf(h.azimuth*D,h.altitude*D).multiplyScalar(R));o.alt=h.altitude;o.dist=eq.dist;o.ang=2*Math.atan(o.rkm/(eq.dist*149597870.7))/D}
+ const positions=calculateGalileanMoonEquatorialPositions(d);
+ moonObjs.forEach((o,i)=>{const eq=positions[i],h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,'normal');
+  o.grp.position.copy(dirOf(h.azimuth*D,h.altitude*D).multiplyScalar(R));o.alt=h.altitude;o.dist=eq.dist;o.ang=2*Math.atan(o.rkm/(eq.dist*149597870.7))/D});
 }
 
 
