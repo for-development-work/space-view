@@ -313,3 +313,15 @@
 
   Next, pause further map micro-extractions and review the remaining map responsibilities as a whole before selecting another boundary.
   Message End.
+
+
+49, 2026-12-04, 09:54 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Completed modularization Stage 11F. Added content/js/camera-stream.js to own getUserMedia acquisition, video srcObject attachment, stream tracking, track shutdown, and detachment. main.js retains the camera selector, rear-facing preference, video display, canvas opacity, and existing permission-error UI.
+
+  The module also handles stale asynchronous requests: if Camera is switched Off while permission/device acquisition is pending, a subsequently resolved stream is stopped and never attached. A newer request similarly supersedes an older pending request. Added seven deterministic tests covering acquisition/attachment, multi-track cleanup, stop-before-resolution, overlapping requests, active/stale failures, and unsupported capture.
+
+  Final test workflow 47310636759 passed 48/48 on Node 20. Publish workflow 47310595541 succeeded with its automated-test gate and publish steps. Re-fetched Pages blobs for js/main.js and js/camera-stream.js exactly match source. No browser camera permission/video runtime or physical Samsung Android 9 / Chrome test was performed.
+
+  Next, review camera acquisition in the context of the wider startup/permissions flow before selecting another boundary. Do not extract camera UI or compositing mechanically.
+  Message End.
