@@ -286,3 +286,14 @@ This inventory was based on a fresh fetch of the complete canonical source and c
 ### Stage 10B1 follow-up — dwarf geocentric light-time check
 - Extended the dwarf test to cover the geocentric vector calculation: Earth heliocentric vector subtraction, one light-time iteration, and expected time-shift behavior. The test derives the expected light-time from the first geocentric range and accounts for JavaScript Date's millisecond resolution.
 - Final CI run 47296837547 passes all 16 tests (Node 20.20.2). This remains a deterministic stub test, not validation of the Astronomy Engine implementation or the scientific quality of the custom dwarf orbit.
+
+
+## Provider-neutral moving-object ephemeris boundary (2026-12-04)
+- Added `content/js/astronomy/equatorial-position.js` as the shared position-record contract: stable target ID, Unix-millisecond epoch, equatorial-of-date frame, RA degrees, declination degrees, optional AU distance, explicit geocentric/topocentric origin, and provider ID.
+- Added provider adapters: `astronomy-engine-provider.js` wraps the existing `Astronomy.Equator(target,date,observer,true,true)` call and labels its output topocentric; `kepler-orbit-provider.js` wraps the existing custom two-body dwarf calculation and labels its output geocentric.
+- Reworked `planet-ephemeris.js` into a provider registry dispatcher. Body descriptors now declare a provider key and provider-specific configuration. The dispatcher only calls `calculate(body,{date,observer})` and preserves catalogue order; it no longer knows about Astronomy Engine or Kepler elements.
+- Galilean moon calculations retain their efficient batch path but normalize each output to the same shared record, with geocentric origin.
+- `main.js` consumes the shared record and converts RA degrees back to hours only at the Astronomy Engine Horizon API boundary. Existing Horizon, rise/set, distance/angular-size, scene and frame orchestration remain in place.
+- Fixed-star bulk coordinates intentionally remain a typed-array interface. Do not force high-volume catalogue output into per-object records without a demonstrated benefit.
+- Added deterministic tests for record units/metadata, direction-only records without distance, both current provider adapters, registry routing/order/missing-provider behavior, and normalized Galilean moon output. Final publish workflow run 47299464246 passed all 20 tests and completed its publish steps. The first run caught a missing Galilean target-name binding; corrected before the passing run.
+- This is an initial moving-object provider boundary, not a universal interface for every future object type. New objects still require suitable data and a valid calculation model. JPL is optional independent accuracy evidence, not a provider or modularity requirement. No new celestial object or ephemeris algorithm was added. No real-browser or physical Samsung Android 9 / Chrome runtime test was performed.
