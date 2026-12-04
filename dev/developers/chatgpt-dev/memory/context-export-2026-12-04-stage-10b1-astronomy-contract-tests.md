@@ -6,14 +6,15 @@ Prompt: Continue (Director: @for-development-work)
 
 ## Scope and decisions
 
-Continued from Stage 10A's automated test foundation. Added repeatable deterministic regression tests for the five extracted astronomy modules. The aim is to preserve module API contracts and selected mathematical/control-flow invariants during future refactoring, without introducing a test framework, build tool, or runtime dependency.
+Continued from Stage 10A's automated test foundation. Added repeatable deterministic regression tests for all five extracted astronomy modules. The aim is to preserve module API contracts and selected mathematical/control-flow invariants during future refactoring, without introducing a test framework, build tool, or runtime dependency.
 
 This is **Stage 10B1**, not completion of all Stage 10B. Independent ephemeris accuracy fixtures remain a separate task.
 
 ## Changes
 
 - Added `tests/astronomy-contract.test.js`:
-  - Dwarf orbit: circular orbit at J2000 epoch and the expected unit perihelion vector.
+  - Dwarf orbit: circular orbit at J2000 epoch and expected unit perihelion vector.
+  - Dwarf geocentric ephemeris: Earth-vector subtraction and the existing single light-time iteration.
   - Fixed stars: RA/Dec output ordering, lengths, and Float32Array result contract.
   - Orbit ephemeris: Moon, Kepler dwarf, and standard-body branches; deterministic sample cadence; expected Earth-vector subtraction behavior.
   - Galilean moons: each moon vector is added to Jupiter's geocentric vector in catalogue order.
@@ -24,13 +25,10 @@ This is **Stage 10B1**, not completion of all Stage 10B. Independent ephemeris a
 
 ## CI and corrections
 
-- First CI run 47296156607 failed because the orbit test double omitted `Astronomy.RotateVector`.
-- Second run 47296238614 failed because the expected HelioVector call count omitted the initial Earth vector requested by the production algorithm.
-- Corrected the test double and expected call sequence.
-- Final run [47296327636](https://github.com/for-development-work/space-view/actions/runs/47296327636) succeeded: **15 passed, 0 failed**, Node 20.20.2.
-- Test source commit: `89f6a0054b8d7ce31f79270b226e6f5d55d80241`.
-- Fixture correction: `d0902fa962e97fe64743e62a5d662c0a129d608e`.
-- Documentation/workflow commits: `cff22c2d3d45a62b0bbcec061f2421d86743fadf`, `8dd752822d0f163279ceb16b2ebd6967dc368751`, `96b890ea679808225d1b595c9e6c623f35d501de`, `b3644ada1a0544128dc219ce8afb2afb0232307e`, `9b559c22e8ad223a8a349564df7d02cea5117367`.
+- Several initial test runs caught omissions in the deterministic test doubles and assumptions in expected call counts/time precision. The test fixtures were corrected to reflect the actual production call sequence (including Earth's initial heliocentric vector, body plus geocentric vectors per light-time iteration, and JavaScript Date's millisecond precision).
+- Final run [47296837547](https://github.com/for-development-work/space-view/actions/runs/47296837547) succeeded: **16 passed, 0 failed**, Node 20.20.2.
+- Main test file: `tests/astronomy-contract.test.js`; final source commit `b1789552f280e3ecb0aa7ab88db75407df0dc6a4`, with subsequent fixture corrections `fa7f0d46d05daaf9d205cdcd15d587c68d072adb`, `3a8e14512d9f357d45f58e11360f830ec4d84e51`, `c8b69aa7c1225f48f69c079c02c118f6fc40ac50`, `b1789552f280e3ecb0aa7ab88db75407df0dc6a4`, and `3675a1fdd577910521f1abfd09b2252a91e5c8b1`.
+- Test documentation follow-up commit: `930d57d0f02ed1d7e5ee0d5dac8a040dc7410f8c).
 
 ## Validation boundaries
 
@@ -48,4 +46,3 @@ Do not compare a geocentric Astronomy Engine result with a topocentric Horizons 
 2. Compare them against the real Astronomy Engine implementation with documented per-coordinate tolerances.
 3. Add dwarf-planet reference checks separately and quantify expected limitations of the simplified two-body propagator.
 4. After the accuracy/reference suite is established, proceed to Stage 10C browser startup/integration tests.
-
