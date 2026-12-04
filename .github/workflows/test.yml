@@ -1,4 +1,4 @@
-name: Test application structure, catalogues and astronomy modules
+name: Unit and undefined-identifier checks
 
 on:
   push:
@@ -12,7 +12,6 @@ on:
       - "package.json"
       - "content/package.json"
       - ".github/workflows/test.yml"
-      - "eslint.config.mjs"
   pull_request:
     paths:
       - "content/sky.html"
@@ -22,6 +21,7 @@ on:
       - "package.json"
       - "content/package.json"
       - ".github/workflows/test.yml"
+      - "eslint.config.mjs"
   workflow_dispatch:
 
 permissions:
