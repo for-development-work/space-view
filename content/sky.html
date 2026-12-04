@@ -177,6 +177,12 @@ function dbg(hd,pt){
  const hdg=(v)=>v===null?'—':v.toFixed(1)+'°';
  const delta=ah!==null&&rh!==null?wrap(ah-rh).toFixed(1)+'°':'—';
  $('dbg').textContent='secure: '+(isSecureContext?'yes':'NO')+' | in frame: '+fr+'\ngeo: '+permState+' | '+lastGeo+'\nsensor: '+evType+(evAbs===false?' (relative, north unreliable)':'')+' | '+sSrc+' | filter '+(tau?tau+'ms':'off')+(sErr?' | ERR '+sErr:'')+' | events '+nEv+(nEv?'':' ⚠ NONE')+' | last '+age+'\n'+(dev?'alpha '+dev.a.toFixed(0)+' beta '+dev.b.toFixed(0)+' gamma '+dev.g.toFixed(0):'-')+'\nusing: '+used+' | abs '+nA+(eA?' ERR '+eA:'')+' | rel '+nR+(eR?' ERR '+eR:'')+'\nA q(x,y,z,w): '+(haveA?fmtQ(qa):'—')+'\nR q(x,y,z,w): '+(haveR?fmtQ(qr):'—')+'\nA heading '+hdg(ah)+' | R heading '+hdg(rh)+' | Δ '+delta+'*\n*R heading is relative-reference; Δ is diagnostic only\ncompass raw '+phiT.toFixed(1)+'° smoothed '+phiS.toFixed(1)+'° align offset '+yawOff.toFixed(1)+'°'}
+// Keep uncaught animation-loop errors visible on mobile, where the browser console is not readily available.
+addEventListener('error',e=>{
+ const d=$('dbg');if(!d)return;
+ d.style.display='block';
+ d.textContent='RUNTIME ERROR — animation may have stopped\n'+(e.message||'Unknown error')+'\n'+(e.filename||'inline script')+':'+(e.lineno||'?')+':'+(e.colno||'?')+'\n'+(e.error&&e.error.stack?e.error.stack:'No stack trace available');
+});
 $('locb').onclick=locate;
 let fbOn=false;
 function fbEvents(){if(fbOn)return;fbOn=true;sSrc='DeviceOrientation events';addEventListener('ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation',onOri)}
