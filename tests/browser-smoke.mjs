@@ -84,7 +84,10 @@ async function jsonResponse(requestId, body) {
   await command('Fetch.fulfillRequest', {
     requestId,
     responseCode: 200,
-    responseHeaders: [{ name: 'Content-Type', value: 'application/json; charset=utf-8' }],
+    responseHeaders: [
+      { name: 'Content-Type', value: 'application/json; charset=utf-8' },
+      { name: 'Access-Control-Allow-Origin', value: '*' }
+    ],
     body: Buffer.from(JSON.stringify(body)).toString('base64')
   });
 }
