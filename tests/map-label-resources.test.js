@@ -47,6 +47,13 @@ test('map label owner preserves canvas styling, sprite placement and scene inser
  assert.equal(env.calls.added[0],sprite);
 });
 
+test('long labels retain the existing canvas font-size fitting rule',()=>{
+ const env=makeEnvironment(),owner=createMapLabelResources(env);
+ owner.add('A very long road name that needs to fit','#9fd0ff',0,0,0);
+ const expected=Math.floor(36*496/('A very long road name that needs to fit'.length*20));
+ assert.equal(env.calls.stroke.font,'600 '+expected+'px system-ui');
+});
+
 test('clear removes sprites and disposes each CanvasTexture and SpriteMaterial exactly once',()=>{
  const env=makeEnvironment(),owner=createMapLabelResources(env);
  owner.add('Building','#ffe9a8',1,2,3);
