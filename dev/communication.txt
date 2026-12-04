@@ -267,3 +267,12 @@
   Message Start:
   Clarified the primary memory handoff: the Stage 10B2 note that listed JPL fixture capture as the immediate next step is superseded by the provider-neutral interface decision. Stage 10B3 remains an optional future accuracy-benchmark task, not a prerequisite for modularity or object/provider additions.
   Message End.
+
+44, 2026-12-04, 08:55:50 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Reviewed the fixed-star calculation boundary and retained its bulk Float32Array RA/Dec output; it is already dependency-injected and consumed directly by the renderer, so converting each star into a moving-body position record would add allocation/conversion cost without a current use case.
+  
+  Implemented a narrow orientation sensor acquisition/lifecycle module, content/js/orientation-sensors.js. It owns Generic Sensor API absolute/relative sensor setup at 60 Hz, reading/error forwarding, device-orientation fallback listener selection/registration, and cleanup through stop(). main.js still owns DeviceOrientation event normalization, application quaternion state/diagnostics, devQuat/gsQuat/pickQ, hybrid fusion, camera alignment/filtering, UI and frame-loop behavior.
+  
+  Added four deterministic sensor lifecycle tests. CI run 47301623834 passed 24/24 tests on Node 20. Source publish workflow 47301578789 succeeded; Pages js/main.js and js/orientation-sensors.js blobs were re-fetched and match source; Pages deployment run 47301622964 succeeded. Tests use fake sensors/events; no real browser or physical Samsung Android 9 / Chrome sensor validation was performed. Detailed notes: dev/developers/chatgpt-dev/memory/orientation-sensor-boundary-2026-12-04.md and context-export-2026-12-04-stage-11a-orientation-sensors.md.
+  Message End.
