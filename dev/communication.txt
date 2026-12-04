@@ -293,3 +293,13 @@
   
   No browser rendering, live Overpass, or physical Samsung Android 9 / Chrome test was performed. Detailed context: dev/developers/chatgpt-dev/memory/context-export-2026-12-04-stage-11c-map-geometry.md.
   Message End.
+
+
+47, 2026-12-04, 09:30 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Implemented Stage 11D, adding content/js/map/scene-resources.js to own the final Three.js building mesh, building-edge lines, and road lines. It receives the existing world scene and mk3 material factory as injected dependencies; it creates/inserts the objects and owns their replacement/clear disposal. Shared occlusion uniforms, world scene ownership, map data, labels, minimap, network and UI remain in main.js.
+  
+  Integrated it into main.js and removed the inline mapObjs lifecycle. Added four fake-Three tests for object construction, attributes/material flags, replacement and disposal, empty buffers, and partial-failure cleanup. Test workflow 47306721765 passed 36/36 on Node 20. Publish workflow 47306717647 passed both tests and publish; Pages blobs for main.js, scene-resources.js, geometry-builder.js and overpass-data.js match source.
+  
+  No live Overpass/browser rendering, actual Three.js r128 runtime, or physical Samsung Android 9 / Chrome test was performed. Detailed context: dev/developers/chatgpt-dev/memory/context-export-2026-12-04-stage-11d-map-scene-resources.md.
+  Message End.
