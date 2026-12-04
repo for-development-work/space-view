@@ -388,3 +388,8 @@ This inventory was based on a fresh fetch of the complete canonical source and c
 - Passing CI run 47327865356: 50/50 Node tests, ESLint no-undef, and browser smoke all passed. Browser reported 12 RAF frames, observer 37.775°, -122.419°, mocked address Test Road / Test District / Test City / Test Country, and 0 buildings / 0 roads; zero uncaught exceptions and unhandled promise rejections.
 - The publish workflow's first post-change attempt 47327548187 failed before publishing because Node 22 no longer accepted the prior node --test tests directory argument. package.json was corrected to node --test tests/*.test.js and the independent test workflow then passed. The publish gate itself has not yet been re-run successfully after this correction.
 - Not covered: Samsung Android 9 / Chrome physical device, orientation sensor hardware, camera permissions/video, actual GPS, live Nominatim/Overpass, populated map rendering, pixel/visual correctness, or ephemeris accuracy. Browser smoke is desktop Chromium runtime evidence only.
+
+
+### Stage 12B record clarification
+- Handoff check: test workflow 47315701181 subsequently completed successfully; the Stage 12A map-builder structural assertion is confirmed passed.
+- Clarification on publishing: Pages workflow 47327548187 was triggered by the workflow-file update, but its automated-check step failed before the Pages repository checkout and publish steps. Therefore no Pages deployment occurred; saying the workflow was not initiated would be inaccurate.
