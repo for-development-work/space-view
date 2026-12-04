@@ -60,9 +60,9 @@ test('dwarf geocentric ephemeris subtracts Earth and applies one light-time iter
 
   const firstRange = Math.hypot(9, 3, 1);
   const lightDays = firstRange * 499.004783836 / 86400;
-  assert.equal(vectorCalls.length, 2);
+  assert.equal(vectorCalls.length, 4); // body and geocentric vectors for each iteration
   assert.equal(vectorCalls[0].t.date, date);
-  close(vectorCalls[1].t.date.getTime(), date.getTime() - lightDays * 86400000, 1e-5);
+  close(vectorCalls[2].t.date.getTime(), date.getTime() - lightDays * 86400000, 1e-5);
   assert.deepEqual(earthCalls, [['Earth', date]]);
   close(result.x, 9);
   close(result.y, 3);
