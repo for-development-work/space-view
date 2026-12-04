@@ -1,5 +1,6 @@
 import { createDwarfOrbitCalculator } from './astronomy/dwarf-orbits.js';
 import { createStarEphemerisCalculator } from './astronomy/star-ephemeris.js';
+import { createOrbitEphemerisCalculator } from './astronomy/orbit-ephemeris.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -347,12 +348,9 @@ const ON=96;
 const orbs=Object.keys(PER).map(n=>{const o=objs.find(x=>x.name===n),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(ON*3),3));
  const l=new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:o.col,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));l.frustumCulled=false;l.visible=false;scene.add(l);return{o,l,ra:new Float32Array(ON),dec:new Float32Array(ON)}});
 let orbOn=false,orbT0=-1e18,orbH=0;
-function orbRD(d){const rot=Astronomy.Rotation_EQJ_EQD(d),ea=Astronomy.HelioVector('Earth',d);
- for(const ob of orbs){const P=PER[ob.o.name]*864e5;
-  for(let i=0;i<ON;i++){const t=new Date(d.getTime()+P*i/ON);let v;
-   if(ob.o.name==='Moon')v=Astronomy.GeoMoon(t);else{const h=ob.o.kepler?dwarfHelioVector(ob.o.kepler,t):Astronomy.HelioVector(ob.o.name,t);v=new Astronomy.Vector(h.x-ea.x,h.y-ea.y,h.z-ea.z,h.t)}
-   const e=Astronomy.EquatorFromVector(Astronomy.RotateVector(rot,v));ob.ra[i]=e.ra;ob.dec[i]=e.dec}}
- orbT0=d.getTime()}
+const calculateOrbitEquatorialPositions=createOrbitEphemerisCalculator(Astronomy,dwarfHelioVector,ON);
+const orbitEphemerisDescriptors=orbs.map(ob=>({name:ob.o.name,kepler:ob.o.kepler,periodDays:PER[ob.o.name]}));
+function orbRD(d){const positions=calculateOrbitEquatorialPositions(d,orbitEphemerisDescriptors);positions.forEach((p,i)=>{orbs[i].ra.set(p.ra);orbs[i].dec.set(p.dec)});orbT0=d.getTime()}
 function orbUpdate(){
  if(!orbOn){for(const ob of orbs)ob.l.visible=false;return}
  const now=performance.now();if(now-orbH<500)return;orbH=now;
