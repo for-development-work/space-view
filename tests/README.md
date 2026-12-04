@@ -17,6 +17,7 @@ Current coverage:
 - Overpass building/road normalization, local-coordinate conversion, tag/name handling, and height bounds.
 - Map geometry buffer construction, road-segment conversion, per-building failure isolation, temporary Three.js geometry disposal, and 40-record async progress/yield cadence.
 - Map scene-resource creation, replacement, empty-buffer handling, and disposal of owned geometries/materials.
+- Map-label canvas texture/material creation, sprite scene membership, repeated-clear disposal, and partial insertion failure cleanup.
 - Static celestial catalogue integrity (body metadata, Galilean moons, Kepler elements, orbital periods, star coordinates and constellation indices).
 
 ## Astronomy module regression checks
