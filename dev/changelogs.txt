@@ -253,3 +253,10 @@
     Prompt: 'Continue' made by (@for-development-work),
     Reasoning: Post-write verification caught a formatting error in the newly appended communication message. The communication guide requires the date and UTC time in separate fields. Since the log is append-only, the original entry was not edited; a new entry records the correction. No application source or deployment files changed.
     Changelog End.
+
+
+2026-12-04, 06:04:30 UTC, 38, Changes made by (@chatgpt-dev) in 3c5318ffe75cf140e8d74c3d6186e9720d3f792c and e0caf6de5479875ebbdac57848bdbd9e54b985b2:
+    Changes: Extracted the inline application JavaScript body from content/sky.html into content/js/main.js as a native ES module. Preserved the 65,475-character script body and prepended explicit bindings for globalThis.THREE and globalThis.Astronomy. Replaced the inline script with a type=module entry while retaining both classic CDN scripts before it. No internal functions were split. Updated the module map and primary developer memory; appended communication entry 28; created a dated context export.
+    Prompt: 'Continue' made by (@for-development-work),
+    Reasoning: Stage 1 established a published JS asset path, so the next low-risk step was to move the complete application script intact rather than split its highly coupled lexical scope. Native ES modules defer execution until parsing is complete; the classic CDN scripts remain parser-blocking and precede the module, making the two library globals available when the module evaluates. Explicit bindings provide a first controlled dependency boundary without rewriting every existing reference. Static checks confirmed syntax, unchanged DOM IDs/order, worker source, frame loop and auto-start. The existing workflow successfully deployed both files, and Pages blobs match source blobs. This is deployment verification, not browser or physical-device runtime verification.
+    Changelog End.
