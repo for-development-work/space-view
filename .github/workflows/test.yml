@@ -16,6 +16,7 @@ on:
       - "content/js/**"
       - "tests/**"
       - "package.json"
+      - "content/package.json"
       - ".github/workflows/test.yml"
   workflow_dispatch:
 
