@@ -6,6 +6,9 @@ import { createStarEphemerisCalculator } from '../content/js/astronomy/star-ephe
 import { createOrbitEphemerisCalculator } from '../content/js/astronomy/orbit-ephemeris.js';
 import { createGalileanMoonEphemerisCalculator } from '../content/js/astronomy/galilean-moons.js';
 import { createPlanetEphemerisCalculator } from '../content/js/astronomy/planet-ephemeris.js';
+import { createEquatorialPosition } from '../content/js/astronomy/equatorial-position.js';
+import { createAstronomyEngineProvider } from '../content/js/astronomy/astronomy-engine-provider.js';
+import { createKeplerOrbitProvider } from '../content/js/astronomy/kepler-orbit-provider.js';
 
 const close = (actual, expected, tolerance = 1e-10) =>
   assert.ok(Math.abs(actual - expected) <= tolerance,
@@ -171,43 +174,130 @@ test('Galilean moon ephemeris adds each moon vector to Jupiter in catalogue orde
 
   assert.equal(result.length, 4);
   result.forEach((position, i) => {
-    close(position.ra, 11 + i);
-    close(position.dec, 22);
-    close(position.dist, 33);
+    assert.equal(position.targetId, moonKeys[i]);
+    assert.equal(position.frame, 'equatorial-of-date');
+    assert.equal(position.origin, 'geocentric');
+    assert.equal(position.providerId, 'astronomy-engine-galilean');
+    close(position.rightAscensionDegrees, (11 + i) * 15);
+    close(position.declinationDegrees, 22);
+    close(position.distanceAu, 33);
+    assert.equal(position.epochMs, date.getTime());
   });
 });
 
-test('planet ephemeris dispatches standard and dwarf bodies without reordering', () => {
+test('equatorial position contract normalizes units and records provenance', () => {
+  const date = new Date('2026-05-06T07:08:09Z');
+  const position = createEquatorialPosition({
+    targetId: 'Mars',
+    date,
+    equatorial: { ra: 12.5, dec: -4.25, dist: 1.42 },
+    origin: 'topocentric',
+    providerId: 'test-provider'
+  });
+
+  assert.deepEqual(position, {
+    targetId: 'Mars',
+    epochMs: date.getTime(),
+    frame: 'equatorial-of-date',
+    rightAscensionDegrees: 187.5,
+    declinationDegrees: -4.25,
+    origin: 'topocentric',
+    providerId: 'test-provider',
+    distanceAu: 1.42
+  });
+});
+
+test('equatorial position contract permits direction-only results without distance', () => {
+  const date = new Date('2026-05-06T07:08:09Z');
+  const position = createEquatorialPosition({
+    targetId: 'CustomStar',
+    date,
+    equatorial: { ra: 2, dec: 30 },
+    origin: 'geocentric',
+    providerId: 'catalogue-provider'
+  });
+  assert.equal(position.rightAscensionDegrees, 30);
+  assert.equal(position.declinationDegrees, 30);
+  assert.equal(Object.hasOwn(position, 'distanceAu'), false);
+});
+
+test('Astronomy Engine provider adapts standard bodies to the shared position contract', () => {
   const calls = [];
   const Astronomy = {
     Equator: (...args) => {
       calls.push(args);
-      return { source: 'standard', name: args[0] };
+      return { ra: 8, dec: 16, dist: 2.5 };
     }
   };
-  const dwarfEquator = (...args) => {
-    calls.push(['dwarf', ...args]);
-    return { source: 'dwarf', elements: args[0] };
-  };
-  const calculate = createPlanetEphemerisCalculator(Astronomy, dwarfEquator);
+  const provider = createAstronomyEngineProvider(Astronomy);
   const date = new Date('2026-05-06T07:08:09Z');
   const observer = { latitude: 12, longitude: 34 };
-  const elements = { id: 'dwarf-elements' };
+  const result = provider.calculate(
+    { id: 'Mars', ephemeris: { target: 'Mars' } },
+    { date, observer }
+  );
+
+  assert.deepEqual(calls, [['Mars', date, observer, true, true]]);
+  assert.equal(result.targetId, 'Mars');
+  assert.equal(result.providerId, 'astronomy-engine');
+  assert.equal(result.origin, 'topocentric');
+  assert.equal(result.rightAscensionDegrees, 120);
+  assert.equal(result.declinationDegrees, 16);
+  assert.equal(result.distanceAu, 2.5);
+});
+
+test('Kepler provider adapts custom orbital elements to the shared position contract', () => {
+  const calls = [];
+  const elements = { id: 'custom-elements' };
+  const date = new Date('2026-05-06T07:08:09Z');
+  const provider = createKeplerOrbitProvider((receivedElements, receivedDate) => {
+    calls.push([receivedElements, receivedDate]);
+    return { ra: 4, dec: -12, dist: 40 };
+  });
+  const result = provider.calculate(
+    { id: 'CustomDwarf', ephemeris: { elements } },
+    { date, observer: { latitude: 1, longitude: 2 } }
+  );
+
+  assert.deepEqual(calls, [[elements, date]]);
+  assert.equal(result.targetId, 'CustomDwarf');
+  assert.equal(result.providerId, 'kepler-two-body');
+  assert.equal(result.origin, 'geocentric');
+  assert.equal(result.rightAscensionDegrees, 60);
+  assert.equal(result.declinationDegrees, -12);
+  assert.equal(result.distanceAu, 40);
+});
+
+test('planet ephemeris dispatcher is provider-neutral and preserves catalogue order', () => {
+  const calls = [];
+  const providers = {
+    alpha: { calculate: (body, context) => {
+      calls.push(['alpha', body.id, context]);
+      return { targetId: body.id, providerId: 'alpha' };
+    }},
+    beta: { calculate: (body, context) => {
+      calls.push(['beta', body.id, context]);
+      return { targetId: body.id, providerId: 'beta' };
+    }}
+  };
+  const calculate = createPlanetEphemerisCalculator(providers);
+  const date = new Date('2026-05-06T07:08:09Z');
+  const observer = { latitude: 12, longitude: 34 };
   const bodies = [
-    { name: 'Mars' },
-    { name: 'Ceres', kepler: elements },
-    { name: 'Jupiter' }
+    { id: 'A', ephemeris: { provider: 'alpha' } },
+    { id: 'B', ephemeris: { provider: 'beta' } },
+    { id: 'C', ephemeris: { provider: 'alpha' } }
   ];
   const result = calculate(date, observer, bodies);
 
-  assert.deepEqual(result, [
-    { source: 'standard', name: 'Mars' },
-    { source: 'dwarf', elements },
-    { source: 'standard', name: 'Jupiter' }
-  ]);
+  assert.deepEqual(result.map(position => position.targetId), ['A', 'B', 'C']);
+  assert.deepEqual(result.map(position => position.providerId), ['alpha', 'beta', 'alpha']);
   assert.deepEqual(calls, [
-    ['Mars', date, observer, true, true],
-    ['dwarf', elements, date],
-    ['Jupiter', date, observer, true, true]
+    ['alpha', 'A', { date, observer }],
+    ['beta', 'B', { date, observer }],
+    ['alpha', 'C', { date, observer }]
   ]);
+  assert.throws(() => calculate(date, observer, [
+    { id: 'Missing', ephemeris: { provider: 'not-registered' } }
+  ]), /No ephemeris provider registered/);
 });
