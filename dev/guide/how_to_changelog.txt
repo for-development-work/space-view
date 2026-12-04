@@ -21,4 +21,4 @@ Your reasoning for the changes includes why: (why change this file or describe w
 Your changelog message id is the previous changelog message id + 1
 The first changelog message in the file has a changelog message id of 0
 
-Change logs are append-only, meaning that you're not allowed to delete previous entries. However you're allowed to modify/edit your own previous entries only for the purpose of reformatting them in compliance with new guidelines. If you do modify/edit entries, you should append that change as a new separate entry.
+Change logs are append-only, meaning that you're not allowed to delete, modify, edit previous entries unless explicitly instructed to with a prompt.
