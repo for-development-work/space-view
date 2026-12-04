@@ -24,3 +24,9 @@ The astronomy checks are not yet an independent accuracy benchmark: they do not 
 The full suite remains structural, catalogue and deterministic module-contract coverage. It does not execute the browser application, validate the real CDN libraries, establish end-to-end astronomical accuracy, test rendering or sensors, or replace physical-device checks. Browser integration tests are a later stage.
 
 The test workflow runs this suite for pull requests and for pushes that change the test/configuration files. The Pages publishing workflow also runs the same suite on application-source pushes and will not publish if the tests fail.
+
+## Independent JPL Horizons reference protocol
+
+The convention and capture requirements for numeric reference cases are documented in [`tests/fixtures/horizons/README.md`](fixtures/horizons/README.md). The app's standard-body path requests topocentric true-equator-of-date coordinates with aberration enabled. A suitable Horizons comparison uses an Earth topocentric observer table with quantity 2 (apparent RA/Dec), airless output, matching geodetic observer coordinates, and an explicit UT epoch. Horizons additionally models gravitational light deflection and has its own Earth-orientation conventions, so residuals must be measured before setting tolerances. Quantity 1 (astrometric ICRF RA/Dec) is not a direct match.
+
+No numeric reference fixture is committed yet: the live Horizons API response could not be retrieved in the development environment. Stage 10B2 is protocol-defined but not accuracy-validated. Do not claim an independent accuracy pass until fixture data and a real Astronomy Engine 2.1.19 runtime comparison are available.
