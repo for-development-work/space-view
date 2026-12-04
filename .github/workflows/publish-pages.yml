@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "content/sky.html"
+      - "content/css/**"
+      - "content/js/**"
       - ".github/workflows/publish-pages.yml"
   workflow_dispatch:
 
@@ -44,6 +46,16 @@ jobs:
       - name: Publish sky.html as index.html
         run: |
           cp "content/sky.html" "pages-site/index.html"
+          if [ -d "content/css" ]; then
+            mkdir -p "pages-site/css"
+            cp -R "content/css/." "pages-site/css/"
+            git -C pages-site add -A css/
+          fi
+          if [ -d "content/js" ]; then
+            mkdir -p "pages-site/js"
+            cp -R "content/js/." "pages-site/js/"
+            git -C pages-site add -A js/
+          fi
           git -C pages-site config user.name "github-actions[bot]"
           git -C pages-site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C pages-site add index.html
