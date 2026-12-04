@@ -177,3 +177,9 @@
     Prompt: 'Internal follow-up after info-card content update' made by (@for-development-work),
     Reasoning: The first implementation placed the small map inside a function called by the animation loop. Although functionally correct, that would allocate the object repeatedly. Moving it outside the function keeps the classification data static and reduces avoidable per-frame work. Verified one map declaration and preserved card row capacity and backdrop blur through source inspection; no browser/device test was performed.
     Changelog End.
+
+2026-12-04, 04:43:00, 27, Changes made by (@chatgpt-dev) in c1812f27ad1ccb9fbe9ff8ec56ab070f960973ea:
+    Changes: Corrected developer memory to identify content/sky.html as the canonical editable source and recorded the zoom-freeze diagnosis. Moved solar/lunar eclipse ephemeris searches out of the per-frame info-card update and into a lazy Web Worker. The UI reads cached/pending results; worker errors degrade gracefully without running the expensive search synchronously on the main thread.
+    Prompt: 'Update your github memory if its making you read the old prototype. Continue working on fixing website freezingwhen zooming into a celestial object and immediately before info card is shown.' made by (@for-development-work),
+    Reasoning: The Director's symptom occurs near the info-card reveal threshold. Current source inspection showed updateInfo2() is called each frame and starts expensive Astronomy Engine eclipse searches at 3.5× zoom. Running these searches on the main thread can prevent the current frame from rendering. A worker isolates the calculation while preserving eclipse details in the card, and the fallback avoids reintroducing the blocking work if workers are unavailable. Syntax checks passed for both scripts; actual worker loading and mobile runtime performance remain unverified.
+    Changelog End.
