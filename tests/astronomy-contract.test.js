@@ -79,6 +79,7 @@ test('orbit ephemeris samples Moon, Kepler and standard-body paths at fixed inte
       moonDates.push(date);
       return { x: 1, y: 2, z: 3, t: date };
     },
+    RotateVector: (rotation, vector) => vector,
     Vector: class {
       constructor(x, y, z, t) { Object.assign(this, { x, y, z, t }); }
     },
