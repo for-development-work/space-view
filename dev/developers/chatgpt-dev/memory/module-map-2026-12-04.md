@@ -1,0 +1,160 @@
+# Stage 0 modularization — source inventory and proposed module map
+
+Date: 2026-12-04
+Repository: for-development-work/space-view
+Canonical source inspected: `content/sky.html`
+Source blob inspected: `8125ef2e13d990a4e6e79714be293f6b15261508`
+Target: Samsung Android 9, Chrome
+Status: architecture inventory and proposed map only; application source is unchanged.
+
+## 1. Source inventory
+
+The current page is a 619-line, 77,093-character HTML document containing:
+- 79 DOM elements with IDs that are referenced by JavaScript.
+- 5,728 characters of inline CSS in one `<style>` block.
+- 65,477 characters of application JavaScript in one inline classic script.
+- Two classic CDN script dependencies loaded before the application: Three.js r128 and Astronomy Engine 2.1.19.
+- One lazily created Blob-backed Web Worker. Its worker program is currently embedded as a JavaScript template string and imports Astronomy Engine with `importScripts()`.
+
+The main script is a single shared lexical scope. Nearly every subsystem closes over common values such as `renderer`, `scene`, `camera`, `objs`, `moonObjs`, `lat/lon`, `simTime`, `zoom`, `selName`, `qInv`, `GU/occ`, and the DOM helper `$()`. A mechanical move of functions into separate files would therefore fail unless dependencies and state ownership are made explicit.
+
+## 2. Runtime and dependency map
+
+### Entry and rendering foundation (source lines 34–64)
+- Defines scale constants and the DOM lookup helper.
+- Creates the WebGL renderer, primary sky scene, perspective camera, resize handler, and direction conversion helper.
+- Builds the ground occlusion shader/material, atmospheric shell, sky dome, altitude rings, and cardinal labels.
+- Shared by all celestial, star, effect, indicator, and frame-loop systems.
+
+### Celestial catalogue and ephemerides (lines 66–126)
+- Body visual metadata, radii, dwarf-planet Kepler elements, and Galilean moon definitions.
+- Approximate dwarf-planet two-body propagation uses Astronomy Engine vector/time types.
+- Creates body sprite groups and Galilean moon objects.
+- `updateSky()` computes body equatorial/horizon positions, rise/set events, visibility, and distances; then updates Galilean moons, target list, sky colour, apparent sizes, Moon phase, Saturn rings, and stars.
+- This is a central high-coupling subsystem: it combines astronomy calculations, scene object mutation, and UI refresh.
+
+### Sensor/orientation and direct interaction (lines 128–223)
+- DeviceOrientation event conversion, screen-orientation correction, Generic Sensor API absolute/relative orientation, fallback events, filtering, quaternion composition, hybrid heading alignment, and sensor diagnostics.
+- Pointer drag and several UI handlers are interleaved with sensor logic.
+- Requires camera, Three.js quaternion/vector objects, shared sensor state, and selected alignment target.
+
+### Ground, buildings, occlusion, and mini-map (lines 224–340)
+- Creates a second Three.js scene named `world`, sharing the primary renderer and camera.
+- Ground/building occlusion uniforms are shared with the sky-ground shader through `GU` and `occ`.
+- Loads Overpass data with fallback endpoint, parses buildings/roads, creates extruded geometry and edge meshes, and builds labels.
+- Owns map offsets, manual position adjustments, observer eye height, map zoom/size, map rendering, and map interaction.
+- Also contains camera stream controls and unrelated settings handlers; these should be relocated by responsibility during extraction, not copied wholesale into the map module.
+
+### Celestial visual effects and paths (lines 341–407)
+- Moon phase texture and illuminated-limb rotation.
+- Saturn ring texture, ring tilt, and rotation.
+- Sky trails and orbital-path geometry/calculation.
+- Depends on body objects, Astronomy Engine, observer/time/location, camera orientation, and the main scene.
+- Settings handlers for trails/orbits are mixed into this section.
+
+### Stars, constellations, target list, and labels (lines 408–452)
+- Static star catalogue and constellation edge list.
+- Creates star point geometry, constellation lines, Andromeda sprite, star labels, and star target objects.
+- Updates star positions through Astronomy Engine and current observer/time.
+- Builds the celestial selection tree and body label text.
+- Depends on shared scene, body collections, selection state, and list DOM.
+
+### Eclipse worker and info cards (lines 453–528)
+- Worker source is embedded as a template string; Blob URL and Worker are created lazily.
+- Worker computes solar/lunar eclipse data and reports results through message IDs and a pending-request map.
+- Info-card DOM nodes, star classification, body classification, and `updateInfo2()` are in the same section.
+- The active frame loop calls `updateInfo2()`. The older `updateInfo()`, `eclipse()`, and `icL` path appears to be legacy and is not called by the current frame loop; preserve it during the first mechanical extraction and audit/remove only in a separate, explicitly scoped cleanup.
+
+### Loading, indicators, sky appearance, settings, and frame loop (lines 529–619)
+- Loading status and streamed JSON helpers.
+- Off-screen indicators for bodies, moons, and selected stars.
+- Sky colour, object sizing, zoom, pointer/touch/wheel input, settings handlers, camera controls, and display preferences.
+- Initializes the sky and starts the animation frame loop. Each frame advances simulation time, periodically refreshes ephemerides, updates camera orientation, updates info/indicators/map/debug/effects, then renders the primary sky scene and the ground/building scene in a second pass.
+- The final `$('go').onclick()` call auto-invokes the start flow at module evaluation; preserve its timing and user-gesture implications exactly during conversion.
+
+## 3. Proposed module layout
+
+This is a responsibility map, not a mandate to create every file at once. Keep files cohesive and avoid excessive fragmentation.
+
+```text
+content/
+  sky.html                    # DOM shell, external classic CDN scripts, stylesheet and module entry
+  css/
+    sky.css                   # extracted current inline CSS
+  js/
+    main.js                   # explicit bootstrap; creates context/services and starts app
+    core/
+      dom.js                  # DOM access/required-element checks
+      state.js                # shared app state with explicit ownership boundaries
+      config.js               # shared constants and static configuration
+    astronomy/
+      catalog.js              # body/star/constellation/period/classification data
+      dwarf-orbits.js         # approximate two-body vector calculations
+      ephemeris.js             # body/moon/star position and rise/set calculations
+    scene/
+      sky-scene.js             # renderer, camera, sky scene and foundational environment
+      celestial-objects.js     # body and Galilean moon scene objects
+      stars.js                 # star points, constellation lines and galaxy sprite
+      visual-effects.js        # Moon, Saturn rings, trails and orbit-path visuals
+    input/
+      orientation.js           # sensor APIs, event fallback, quaternion/filter logic
+      camera-controls.js       # drag/pinch/wheel zoom and camera/media controls
+    ground/
+      ground-scene.js          # secondary world scene, occlusion, buildings/roads
+      map-data.js               # Overpass retrieval and payload parsing
+      minimap.js                # 2D mini-map, offsets, map labels and map controls
+    ui/
+      settings.js               # settings panel and control bindings
+      target-list.js            # selection tree and list rendering
+      info-cards.js             # body/star info cards and eclipse result presentation
+      indicators.js             # off-screen object indicators
+      diagnostics.js            # debug panel, runtime errors and loading display
+    workers/
+      eclipse-worker.js          # standalone worker program
+    runtime/
+      frame-loop.js              # ordered update/render loop and lifecycle
+```
+
+## 4. Dependency direction and state ownership
+
+- `main.js` is the composition root. It reads `THREE` and `Astronomy` from `globalThis` after the existing classic CDN scripts have loaded, creates the DOM/context, constructs subsystem instances, wires callbacks, and starts the runtime.
+- Keep the CDN scripts classic initially. This avoids changing library distribution/loading semantics while the app itself becomes an ES module. Pass the library objects explicitly into module factories rather than relying on implicit globals inside every module.
+- Modules should expose small factory APIs such as `createOrientationController(context)` and `createGroundSystem(context)`. The context should contain explicit dependencies (libraries, DOM, state, scene/camera, and narrowly scoped services), not become an unstructured replacement for the current global scope.
+- Shared state should be grouped by domain: simulation/time/location/selection; camera/orientation; rendering; ground/map; and UI/settings. A subsystem should own its internal caches and expose methods for other subsystems rather than exposing every internal variable.
+- Avoid circular imports. The bootstrap constructs dependencies in order and passes service interfaces into later modules. The frame loop receives update methods from the subsystems and preserves their current execution order.
+- Keep the sky scene and ground `world` scene as separate render layers; both currently share the same renderer and camera and are rendered sequentially.
+- Keep Astronomy Engine calculations separate from Three.js scene construction where practical. Data/ephemeris functions should return positions/results; scene systems apply them to objects.
+- Keep the eclipse worker isolated from UI. The UI requests data through a worker client/service; the worker itself only receives serializable request data and returns serializable results.
+
+## 5. Migration sequence
+
+1. **Baseline and invariants:** retain the current source blob as a rollback reference; record all 79 DOM IDs, CDN versions, settings controls, startup behavior, and frame update/render order.
+2. **Static extraction:** move CSS to `content/css/sky.css`; update the Pages workflow to publish the CSS directory. This is a low-risk first code change, but deployment must include the asset.
+3. **Module entry conversion:** move the inline application script verbatim to `content/js/main.js`, load it with `type="module"`, and explicitly bind `THREE` and `Astronomy` from `globalThis`. Preserve script order and auto-start behavior. Update the Pages workflow to publish `content/js` and `content/css`.
+4. **Extract worker:** move the embedded eclipse worker program to a dedicated worker asset and keep lazy creation, pending IDs, error handling, and fallback behavior. Select classic/module worker loading only after confirming the deployed relative URL strategy.
+5. **Extract low-coupling data/math:** move static catalogs and dwarf-orbit calculations into exports with injected Astronomy dependency. Validate numeric output parity against the baseline.
+6. **Extract independent services:** orientation/sensor controller, star system, and visual-effect systems, using explicit state and service APIs.
+7. **Extract ground/map subsystem:** move Overpass retrieval, geometry generation, occlusion, labels, mini-map, and controls as a cohesive unit because these share substantial state and render resources.
+8. **Extract UI services:** settings, target list, info cards, indicators, diagnostics/loading. Preserve every DOM ID and control event behavior.
+9. **Extract frame loop and reduce bootstrap:** make update order explicit and leave `main.js` as composition/startup only.
+10. **Final deployment check:** verify the Pages workflow copies the complete asset tree, preserves relative paths, and produces the expected Pages repository structure.
+
+## 6. Constraints and risks found in the source
+
+- The application has one giant lexical closure. Splitting code without a context/factory strategy will create missing identifiers and hidden coupling.
+- The frame loop has a strict update order; changes to order can alter sensor orientation, UI positions, occlusion, and render output.
+- `updateSky()` is not purely an ephemeris update; it also triggers scene and UI refreshes. Separate calculation from effects incrementally, not as a one-shot rewrite.
+- The ground scene shares the renderer/camera and occlusion uniform arrays with the sky scene.
+- Sensor permission request currently occurs inside the Start button handler; preserve the gesture-bound call.
+- Geolocation, live watch, media stream, Overpass requests, Nominatim lookup, timers, event listeners, and worker lifecycle all need clear owners and cleanup semantics.
+- The current source contains apparent legacy paths (`pickTop`, `oldCompass`, `updateInfo`/`eclipse`/`icL`). Do not remove them as part of mechanical modularization without separately verifying reachability and intended status.
+- The Pages workflow currently copies only `content/sky.html` to Pages `index.html`; it must be changed to publish all assets while preserving their relative directory structure.
+- Android 9 is not itself a precise Chrome version. Keep the first implementation on native browser ES modules and existing CDN globals; do not add a bundler until compatibility or deployment evidence requires it.
+
+## 7. Immediate next implementation step
+
+Start with the low-risk static extraction: move the existing CSS verbatim to `content/css/sky.css`, link it from the unchanged HTML structure, and update the publishing workflow to copy that asset alongside `index.html`. Do not yet split the JavaScript. This creates the multi-file deployment foundation and tests the new asset publishing path before converting the application to ES modules.
+
+## 8. Verification boundaries
+
+This inventory was based on a fresh fetch of the complete canonical source and current Pages workflow. It is static source analysis only. No application files were edited in this inventory step, no JavaScript modules were created, no Pages deployment was triggered, and no physical Samsung Android 9 / Chrome testing was performed.
