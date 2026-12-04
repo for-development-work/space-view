@@ -150,3 +150,5 @@
 - Source checks: no inline style block remains; stylesheet link is present; all 79 DOM IDs remain unique; inline application script remains 65,477 characters; Three.js r128 and Astronomy Engine 2.1.19 classic CDN references are preserved.
 - GitHub Actions publish run `47277796800` succeeded. Pages `index.html` blob matches source HTML blob `a4bac44daca958383109513246cf16b042b34f57`; Pages `css/sky.css` blob `0fe4cc7638c9a443c6982965ff1ff653f3bd0517` matches source CSS blob.
 - No JavaScript was moved or modified. No physical Samsung Android 9 / Chrome visual test was performed. Next step is a verbatim move of the inline script into `content/js/main.js` as a native ES module, with explicit global dependency bindings, before extracting internal subsystems.
+
+- Log formatting follow-up: communication entry 26 contains a duplicated date fragment in its timestamp; append-only correction message 27 records the intended timestamp as 2026-12-04 05:59:15 UTC. Changelog entry 37 documents the correction. Original log content was retained.
