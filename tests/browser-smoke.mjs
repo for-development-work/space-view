@@ -194,6 +194,7 @@ try {
   await evaluate("document.getElementById('go').click()");
   await waitFor(async () => await evaluate("window.__smokeFrames > 10"), 'animation frames');
   await waitFor(async () => await evaluate("document.getElementById('info').textContent.includes('37.775')"), 'mock geolocation callback and sky update');
+  await waitFor(async () => await evaluate("document.getElementById('loc').textContent.includes('Test City')"), 'mock reverse-geocoding response');
 
   const result = await evaluate(`({
     frames: window.__smokeFrames,
