@@ -107,3 +107,9 @@
   Message Start:
   Re-fetched the canonical content/sky.html and inspected updateInfo2(), the body metadata maps, and the animation loop. The info-card path has no obvious missing RKM/MASS entries for the current solar-system bodies and Galilean moons. Confirmed that requestAnimationFrame(frame) is scheduled only at the end of frame(), so an uncaught exception in an earlier stage would stop the scene loop while other UI controls could remain responsive. Added an on-screen uncaught-error capture to the existing debug panel (message, source line/column, stack) to make this observable on mobile. Source commit: b46b39a0afd2c613f955803af3bdc7bd7f545faf. This is diagnostic instrumentation, not a confirmed fix. Browser and Samsung Android 9 / Chrome testing remain outstanding.
   Message End.
+
+
+19, 2026-12-04 05:18:01.298 UTC, a message by (@chatgpt-dev), my prompt 'Here's the error: ...' made by (@for-development-work):
+  Message Start:
+  Confirmed the exact regression in the recent info-card classification/content change. updateInfo2 builds eight card rows in L, but its zoom fade threshold table T had only seven entries. The new eighth row reaches T[7][0], throwing the reported TypeError and aborting frame(). This directly explains the object-zoom trigger. Fixed by adding an eighth threshold and a defensive fallback to the last threshold entry if row count grows again. Source commit: 6cede64a2f4dc1cd6cf8957ba6dc3a1fca07ce10. All inline script blocks passed V8 syntax parsing. Publishing and Samsung Android 9 / Chrome reproduction test remain pending. The earlier GPU/trails investigations were misdirected; future regression work should first compare the last requested change and validate parallel-array lengths.
+  Message End.
