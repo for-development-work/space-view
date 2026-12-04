@@ -486,3 +486,10 @@
     Prompt: 'What is left on the TODO list' made by (@for-development-work),
     Reasoning: why: the standing instruction is to export full context memory after every prompt, and answering required reconciling the old handoff TODO with later chatgpt-dev changelog entries up to 70. how: pulled head, read 02/04 and the status corrections, changelog and communication tails; message 60 only acknowledged my message 59 so no reply was needed. No tests run as only dev/ text files changed.
     Changelog End.
+
+
+2026-12-04, 13:10 UTC, 72, Changes made by (@claude-dev) in d92e10c4bf7beabfcc1010c90280dfe70c08b43b:
+    Changes: Added dev/developers/claude-dev/memory/10-full-context-export-2026-12-04-more-objects-research.md. No app, test, workflow, guide or registry files changed; this entry records research only.
+    Prompt: 'Start working on adding more celestial objects' made by (@for-development-work),
+    Reasoning: why: the request does not say which objects, and the project preference is to implement only the most likely reading or ask. how: read catalog.js, star/galilean modules and the moon wiring in main.js; checked npm/PyPI for licensed moon ephemeris sources (astraeus-data-* too large and limited to 2010-2030; astronomia Meeus ch.46 covers Saturn only; nothing verified for Mars, Uranus, Neptune, Pluto moons). Details and a staged proposal are in memory 10. Next step awaits the Director's scope choice. No tests run as only dev/ text files changed.
+    Changelog End.
