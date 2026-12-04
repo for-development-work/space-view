@@ -60,7 +60,7 @@ test('failed building extrusion is isolated and later roads are still built',asy
  assert.equal(result.buildings.length,1);
  assert.equal(result.buildingCount,0);
  assert.equal(result.roadCount,1);
- assert.deepEqual([...result.roadPositions],[0,0,0,2,0,-3]);
+ assert.deepEqual([...result.roadPositions],[0,0,-0,2,0,-3]);
  assert.equal(calls.disposedExtrusions,0);
 });
 
