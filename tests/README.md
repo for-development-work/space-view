@@ -14,6 +14,7 @@ Current coverage:
 - Ordering of the classic Three.js and Astronomy Engine CDN scripts before the ES-module entry point.
 - Recursive resolution of local ES-module imports and module-relative worker assets.
 - Orientation sensor acquisition, Generic Sensor API fallback, device-orientation event registration, and sensor-listener cleanup.
+- Camera stream acquisition, video attachment, track disposal, unsupported-browser errors, and stale asynchronous request handling.
 - Overpass building/road normalization, local-coordinate conversion, tag/name handling, and height bounds.
 - Map geometry buffer construction, road-segment conversion, per-building failure isolation, temporary Three.js geometry disposal, and 40-record async progress/yield cadence.
 - Map scene-resource creation, replacement, empty-buffer handling, and disposal of owned geometries/materials.
