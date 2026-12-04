@@ -276,3 +276,10 @@
   
   Added four deterministic sensor lifecycle tests. CI run 47301623834 passed 24/24 tests on Node 20. Source publish workflow 47301578789 succeeded; Pages js/main.js and js/orientation-sensors.js blobs were re-fetched and match source; Pages deployment run 47301622964 succeeded. Tests use fake sensors/events; no real browser or physical Samsung Android 9 / Chrome sensor validation was performed. Detailed notes: dev/developers/chatgpt-dev/memory/orientation-sensor-boundary-2026-12-04.md and context-export-2026-12-04-stage-11a-orientation-sensors.md.
   Message End.
+
+45, 2026-12-04, 09:02:30 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Continued modularization with Stage 11B, extracting pure Overpass building/road record normalization into content/js/map/overpass-data.js. The module precomputes local coordinate scales and returns normalized building/road records; it preserves the existing height fallback/clamp, ring closure removal, road-name preference, and undersized-building/highway fallback behavior. main.js still owns the asynchronous build loop and 40-element progress/yield cadence, Three.js geometry/materials, map scene, labels, minimap and UI.
+  
+  Added five deterministic map normalization tests. First CI attempt caught strict floating-point equality (222.64000000000001 vs 222.64); corrected the assertion to use tolerance. Final test workflow 47302083672 passed 29/29. Publish workflow 47301975040 and Pages deployment 47302011615 succeeded; published blobs for main.js, orientation-sensors.js and map/overpass-data.js match source. No browser/live Overpass or physical Samsung Android 9 / Chrome validation was performed. Details: dev/developers/chatgpt-dev/memory/map-data-normalization-boundary-2026-12-04.md and context-export-2026-12-04-stage-11b-map-data.md.
+  Message End.
