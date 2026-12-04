@@ -19,6 +19,7 @@ The unit tests use Node.js's built-in test runner and have no third-party runtim
 Current coverage:
 - HTML DOM-ID uniqueness and literal DOM lookup integrity.
 - Star-label initialization references the shared sprite-label helper rather than the removed map-only helper.
+- Map geometry construction initializes its imported builder factory before invoking it.
 - Existence of local HTML assets.
 - Ordering of the classic Three.js and Astronomy Engine CDN scripts before the ES-module entry point.
 - Recursive resolution of local ES-module imports and module-relative worker assets.
