@@ -1,4 +1,5 @@
 name: Publish sky.html to GitHub Pages
+# Revalidate the complete automated gate after the Stage 12B test-runner update.
 # Re-run publishing when workflow configuration changes.
 
 on:
