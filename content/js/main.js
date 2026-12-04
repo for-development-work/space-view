@@ -210,6 +210,7 @@ function mk3(line){return new THREE.ShaderMaterial({transparent:true,uniforms:{u
  vertexShader:'varying vec3 vW;varying vec3 vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec3 uDir[9];uniform float uCi[9];uniform float uCo[9];uniform float uStr[9];uniform float uMin;uniform float uDay;uniform float uLine;varying vec3 vW;varying vec3 vN;void main(){vec3 d=normalize(vW);float a=1.;for(int i=0;i<3;i++){float f=0.;float w=uCo[i]-uCi[i];if(w>0.&&uStr[i]>.001){float t=length(d-uDir[i]);if(t<uCo[i]){f=1.-clamp((t-uCi[i])/w,0.,1.);f=f*f*f*(f*(f*6.-15.)+10.)*uStr[i];}}a=min(a,1.-f);}a*=smoothstep(uMin*.7,uMin*1.3+.001,length(vW));vec3 c;if(uLine>.5){c=mix(vec3(.55,.7,1.),vec3(.1,.18,.3),uDay);a*=.95;}else{float sh=.55+.45*dot(normalize(vN),normalize(vec3(.4,.8,.3)));c=mix(vec3(.05,.06,.1),vec3(.62,.64,.68)*sh,uDay);a*=.88;}if(a<.03)discard;gl_FragColor=vec4(c,a);}'})}
 const mapSceneResources=createMapSceneResources({THREE,scene:world,createMaterial:mk3});
+const buildMapGeometry=createMapGeometryBuilder(THREE);
 const mapLabels=createMapLabelResources({THREE,scene:world,document});
 const occView=new THREE.Vector3(),occDir=new THREE.Vector3();
 function updateOcc(){
