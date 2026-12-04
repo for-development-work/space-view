@@ -43,5 +43,13 @@ jobs:
         with:
           node-version: 20
 
-      - name: Run unit tests and undefined-identifier lint
+      - name: Set up headless Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
+      - name: Run unit tests, lint, and browser smoke test
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: npm run check
