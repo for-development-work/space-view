@@ -239,7 +239,7 @@ async function loadMap(){
  if(!j){st.textContent='failed ('+err+')';mapKey='';mapTry++;if(mapTry<=6){const s=Math.min(30,3*mapTry);setLoad('Map failed ('+err+'). Retrying in '+s+' s…',1,true);setTimeout(loadMap,s*1000)}else setLoad('Map failed: '+err,1,true);return}
  mapTry=0;buildMap(j.elements)}
 async function buildMap(els){
- for(const m of mapObjs){world.remove(m);m.geometry.dispose()}mapObjs=[];mapBlds=[];mapRoads=[];for(const s of lblObjs)world.remove(s);lblObjs=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
+ for(const m of mapObjs){world.remove(m);m.geometry.dispose();if(m.material)m.material.dispose()}mapObjs=[];mapBlds=[];mapRoads=[];for(const s of lblObjs)world.remove(s);lblObjs=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
  const normalizeElement=createOverpassElementNormalizer(lat,lon);
  const geometry=await buildMapGeometry(els,normalizeElement,{
   onProgress:(ix,total)=>setLoad('Building 3D… '+ix+'/'+total,.8+.2*ix/total),
