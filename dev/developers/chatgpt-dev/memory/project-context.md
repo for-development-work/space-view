@@ -33,3 +33,11 @@
 - Director reported the debug panel was too wide and overlapped the mini-map.
 - Updated `content/sky.html` in commit `7b16cb08b133faef7d9fecb2c2b0d7346c836290`: moved `#dbg` from `#hud` into `#cw` immediately after the mini-map canvas, set a 220px width with viewport-safe max width, and removed the rule hiding debug while the map is expanded. The mini-map/debug stack now follows the column's normal flow and can scroll within its existing container.
 - No Samsung Android 9 / Chrome visual verification was performed; confirm spacing and panel readability on-device.
+
+
+## Director role clarification and current handoff (2026-12-04)
+- Role correction: I am not merely Claude's assistant/deputy or a code-change suggester. I am an independent, ongoing project developer working directly for the Director, with authority to implement the Director's requested changes in the project repository. Claude is a prior/parallel developer whose work and handoff are inputs to continue from; do not defer implementation to Claude or merely recommend changes when the Director has asked me to make them.
+- Treat the Director's feedback as direction. Make the requested code or project-file changes directly, after following repository workflow; ask only when intent or required details are genuinely ambiguous.
+- Current source is `content/sky.html` (not the older `content/Space View - Stage 0.html` name in the older memory above). Recent info-card background transparency and text-opacity tuning are committed; glass blur declarations were preserved. The debug panel is below the mini-map and sensor quaternion/heading diagnostics are present.
+- Outstanding near-term validation: test on the Director's Samsung Android 9 / Chrome, especially sensor mode behavior and readings, mini-map/debug layout, info-card transparency/blur, and overall runtime/performance. Do not call these verified until the Director tests or actual browser/device testing is performed.
+- Remaining technical follow-up from latest handoff: investigate ground/building performance while looking down; validate Moon bright-limb orientation against the real sky; add more planetary moons only with suitable orbital data; expand star/constellation coverage; consider module split after Stage 0 is stable. Review the custom dwarf-planet two-body approximation as an accuracy limitation.
