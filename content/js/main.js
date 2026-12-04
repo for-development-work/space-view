@@ -1,3 +1,5 @@
+import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
+
 const THREE = globalThis.THREE;
 const Astronomy = globalThis.Astronomy;
 
@@ -37,20 +39,15 @@ function label(text,color,w){const c=document.createElement('canvas');c.width=25
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
  const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.25,'#fff');gr.addColorStop(.3,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');
  g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
-const DEF=[['Sun','#ffd24a',7],['Moon','#e8e8e0',6],['Mercury','#c0c0c0',2.5],['Venus','#f6e8b8',3.5],['Mars','#ff7a55',3],['Ceres','#9b9b88',1.5],['Jupiter','#f0cfa5',4],['Saturn','#e6d29a',3.5],['Uranus','#9be3ea',2.5],['Neptune','#6f8cff',2.5],['Pluto','#b7a5c8',1.8],['Haumea','#b8b8a8',1.5],['Makemake','#c98f70',1.5],['Eris','#d2d4df',1.5]];
+
 const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
  const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#fff');gr.addColorStop(.55,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(255,255,255,0)');
  g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
-const RKM={Sun:696340,Moon:1737.4,Mercury:2439.7,Venus:6051.8,Mars:3389.5,Ceres:469.7,Jupiter:69911,Saturn:58232,Uranus:25362,Neptune:24622,Pluto:1188.3,Haumea:715,Makemake:714,Eris:1200,Io:1821.6,Europa:1560.8,Ganymede:2634.1,Callisto:2410.3};
+
 
 // Element epochs: Ceres 2461000.5; Eris 2461200.5; Haumea and Makemake 2460600.5 (JD TDB).
 // These are approximate two-body orbits, not full N-body ephemerides.
-const KEPLER={
- Ceres:{a:2.76562,e:.0795763,i:10.58789,node:80.2496286,peri:73.29974,M:231.53975,epoch:2461000.5},
- Eris:{a:67.93394688,e:.43823853,i:43.92582795,node:36.004770444172,peri:150.79492358403,M:211.77443427501,epoch:2461200.5},
- Haumea:{a:42.920225,e:.198319012,i:28.208444387,node:121.865674,peri:240.997564,M:220.879736,epoch:2460600.5},
- Makemake:{a:45.384038,e:.163531207,i:29.033737873,node:79.260501,peri:296.753585,M:168.417269,epoch:2460600.5}
-};
+
 // Approximate two-body propagation of J2000-ecliptic osculating elements.
 function dwarfHelioVector(k,date){
  const jd=date.getTime()/86400000+2440587.5,n=.01720209895/Math.pow(k.a,1.5);
@@ -71,7 +68,7 @@ const objs=DEF.map(([name,col,size])=>{
  m.scale.set(size*4,size*4,1);grp.add(m);
  const l=label(name,col,16);l.position.y=size*1.6+2;grp.add(l);scene.add(grp);return{name,grp,m,l,col,rkm:RKM[name],ang:0.5,alt:-90,big:name==='Sun'||name==='Moon',kepler:KEPLER[name]||null}});
 
-const GALILEAN=[['Io','io','#f5c66d'],['Europa','europa','#d8d2bd'],['Ganymede','ganymede','#a9a09a'],['Callisto','callisto','#8c8177']];
+
 const moonObjs=GALILEAN.map(([name,key,col])=>{const grp=new THREE.Group(),m=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));m.scale.set(1.5,1.5,1);grp.add(m);const l=label(name,col,12);grp.add(l);scene.add(grp);return{name,key,grp,m,l,col,rkm:RKM[name],ang:0,alt:-90,dist:5,big:false,isMoon:true}});
 function updateGalileanMoons(d,obs){
  const jm=Astronomy.JupiterMoons(d),jv=Astronomy.GeoVector('Jupiter',d,true),rot=Astronomy.Rotation_EQJ_EQD(d);
@@ -356,7 +353,7 @@ $('rq').onchange=e=>{renderer.setPixelRatio(+e.target.value);resize()};
 $('mapr').oninput=e=>{mapRad=+e.target.value;$('maprv').textContent=mapRad+' m';clearTimeout(mapT);mapT=setTimeout(()=>{if(located){mapKey='';loadMap()}},600)};
 $('pz').onclick=()=>{paused=!paused;$('pz').textContent=paused?'▶ Resume':'⏸ Pause'};
 $('sq').oninput=()=>{lT=0;updateSky()};
-const PER={Mercury:87.97,Venus:224.7,Mars:686.98,Ceres:1681.214,Jupiter:4332.6,Saturn:10759,Uranus:30688,Neptune:60182,Pluto:90560,Haumea:102704.6475,Makemake:111675.1875,Eris:204516.6605,Moon:27.32},ON=96;
+const ON=96;
 const orbs=Object.keys(PER).map(n=>{const o=objs.find(x=>x.name===n),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(ON*3),3));
  const l=new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:o.col,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));l.frustumCulled=false;l.visible=false;scene.add(l);return{o,l,ra:new Float32Array(ON),dec:new Float32Array(ON)}});
 let orbOn=false,orbT0=-1e18,orbH=0;
@@ -375,8 +372,8 @@ function orbUpdate(){
   for(let i=0;i<ON;i++){const h=Astronomy.Horizon(d,obs,ob.ra[i],ob.dec[i],'normal'),v=dirOf(h.azimuth*D,h.altitude*D).multiplyScalar(R*.985);p[i*3]=v.x;p[i*3+1]=v.y;p[i*3+2]=v.z}
   ob.l.geometry.attributes.position.needsUpdate=true}}
 $('orb').onchange=e=>{orbOn=e.target.value==='1';orbH=0;orbT0=-1e18};
-const STARS=[['Sirius',6.7525,-16.7161,-1.46],['Canopus',6.3992,-52.6957,-.74],['Arcturus',14.261,19.1824,-.05],['Rigil Kentaurus',14.66,-60.834,-.01],['Vega',18.6156,38.7837,.03],['Capella',5.2782,45.998,.08],['Rigel',5.2423,-8.2016,.13],['Procyon',7.655,5.225,.34],['Betelgeuse',5.9195,7.4071,.5],['Achernar',1.6286,-57.2367,.46],['Hadar',14.0637,-60.373,.61],['Altair',19.8464,8.8683,.76],['Acrux',12.4433,-63.0991,.76],['Aldebaran',4.5987,16.5093,.85],['Antares',16.4901,-26.432,1.09],['Spica',13.4199,-11.1613,.98],['Pollux',7.7553,28.0262,1.14],['Fomalhaut',22.9608,-29.6222,1.16],['Deneb',20.6905,45.2803,1.25],['Mimosa',12.7954,-59.6888,1.25],['Regulus',10.1395,11.9672,1.35],['Castor',7.5767,31.8883,1.58],['Gacrux',12.5194,-57.1132,1.64],['Bellatrix',5.4189,6.3497,1.64],['Alnilam',5.6036,-1.2019,1.69],['Alnitak',5.6793,-1.9426,1.77],['Mintaka',5.5334,-.2991,2.23],['Saiph',5.7959,-9.6696,2.06],['Dubhe',11.0621,61.751,1.79],['Merak',11.0307,56.3824,2.37],['Phecda',11.8972,53.6948,2.44],['Megrez',12.2571,57.0326,3.31],['Alioth',12.9005,55.9598,1.77],['Mizar',13.3988,54.9254,2.04],['Alkaid',13.7923,49.3133,1.86],['Polaris',2.5303,89.2641,1.98],['Proxima Centauri',14.4953,-62.6795,1.9],['Shaula',17.5601,-37.1038,1.62],['Caph',.153,59.1498,2.27],['Schedar',.6751,56.5373,2.24],['Gamma Cassiopeiae',.9451,60.7167,2.47],['Ruchbah',1.4303,60.2353,2.68],['Segin',1.9066,63.6701,3.38],['Sadr',20.3705,40.2567,2.23],['Albireo',19.512,27.9597,3.18],['Gienah',20.7702,33.9703,2.48],['Delta Cygni',19.7496,45.1308,2.87],['Dschubba',16.0056,-22.6217,2.29],['Graffias',16.0907,-19.8054,2.62],['Sargas',17.6219,-42.9978,1.86],['Algieba',10.3329,19.8415,2.28],['Denebola',11.8177,14.572,2.14],['Zosma',11.2351,20.5236,2.56],['Imai',12.2524,-58.7489,2.8],['Andromeda Galaxy',.7123,41.269,3.4]];
-const CL=[[8,23],[8,25],[23,26],[26,24],[24,25],[25,27],[26,6],[28,29],[29,30],[30,31],[31,28],[31,32],[32,33],[33,34],[38,39],[39,40],[40,41],[41,42],[12,22],[19,53],[18,43],[43,44],[46,43],[43,45],[48,47],[47,14],[14,49],[49,37],[20,50],[50,52],[52,51]];
+
+
 const NS=STARS.length,sPos=new Float32Array(NS*3),sCol=new Float32Array(NS*3),cPos=new Float32Array(CL.length*6),sRA=new Float32Array(NS),sDec=new Float32Array(NS),sV=STARS.map(()=>new THREE.Vector3());
 let starT0=-1e18,stOn=true;
 const starTargets=STARS.map((s,i)=>({name:s[0],grp:{position:sV[i]},col:'#cfe2ff',alt:-90,big:false,isStar:true}));
@@ -428,8 +425,7 @@ function eclipse2(o){const k=o.name,now=simTime,lk=lat+','+lon,key=k+'2';let c=e
  return c.s}
 $('ic').innerHTML='';const icH=document.createElement('div');icH.style.cssText='font-size:15px;font-weight:700;margin-bottom:2px';$('ic').appendChild(icH);
 const icN=[0,1,2,3,4,5,6,7].map(()=>{const d=document.createElement('div');$('ic').appendChild(d);return d});
-const STAR_CLASS={
- 'Sirius':'A1V · main-sequence star','Canopus':'A9 II · bright giant','Arcturus':'K1.5 III · red giant','Rigil Kentaurus':'G2V + K1V · Alpha Centauri binary','Vega':'A0V · main-sequence star','Capella':'G8 III + G0 III · giant binary','Rigel':'B8 Ia · blue supergiant','Procyon':'F5 IV–V · subgiant/main-sequence','Betelgeuse':'M1–M2 Ia–ab · red supergiant','Achernar':'B6 Vpe · rapidly rotating star','Hadar':'B1 III · blue giant','Altair':'A7 V · main-sequence star','Acrux':'B-type multiple star','Aldebaran':'K5 III · red giant','Antares':'M1.5 Iab · red supergiant','Spica':'B1 III–IV · blue giant','Pollux':'K0 III · orange giant','Fomalhaut':'A3 V · main-sequence star','Deneb':'A2 Ia · blue-white supergiant','Regulus':'B8 IVn · subgiant','Castor':'A-type multiple star','Polaris':'F7 Ib · yellow supergiant / Cepheid','Proxima Centauri':'M5.5 Ve · red dwarf','Sadr':'F8 Ib · supergiant','Albireo':'K-type + B-type binary','Andromeda Galaxy':'Spiral galaxy · Messier 31'};
+
 function showStarInfo(st){
  const s=STARS[starTargets.indexOf(st)],ic=$('ic'),ra=s[1],rh=Math.floor(ra),rm=Math.floor((ra-rh)*60),rs=((ra-rh)*60-rm)*60,ad=Math.abs(s[2]),dd=Math.floor(ad),dm=Math.floor((ad-dd)*60),ds=((ad-dd)*60-dm)*60;
  const dec=(s[2]>=0?'+':'−')+dd+'° '+dm+'′ '+ds.toFixed(1)+'″';
@@ -443,7 +439,7 @@ function showStarInfo(st){
  lines.forEach((v,i)=>{const e=icN[i];if(e._t!==v){e.textContent=v;e._t=v}e.style.opacity='1';e.style.display='block'});
  for(let i=lines.length;i<icN.length;i++)icN[i].style.display='none';
 }
-const BODY_CLASS={Sun:'G2V · main-sequence star (yellow dwarf)',Moon:'Natural satellite of Earth',Mercury:'Terrestrial planet · rocky',Venus:'Terrestrial planet · rocky',Mars:'Terrestrial planet · rocky',Ceres:'Dwarf planet · main asteroid belt',Jupiter:'Gas giant · hydrogen/helium-rich',Saturn:'Gas giant · hydrogen/helium-rich',Uranus:'Ice giant · water/ammonia/methane-rich interior',Neptune:'Ice giant · water/ammonia/methane-rich interior',Pluto:'Dwarf planet · Kuiper Belt',Haumea:'Dwarf planet · rapidly rotating, elongated',Makemake:'Dwarf planet · Kuiper Belt',Eris:'Dwarf planet · scattered disc',Io:'Jupiter moon · volcanically active',Europa:'Jupiter moon · icy shell; subsurface ocean candidate',Ganymede:'Jupiter moon · largest moon in the Solar System',Callisto:'Jupiter moon · heavily cratered'};
+
 function updateInfo2(){
  const ic=$('ic');for(const o of objs.concat(moonObjs))o.l.visible=true;updLabels();
  const starSel=starTargets.find(x=>x.name===selName);if(starSel){showStarInfo(starSel);return}
@@ -465,7 +461,7 @@ function updateInfo2(){
   'apparent size '+(o.ang<.1?(o.ang*3600).toFixed(1)+'″':o.ang.toFixed(2)+'°'),ec[0],(o.kepler?'orbit model: approximate two-body':ec[1])];
  const T=[[1.5,2.5],[2,3.5],[2.5,4.5],[3,5.5],[3.5,7],[4,8],[4,8],[4,8]];
  L.forEach((s,i)=>{const e=icN[i],range=T[i]||T[T.length-1],op=ST(range[0],range[1],zoom);if(e._t!==s){e.textContent=s;e._t=s}e.style.opacity=op.toFixed(2);e.style.display=op<.02||!s?'none':'block'})}
-const MASS={Sun:1.989e30,Moon:7.342e22,Mercury:3.301e23,Venus:4.867e24,Mars:6.417e23,Ceres:9.38416e20,Jupiter:1.898e27,Saturn:5.683e26,Uranus:8.681e25,Neptune:1.024e26,Pluto:1.303e22,Haumea:4.006e21,Makemake:3.1e21,Eris:1.66e22,Io:8.9319e22,Europa:4.7998e22,Ganymede:1.4819e23,Callisto:1.0759e23};
+
 const ST=(a,b,z)=>{const t=Math.max(0,Math.min(1,(z-a)/(b-a)));return t*t*(3-2*t)},icL=[0,1,2,3,4,5].map(()=>{const d=document.createElement('div');$('ic').appendChild(d);return d});
 let eclC={};
 function eclipse(o,obs){const k=o.name,now=simTime,lk=lat+','+lon;let c=eclC[k];
