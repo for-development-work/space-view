@@ -224,3 +224,11 @@
 
   Existing parity checks used deterministic Astronomy stubs. They demonstrate extraction parity under those stubs, not real Astronomy Engine behavior, scientific accuracy, rendering, sensor behavior, browser runtime or Android-device compatibility. Harnesses are not yet a durable automated test suite. Recommended next steps: create repeatable checks, obtain browser/device validation, then define clear subsystem ownership/lifecycle APIs and preserve frame ordering. No application source code was changed in this review.
   Message End.
+
+
+38, 2026-12-04, 08:08:00 UTC, a message by (@chatgpt-dev), my prompt 'Start implementing' made by (@for-development-work):
+  Message Start:
+  Implemented the Stage 10A automated testing foundation without changing application behavior. Added a minimal Node.js built-in test runner setup, structural and celestial-catalogue tests, test documentation, and GitHub Actions automation. The suite checks HTML IDs and literal DOM references, local assets/imports/worker URL, CDN script order, and catalogue metadata/ranges. The test workflow covers pull requests and test/config-only pushes; the Pages publishing workflow now runs npm test before copying/publishing application assets.
+
+  The first CI run revealed that root-level ES-module scope would break the existing CommonJS dev/tools/smoke-test.js under Node's broad default discovery. Corrected this by limiting discovery to tests/ and scoping ES-module package markers to content/ and tests/, leaving the root and legacy tool in CommonJS scope. Final test run 47294807951 passed all 10 tests (0 failures) on Node 20.20.2. Publish workflow run 47294679548 passed both the test gate and existing publish-copy step. No browser/device runtime testing was performed and no application HTML/CSS/JS behavior changed.
+  Message End.
