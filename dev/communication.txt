@@ -255,3 +255,10 @@
 
   Added tests/fixtures/horizons/README.md and expanded tests/README.md. No application source or published assets changed. The live Horizons API response could not be retrieved in this environment, so no numeric reference data was invented. This is protocol documentation only, not an independent accuracy validation. Next step is to capture genuine Horizons values and compare them with the actual pinned Astronomy Engine 2.1.19 runtime.
   Message End.
+
+42, 2026-12-04, 08:41:06 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Implemented the first provider-neutral moving-object ephemeris boundary. The shared position record is defined in content/js/astronomy/equatorial-position.js and includes stable target ID, epoch milliseconds, equatorial-of-date frame, RA degrees, declination degrees, optional AU distance, explicit geocentric/topocentric origin, and provider ID. The main-body dispatcher now accepts a provider registry and calls calculate(body,{date,observer}); Astronomy Engine and the existing custom two-body Kepler propagator are isolated behind adapters. Galilean moon calculations retain their batch path but return the same record shape. main.js converts RA degrees back to hours only at the existing Astronomy Engine Horizon API boundary. The fixed-star typed-array path remains separate.
+  
+  The first CI run exposed a missing moon-name binding in the Galilean adapter; corrected it. Final publish workflow run 47299464246 passed all 20 tests on Node 20.20.2, and published Pages repository blobs for main.js and all five relevant ephemeris modules match source. The architecture contract and limitations are documented in dev/developers/chatgpt-dev/memory/celestial-object-interface-2026-12-04.md. No new object or algorithm was added, and no browser/Android device runtime test was performed. JPL remains optional independent accuracy evidence, not a provider or modularity gate.
+  Message End.
