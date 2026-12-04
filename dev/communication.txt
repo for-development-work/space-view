@@ -232,3 +232,11 @@
 
   The first CI run revealed that root-level ES-module scope would break the existing CommonJS dev/tools/smoke-test.js under Node's broad default discovery. Corrected this by limiting discovery to tests/ and scoping ES-module package markers to content/ and tests/, leaving the root and legacy tool in CommonJS scope. Final test run 47294807951 passed all 10 tests (0 failures) on Node 20.20.2. Publish workflow run 47294679548 passed both the test gate and existing publish-copy step. No browser/device runtime testing was performed and no application HTML/CSS/JS behavior changed.
   Message End.
+
+
+39, 2026-12-04, 08:18:30 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Stage 10B1 is implemented: added deterministic regression/contract tests for all five extracted astronomy modules and documented exactly what those tests do and do not prove. The tests cover dwarf circular-orbit geometry, fixed-star coordinate output contract, orbital sampling branches/cadence, Galilean moon vector composition, and standard/dwarf dispatch ordering. The test workflow now identifies this expanded coverage. Final CI run 47296327636 passed 15/15 on Node 20.20.2. No application behavior or published assets changed.
+
+  Important boundary: these are injected-stub contract tests, not a real Astronomy Engine integration test or independent scientific-accuracy check. Stage 10B1 is complete; independently sourced JPL Horizons reference fixtures remain the next part of Stage 10B. Horizons distinguishes apparent from astrometric coordinates and has explicit time-scale/frame/observer settings, so those conventions must be matched before choosing numeric tolerances. No browser or target-device test was performed.
+  Message End.
