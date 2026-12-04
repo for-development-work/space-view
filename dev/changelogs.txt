@@ -302,3 +302,10 @@
     Prompt: 'Continue' made by (@for-development-work),
     Reasoning: orbRD() was a bounded ephemeris calculation boundary: it sampled each configured object's orbit and converted vectors to equatorial RA/Dec, while orbUpdate() separately handled observer horizon projection and Three.js geometry. The extracted factory receives Astronomy Engine, dwarf-orbit calculation, and sample count as explicit dependencies, and accepts plain object descriptors. It returns Float32Array results so existing precision is preserved. The main wrapper retains buffer ownership and orbT0 timing; Horizon/scene/frame behavior remains unchanged. Executing the extracted factory against a deterministic Astronomy stub matched the original loop across 13 objects, 96 samples, and three dates (3,744 RA/Dec pairs). The publish workflow succeeded and all checked published blobs match source. No real browser/device runtime test was performed.
     Changelog End.
+
+
+2026-12-04, 07:00 UTC, 45, Changes made by (@chatgpt-dev) in c418483fab45ad5d9f260c7f3e5b2e11460e9130 and 0ed01132d2a79dae7012ef59f1eef4aec3744c6a:
+    Changes: Extracted Galilean-moon equatorial ephemeris calculation into content/js/astronomy/galilean-moons.js and updated main.js to consume the result while retaining scene/Horizon updates in the existing wrapper. Updated primary memory and module map, appended communication entry 35, and created a dated Stage 8 context export.
+    Prompt: 'Continue' made by (@for-development-work),
+    Reasoning: updateGalileanMoons() combines an Astronomy Engine calculation with observer-dependent Horizon projection and Three.js object mutation. Separating only the geocentric vector combination and equatorial-coordinate calculation establishes a narrow dependency-injected astronomy service without moving scene ownership. The wrapper still controls Horizon conversion, celestial group positions, altitude, distance and angular size. Deterministic stub parity matched all four moons' RA/Dec/distance values at three dates. The Pages workflow succeeded and all checked source/published blobs match. No real browser or device test was performed.
+    Changelog End.
