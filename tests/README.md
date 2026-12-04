@@ -76,7 +76,7 @@ Run the browser-level startup check with:
 npm run test:browser
 ```
 
-The smoke test launches Chromium against the real `content/sky.html` entry point and local ES modules. It loads the pinned CDN versions of Three.js r128 and Astronomy Engine 2.1.19, grants a deterministic geolocation permission/position, and intercepts reverse-geocoding and Overpass requests with small controlled JSON responses. It presses the actual Start control, verifies that the animation loop advances and that the observer coordinates reach the app, and fails on uncaught browser exceptions or unhandled promise rejections.
+The smoke test requires Node.js 22 or newer (for its built-in WebSocket client) and launches Chromium against the real `content/sky.html` entry point and local ES modules. It loads the pinned CDN versions of Three.js r128 and Astronomy Engine 2.1.19, grants a deterministic geolocation permission/position, and intercepts reverse-geocoding and Overpass requests with small controlled JSON responses. It presses the actual Start control, verifies that the animation loop advances and that the observer coordinates reach the app, and fails on uncaught browser exceptions or unhandled promise rejections.
 
 Chromium must be installed and discoverable as `chromium`, `chromium-browser`, or `google-chrome`; alternatively set `CHROME_BIN`. CI provisions stable Chrome with `browser-actions/setup-chrome`. The full `npm run check` now includes this browser smoke test after Node tests and ESLint, and the Pages publish workflow uses the same gate.
 
