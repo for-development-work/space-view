@@ -9,6 +9,7 @@ import { createOrientationSensorSource } from './orientation-sensors.js';
 import { createOverpassElementNormalizer } from './map/overpass-data.js';
 import { createMapGeometryBuilder } from './map/geometry-builder.js';
 import { createMapSceneResources } from './map/scene-resources.js';
+import { createMapLabelResources } from './map/label-resources.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -208,6 +209,7 @@ function mk3(line){return new THREE.ShaderMaterial({transparent:true,uniforms:{u
  vertexShader:'varying vec3 vW;varying vec3 vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec3 uDir[9];uniform float uCi[9];uniform float uCo[9];uniform float uStr[9];uniform float uMin;uniform float uDay;uniform float uLine;varying vec3 vW;varying vec3 vN;void main(){vec3 d=normalize(vW);float a=1.;for(int i=0;i<3;i++){float f=0.;float w=uCo[i]-uCi[i];if(w>0.&&uStr[i]>.001){float t=length(d-uDir[i]);if(t<uCo[i]){f=1.-clamp((t-uCi[i])/w,0.,1.);f=f*f*f*(f*(f*6.-15.)+10.)*uStr[i];}}a=min(a,1.-f);}a*=smoothstep(uMin*.7,uMin*1.3+.001,length(vW));vec3 c;if(uLine>.5){c=mix(vec3(.55,.7,1.),vec3(.1,.18,.3),uDay);a*=.95;}else{float sh=.55+.45*dot(normalize(vN),normalize(vec3(.4,.8,.3)));c=mix(vec3(.05,.06,.1),vec3(.62,.64,.68)*sh,uDay);a*=.88;}if(a<.03)discard;gl_FragColor=vec4(c,a);}'})}
 const mapSceneResources=createMapSceneResources({THREE,scene:world,createMaterial:mk3});
+const mapLabels=createMapLabelResources({THREE,scene:world,document});
 const occView=new THREE.Vector3(),occDir=new THREE.Vector3();
 function updateOcc(){
  const S=occ.uStr.value,Dv=occ.uDir.value,Ci=occ.uCi.value,Co=occ.uCo.value;
@@ -241,7 +243,7 @@ async function loadMap(){
  if(!j){st.textContent='failed ('+err+')';mapKey='';mapTry++;if(mapTry<=6){const s=Math.min(30,3*mapTry);setLoad('Map failed ('+err+'). Retrying in '+s+' s…',1,true);setTimeout(loadMap,s*1000)}else setLoad('Map failed: '+err,1,true);return}
  mapTry=0;buildMap(j.elements)}
 async function buildMap(els){
- mapSceneResources.clear();mapBlds=[];mapRoads=[];for(const s of lblObjs)world.remove(s);lblObjs=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
+ mapSceneResources.clear();mapLabels.clear();mapBlds=[];mapRoads=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
  const normalizeElement=createOverpassElementNormalizer(lat,lon);
  const geometry=await buildMapGeometry(els,normalizeElement,{
   onProgress:(ix,total)=>setLoad('Building 3D… '+ix+'/'+total,.8+.2*ix/total),
@@ -253,7 +255,7 @@ async function buildMap(els){
 $('bld').onchange=e=>{world.visible=e.target.value==='1'};
 let ldT=0,ldI=0;
 function ease(a,b,tau,txt){clearInterval(ldI);const t0=performance.now(),tick=()=>setLoad(txt,a+(b-a)*(1-Math.exp(-(performance.now()-t0)/1000/tau)),false,true);tick();ldI=setInterval(tick,150)}
-let mmBig=false,mmS=120,mmR=90,mmDirty=true,off=[0,0],fine=[0,0],eyeH=1.6,focal=26,mz=1,dbgT=0,lc=0,camS=null,fpsOn=true,fpsN=0,fpsT=0,selName='',mapTry=0,paused=false,skyIv=250,mapRad=350,expo=1,stabOn=false,stabA=50,lT=0,watchId=null,mapT=0,org={lat:0,lon:0},mapBlds=[],mapRoads=[],lblObjs=[],gpsAcc=0;
+let mmBig=false,mmS=120,mmR=90,mmDirty=true,off=[0,0],fine=[0,0],eyeH=1.6,focal=26,mz=1,dbgT=0,lc=0,camS=null,fpsOn=true,fpsN=0,fpsT=0,selName='',mapTry=0,paused=false,skyIv=250,mapRad=350,expo=1,stabOn=false,stabA=50,lT=0,watchId=null,mapT=0,org={lat:0,lon:0},mapBlds=[],mapRoads=[],gpsAcc=0;
 const dpr=Math.min(devicePixelRatio||1,2),mmBase=document.createElement('canvas');
 function applyOff(){world.position.set(-(off[0]+fine[0]),-eyeH,off[1]+fine[1])}
 function mmSize(){mmS=mmBig?Math.round(Math.min(innerWidth*.86,innerHeight*.5)):120;mmR=(mmBig?160:90)/mz;const m=$('mm');m.width=m.height=mmS*dpr;m.style.width=m.style.height=mmS+'px';$('mmb').style.display=mmBig?'block':'none';document.body.classList.toggle('mapbig',mmBig);mmDirty=true}
@@ -276,24 +278,19 @@ function updateMap(hd){
  g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=dpr;g.beginPath();g.moveTo(0,-L*.6);g.lineTo(L*.2,L*.15);g.lineTo(0,0);g.lineTo(-L*.2,L*.15);g.closePath();g.fill();g.stroke();g.restore();
  g.fillStyle='#ff6b6b';g.font='700 '+(11*dpr)+'px system-ui';g.textAlign='center';g.fillText('N',S/2,12*dpr);
  $('cwt').textContent=['N','NE','E','SE','S','SW','W','NW'][Math.round(hd/45)%8]+' '+hd.toFixed(0)+'°'+(mmBig?' · tap the map to place yourself':'')}
-function lab(text,col){const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');
- g.font='600 36px system-ui';const w=g.measureText(text).width;if(w>496)g.font='600 '+Math.floor(36*496/w)+'px system-ui';
- g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='rgba(0,0,0,.8)';g.strokeText(text,256,32);g.fillStyle=col;g.fillText(text,256,32);
- return new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}))}
-function addLbl(text,col,x,y,z){const s=lab(text,col);s.position.set(x,y,z);s.renderOrder=2;world.add(s);lblObjs.push(s)}
 function makeLabels(){
  for(const b of mapBlds){let sx=0,sy=0;for(const p of b.pts){sx+=p[0];sy+=p[1]}b.cx=sx/b.pts.length;b.cy=sy/b.pts.length;
   const t=b.t,nm=t['name:en']||t.name||'',hn=t['addr:housenumber']||'';
   b.txt=nm?(hn?nm+' '+hn:nm):(hn?hn+(t['addr:street']?' '+t['addr:street']:''):'')}
  const bl=mapBlds.filter(b=>b.txt).sort((a,b)=>Math.hypot(a.cx,a.cy)-Math.hypot(b.cx,b.cy)).slice(0,40),rm={};
  for(const r of mapRoads){if(!r.name)continue;const p=r.pts[r.pts.length>>1],d=Math.hypot(p[0],p[1]);if(!rm[r.name]||d<rm[r.name].d)rm[r.name]={d,x:p[0],y:p[1]}}
- for(const b of bl)addLbl(b.txt,'#ffe9a8',b.cx,b.h+2.5,-b.cy);
- for(const v of Object.entries(rm).sort((a,b)=>a[1].d-b[1].d).slice(0,25))addLbl(v[0],'#9fd0ff',v[1].x,.6,-v[1].y)}
+ for(const b of bl)mapLabels.add(b.txt,'#ffe9a8',b.cx,b.h+2.5,-b.cy);
+ for(const v of Object.entries(rm).sort((a,b)=>a[1].d-b[1].d).slice(0,25))mapLabels.add(v[0],'#9fd0ff',v[1].x,.6,-v[1].y)}
 function updateLbl(){
  const ppd=innerHeight/camera.fov,wp=world.position;
- for(const s of lblObjs){const p=s.position,d=Math.hypot(p.x+wp.x,p.y+wp.y,p.z+wp.z);
-  s.visible=d>occ.uMin.value*.8&&d<300;if(!s.visible)continue;
-  const w=2*d*Math.tan(110/ppd*D/2);s.scale.set(w,w/8,1)}}
+ mapLabels.forEach(s=>{const p=s.position,d=Math.hypot(p.x+wp.x,p.y+wp.y,p.z+wp.z);
+  s.visible=d>occ.uMin.value*.8&&d<300;if(!s.visible)return;
+  const w=2*d*Math.tan(110/ppd*D/2);s.scale.set(w,w/8,1)})}
 $('mm').addEventListener('pointerdown',e=>{
  if(!mmBig){mmBig=true;mmSize();return}
  const r=$('mm').getBoundingClientRect(),k=mmS/2/mmR;
