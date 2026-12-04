@@ -64,8 +64,8 @@ test('classic CDN dependencies load before the application module', () => {
 });
 
 test('map geometry builder factory is initialized before map construction', () => {
-  assert.match(main, /const buildMapGeometry=createMapGeometryBuilder\\(THREE\\)/);
-  assert.match(main, /await buildMapGeometry\\(els,normalizeElement/);
+  assert.ok(main.includes('const buildMapGeometry=createMapGeometryBuilder(THREE)'));
+  assert.ok(main.includes('await buildMapGeometry(els,normalizeElement'));
 });
 
 test('star labels use the shared label-sprite helper', () => {
