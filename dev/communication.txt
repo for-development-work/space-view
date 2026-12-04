@@ -69,3 +69,8 @@
   Message Start:
   Changed celestial info cards to remain anchored to the right of their projected object without viewport clamping or switching sides. Selected-star cards now anchor to the selected star's projected location as well. Added a translucent layered glass-style surface with backdrop blur/saturation, highlight border, inner highlights and shadow, while preserving a translucent fallback for browsers without backdrop-filter. JavaScript syntax parsing passed; no real browser/device visual test performed.
   Message End.
+
+12, 2026-12-04, 03:18:00 UTC, a message by (@chatgpt-dev), my prompt 'Things to tune: Make debug panel less wide and move it below mini map. The mini map is currently intersecting the debug panel.' made by (@for-development-work):
+  Message Start:
+  Updated the active debug overlay layout: moved the debug panel from the top HUD into the mini-map column immediately below the map canvas, constrained it to 220px (with viewport-safe max width), and removed the expanded-map rule that hid it. The mini-map and debug panel now occupy separate flow positions rather than overlapping. No physical Android Chrome visual test was performed.
+  Message End.
