@@ -248,3 +248,10 @@
 
   Stage 10B1 remains a deterministic stub-based contract suite. It does not yet include numeric reference comparisons from JPL Horizons or run the actual Astronomy Engine library. No application source or deployed assets changed; no browser or physical-device test was performed.
   Message End.
+
+41, 2026-12-04, 08:26:00 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Stage 10B2 has established and documented the JPL Horizons reference-comparison protocol. The app's production Astronomy.Equator call is topocentric, true-equator-of-date, with aberration enabled. A matching Horizons case should use observer-table quantity 2 (apparent RA/Dec), an airless setting, matching geodetic site coordinates and an explicit UT epoch; quantity 1 astrometric ICRF coordinates are not directly comparable. Horizons also models gravitational light deflection and uses its own Earth-orientation conventions, so tolerances must be based on measured residuals.
+
+  Added tests/fixtures/horizons/README.md and expanded tests/README.md. No application source or published assets changed. The live Horizons API response could not be retrieved in this environment, so no numeric reference data was invented. This is protocol documentation only, not an independent accuracy validation. Next step is to capture genuine Horizons values and compare them with the actual pinned Astronomy Engine 2.1.19 runtime.
+  Message End.
