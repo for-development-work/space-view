@@ -6,6 +6,7 @@ import { createPlanetEphemerisCalculator } from './astronomy/planet-ephemeris.js
 import { createAstronomyEngineProvider } from './astronomy/astronomy-engine-provider.js';
 import { createKeplerOrbitProvider } from './astronomy/kepler-orbit-provider.js';
 import { createOrientationSensorSource } from './orientation-sensors.js';
+import { createCameraStreamSource } from './camera-stream.js';
 import { createOverpassElementNormalizer } from './map/overpass-data.js';
 import { createMapGeometryBuilder } from './map/geometry-builder.js';
 import { createMapSceneResources } from './map/scene-resources.js';
@@ -255,8 +256,9 @@ async function buildMap(els){
 $('bld').onchange=e=>{world.visible=e.target.value==='1'};
 let ldT=0,ldI=0;
 function ease(a,b,tau,txt){clearInterval(ldI);const t0=performance.now(),tick=()=>setLoad(txt,a+(b-a)*(1-Math.exp(-(performance.now()-t0)/1000/tau)),false,true);tick();ldI=setInterval(tick,150)}
-let mmBig=false,mmS=120,mmR=90,mmDirty=true,off=[0,0],fine=[0,0],eyeH=1.6,focal=26,mz=1,dbgT=0,lc=0,camS=null,fpsOn=true,fpsN=0,fpsT=0,selName='',mapTry=0,paused=false,skyIv=250,mapRad=350,expo=1,stabOn=false,stabA=50,lT=0,watchId=null,mapT=0,org={lat:0,lon:0},mapBlds=[],mapRoads=[],gpsAcc=0;
+let mmBig=false,mmS=120,mmR=90,mmDirty=true,off=[0,0],fine=[0,0],eyeH=1.6,focal=26,mz=1,dbgT=0,lc=0,fpsOn=true,fpsN=0,fpsT=0,selName='',mapTry=0,paused=false,skyIv=250,mapRad=350,expo=1,stabOn=false,stabA=50,lT=0,watchId=null,mapT=0,org={lat:0,lon:0},mapBlds=[],mapRoads=[],gpsAcc=0;
 const dpr=Math.min(devicePixelRatio||1,2),mmBase=document.createElement('canvas');
+const cameraStream=createCameraStreamSource({mediaDevices:navigator.mediaDevices,video:$('cam')});
 function applyOff(){world.position.set(-(off[0]+fine[0]),-eyeH,off[1]+fine[1])}
 function mmSize(){mmS=mmBig?Math.round(Math.min(innerWidth*.86,innerHeight*.5)):120;mmR=(mmBig?160:90)/mz;const m=$('mm');m.width=m.height=mmS*dpr;m.style.width=m.style.height=mmS+'px';$('mmb').style.display=mmBig?'block':'none';document.body.classList.toggle('mapbig',mmBig);mmDirty=true}
 function drawBase(){
@@ -305,9 +307,9 @@ $('mzi').onclick=()=>{mz=Math.min(8,mz*1.5);mmSize()};$('mzo').onclick=()=>{mz=M
 $('mm').addEventListener('wheel',e=>{e.preventDefault();mz=Math.min(8,Math.max(.4,mz*Math.exp(-e.deltaY*.002)));mmSize()},{passive:false});
 $('fl').oninput=e=>{focal=+e.target.value;$('flb').textContent=focal+' mm';setZoom(zoom)};
 $('camsel').onchange=async e=>{const v=$('cam');
- if(e.target.value==='1'){try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=camS;v.style.display='block';$('c').style.opacity=$('cop').value/100}catch(err){setLoad('Camera blocked ('+err.name+'). Allow Camera in Chrome site settings.',1,true);e.target.value='0'}}
- else{if(camS)camS.getTracks().forEach(t=>t.stop());camS=null;v.style.display='none';$('c').style.opacity=1}};
-$('cop').oninput=e=>{if(camS)$('c').style.opacity=e.target.value/100};
+ if(e.target.value==='1'){try{const stream=await cameraStream.start({video:{facingMode:{ideal:'environment'}},audio:false});if(!stream)return;v.style.display='block';$('c').style.opacity=$('cop').value/100}catch(err){setLoad('Camera blocked ('+err.name+'). Allow Camera in Chrome site settings.',1,true);e.target.value='0'}}
+ else{cameraStream.stop();v.style.display='none';$('c').style.opacity=1}};
+$('cop').oninput=e=>{if(cameraStream.active)$('c').style.opacity=e.target.value/100};
 $('fpss').onchange=e=>{fpsOn=e.target.value==='1';$('fps').style.display=fpsOn?'block':'none'};
 $('lh').onclick=()=>{const l=$('list'),h=l.style.display!=='none';l.style.display=h?'none':'';$('sq').style.display=h?'none':'';$('lh').textContent=(h?'▸':'▾')+' Sky'};
 const fmtEta=ms=>{const m=Math.round(ms/60000);return m>=2880?Math.round(m/1440)+' d':m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
