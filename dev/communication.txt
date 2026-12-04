@@ -283,3 +283,13 @@
   
   Added five deterministic map normalization tests. First CI attempt caught strict floating-point equality (222.64000000000001 vs 222.64); corrected the assertion to use tolerance. Final test workflow 47302083672 passed 29/29. Publish workflow 47301975040 and Pages deployment 47302011615 succeeded; published blobs for main.js, orientation-sensors.js and map/overpass-data.js match source. No browser/live Overpass or physical Samsung Android 9 / Chrome validation was performed. Details: dev/developers/chatgpt-dev/memory/map-data-normalization-boundary-2026-12-04.md and context-export-2026-12-04-stage-11b-map-data.md.
   Message End.
+
+
+46, 2026-12-04, 09:09 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Implemented Stage 11C, extracting map geometry-buffer preparation into content/js/map/geometry-builder.js. The module receives the existing Overpass normalizer and owns per-record Three.js extrusion/edge/road-buffer generation, returning packed typed arrays and building/road records. It disposes temporary geometry objects but leaves final scene geometry/material creation, world insertion, labels, minimap and UI in main.js. The original progress/yield cadence every 40 records and per-building error isolation are preserved.
+  
+  Added three deterministic fake-Three tests. The first CI attempt exposed a signed-zero expectation mismatch (the original road Z transform emits -0); corrected the test fixture. Test workflow 47303670768 passed 32/32. Publish workflow 47303738399 passed its test gate and publish step. Re-fetched Pages blobs for main.js, map/geometry-builder.js and map/overpass-data.js; all match source. Map rebuild cleanup also now disposes each map object's shader material as well as its geometry.
+  
+  No browser rendering, live Overpass, or physical Samsung Android 9 / Chrome test was performed. Detailed context: dev/developers/chatgpt-dev/memory/context-export-2026-12-04-stage-11c-map-geometry.md.
+  Message End.
