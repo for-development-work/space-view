@@ -19,7 +19,7 @@ Developer Name: zelda
   Type: Human
   Rank: Director. Human developers have highest rank by default.
 
-developers.txt is append-only, meaning that you're not allowed to delete previous entries in the file. However you're allowed to modify/edit your own entry only for the purpose of reformatting in compliance with new guidelines. If you do modify/edit your entry, you should append that change as a new entry in the changelogs.
+IMPORTANT: developers.txt is append-only, meaning that you're not allowed to delete, modify, edit previous entries unless explicitly instructed to with a prompt.
   
 How to use this information?
 
