@@ -8,6 +8,7 @@ import { createKeplerOrbitProvider } from './astronomy/kepler-orbit-provider.js'
 import { createOrientationSensorSource } from './orientation-sensors.js';
 import { createOverpassElementNormalizer } from './map/overpass-data.js';
 import { createMapGeometryBuilder } from './map/geometry-builder.js';
+import { createMapSceneResources } from './map/scene-resources.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -202,10 +203,11 @@ $('smode').onchange=e=>{const old=sMode;sMode=e.target.value;if(sMode==='loc')ho
 $('filt').onchange=e=>{tau=+e.target.value};
 $('hb').onchange=e=>{tauH=+e.target.value};
 const world=new THREE.Scene(),EYE=1.6,occ={uDir:GU.uDir,uCi:GU.uCi,uCo:GU.uCo,uStr:GU.uStr,uMin:{value:0},uDay:{value:0}};
-world.position.y=-EYE;let mapKey='',mapObjs=[];
+world.position.y=-EYE;let mapKey='';
 function mk3(line){return new THREE.ShaderMaterial({transparent:true,uniforms:{uDir:occ.uDir,uCi:occ.uCi,uCo:occ.uCo,uStr:occ.uStr,uMin:occ.uMin,uDay:occ.uDay,uLine:{value:line?1:0}},
  vertexShader:'varying vec3 vW;varying vec3 vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec3 uDir[9];uniform float uCi[9];uniform float uCo[9];uniform float uStr[9];uniform float uMin;uniform float uDay;uniform float uLine;varying vec3 vW;varying vec3 vN;void main(){vec3 d=normalize(vW);float a=1.;for(int i=0;i<3;i++){float f=0.;float w=uCo[i]-uCi[i];if(w>0.&&uStr[i]>.001){float t=length(d-uDir[i]);if(t<uCo[i]){f=1.-clamp((t-uCi[i])/w,0.,1.);f=f*f*f*(f*(f*6.-15.)+10.)*uStr[i];}}a=min(a,1.-f);}a*=smoothstep(uMin*.7,uMin*1.3+.001,length(vW));vec3 c;if(uLine>.5){c=mix(vec3(.55,.7,1.),vec3(.1,.18,.3),uDay);a*=.95;}else{float sh=.55+.45*dot(normalize(vN),normalize(vec3(.4,.8,.3)));c=mix(vec3(.05,.06,.1),vec3(.62,.64,.68)*sh,uDay);a*=.88;}if(a<.03)discard;gl_FragColor=vec4(c,a);}'})}
+const mapSceneResources=createMapSceneResources({THREE,scene:world,createMaterial:mk3});
 const occView=new THREE.Vector3(),occDir=new THREE.Vector3();
 function updateOcc(){
  const S=occ.uStr.value,Dv=occ.uDir.value,Ci=occ.uCi.value,Co=occ.uCo.value;
@@ -239,18 +241,14 @@ async function loadMap(){
  if(!j){st.textContent='failed ('+err+')';mapKey='';mapTry++;if(mapTry<=6){const s=Math.min(30,3*mapTry);setLoad('Map failed ('+err+'). Retrying in '+s+' s…',1,true);setTimeout(loadMap,s*1000)}else setLoad('Map failed: '+err,1,true);return}
  mapTry=0;buildMap(j.elements)}
 async function buildMap(els){
- for(const m of mapObjs){world.remove(m);m.geometry.dispose();if(m.material)m.material.dispose()}mapObjs=[];mapBlds=[];mapRoads=[];for(const s of lblObjs)world.remove(s);lblObjs=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
+ mapSceneResources.clear();mapBlds=[];mapRoads=[];for(const s of lblObjs)world.remove(s);lblObjs=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
  const normalizeElement=createOverpassElementNormalizer(lat,lon);
  const geometry=await buildMapGeometry(els,normalizeElement,{
   onProgress:(ix,total)=>setLoad('Building 3D… '+ix+'/'+total,.8+.2*ix/total),
   yieldControl:()=>new Promise(r=>setTimeout(r))
  });
  mapBlds=geometry.buildings;mapRoads=geometry.roads;
- const add=(pos,nor,line)=>{if(!pos.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));if(nor)g.setAttribute('normal',new THREE.BufferAttribute(nor,3));
-  const m=line?new THREE.LineSegments(g,mk3(true)):new THREE.Mesh(g,mk3(false));m.frustumCulled=false;world.add(m);mapObjs.push(m)};
- add(geometry.buildingPositions,geometry.buildingNormals,false);
- add(geometry.buildingEdges,null,true);
- add(geometry.roadPositions,null,true);
+ mapSceneResources.replace(geometry);
  $('mst').textContent=geometry.buildingCount+' bldg, '+geometry.roadCount+' roads';makeLabels();mmDirty=true;setLoad('Done: '+geometry.buildingCount+' buildings',1);setTimeout(()=>setLoad(null),1500)}
 $('bld').onchange=e=>{world.visible=e.target.value==='1'};
 let ldT=0,ldI=0;
