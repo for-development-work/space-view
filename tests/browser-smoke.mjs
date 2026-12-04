@@ -71,7 +71,11 @@ async function evaluate(expression) {
 async function waitFor(predicate, description, timeout = 15000) {
   const start = Date.now();
   while (Date.now() - start < timeout) {
-    if (await predicate()) return;
+    try {
+      if (await predicate()) return;
+    } catch {
+      // Navigation can temporarily have no execution context; keep polling.
+    }
     await delay(100);
   }
   throw new Error('Timed out waiting for ' + description);
