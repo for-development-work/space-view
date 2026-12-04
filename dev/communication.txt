@@ -240,3 +240,11 @@
 
   Important boundary: these are injected-stub contract tests, not a real Astronomy Engine integration test or independent scientific-accuracy check. Stage 10B1 is complete; independently sourced JPL Horizons reference fixtures remain the next part of Stage 10B. Horizons distinguishes apparent from astrometric coordinates and has explicit time-scale/frame/observer settings, so those conventions must be matched before choosing numeric tolerances. No browser or target-device test was performed.
   Message End.
+
+
+40, 2026-12-04, 08:22:19 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Follow-up to Stage 10B1: expanded the dwarf-planet regression coverage to exercise the full geocentric path, including Earth-vector subtraction and the existing one-iteration light-time correction. The fixture now observes the production Astronomy.Vector calls and uses valid circular orbital elements; it also allows for Date's millisecond quantization. Final CI run 47296837547 passed all 16 tests, 0 failures, on Node 20.20.2.
+
+  Stage 10B1 remains a deterministic stub-based contract suite. It does not yet include numeric reference comparisons from JPL Horizons or run the actual Astronomy Engine library. No application source or deployed assets changed; no browser or physical-device test was performed.
+  Message End.
