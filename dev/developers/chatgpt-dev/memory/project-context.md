@@ -46,3 +46,5 @@
 - Enriched zoom cards for solar-system bodies with classification: terrestrial/gas/ice/dwarf planet, Sun G2V main-sequence class, Earth's Moon, and distinguishing labels for the Galilean moons. Added brief relevant traits where supported.
 - Selected-star cards now include spectral/luminosity classifications for prominent stars when known; unclassified catalog entries explicitly say the type is not included rather than guessing. Shared info-card row capacity increased to eight.
 - Source commit: `92c877482ce5b625f7fa4e05248a2010b7c81d68`. Source-level assertions confirmed the classification maps, row capacity, and preserved backdrop blur. No browser or Samsung Android 9 / Chrome visual test was performed.
+
+- Follow-up optimization: `BODY_CLASS` is a single shared constant outside the per-frame card updater (commit `cf6aec82afd08bebdf9917755c6fee36f62fc5ee`), avoiding repeated map allocation.
