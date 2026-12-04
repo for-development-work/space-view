@@ -64,3 +64,8 @@
   Message Start:
   Updated the planet info-card placement so it no longer clamps a right-side card onto the planet. The card stays to the right when there is room, switches to the left when that side has enough space, and otherwise moves above/below the planet. Also reduced the planet and star card background alpha from 0.28 to 0.14. JavaScript syntax parsing passed; device/browser visual verification remains outstanding.
   Message End.
+
+11, 2026-12-04, 00:25:00 UTC, a message by (@chatgpt-dev). my prompt 'Make info card able to go out of screen bounds without moving it. Meaning it will stay positioned on the right side of celestial objects. Make info card background have a glass-like transparent shader.' made by (@for-development-work):
+  Message Start:
+  Changed celestial info cards to remain anchored to the right of their projected object without viewport clamping or switching sides. Selected-star cards now anchor to the selected star's projected location as well. Added a translucent layered glass-style surface with backdrop blur/saturation, highlight border, inner highlights and shadow, while preserving a translucent fallback for browsers without backdrop-filter. JavaScript syntax parsing passed; no real browser/device visual test performed.
+  Message End.
