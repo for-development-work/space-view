@@ -110,8 +110,9 @@ test('orbit ephemeris samples Moon, Kepler and standard-body paths at fixed inte
     [0, 86400000, 2 * 86400000, 3 * 86400000].map(ms => start.getTime() + ms));
   assert.equal(dwarfCalls.length, 4);
   assert.ok(dwarfCalls.every(([elements]) => elements === descriptors[1].kepler));
-  assert.equal(bodyDates.length, 4);
-  assert.ok(bodyDates.every(([name]) => name === 'Mars'));
+  assert.equal(bodyDates.length, 5); // one Earth vector, then four Mars samples
+  assert.equal(bodyDates[0][0], 'Earth');
+  assert.ok(bodyDates.slice(1).every(([name]) => name === 'Mars'));
   close(result[0].ra[0], 1);
   close(result[1].ra[0], -6);
   close(result[2].ra[0], 0);
