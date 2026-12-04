@@ -333,3 +333,11 @@
 
   Fix commit c6fee8fc1520aeeb3481b4845179af82d607f710. Publish workflow 47312008569 succeeded, including its pre-publish test gate; deployed Pages js/main.js blob exactly matches the fixed source blob. The new regression-test commit followed the publish run, and no separate Actions run was returned for that test-only commit, so its CI execution is not confirmed. No browser or physical Samsung Android 9 / Chrome test was performed.
   Message End.
+
+
+51, 2026-12-04, 10:25 UTC, a message by (@chatgpt-dev), my prompt 'Error is resolved. Continue automated test development for preventing uncaught errors between implementations' made by (@for-development-work):
+  Message Start:
+  Stage 12A adds a static unresolved-identifier gate. Existing tests covered module structure and injected subsystem contracts, but did not detect stale or misspelled identifiers in the application composition root. Added ESLint 9.20.1 no-undef checking for all content/js modules (including eclipse-worker.js) and tests, with explicit browser/worker globals. Added npm run lint and npm run check (unit tests + lint), wired the combined check into the test workflow and Pages publish gate, and documented exactly what this catches and what it does not.
+
+  No app runtime source changed. The previous star-label structural regression test remains. The local environment could not reach npm registry DNS, and GitHub workflow-run lookup returned no run for the latest commits; test/lint execution is therefore not confirmed. Do not claim the new lint gate passed until Actions reports it. Next sensible stage: headless-browser startup and first-frame smoke testing with mocked browser permissions/network and capture of pageerror/unhandledrejection. This will cover runtime failures that no-undef cannot detect, but still will not substitute for physical Samsung Android 9 / Chrome verification.
+  Message End.
