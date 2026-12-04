@@ -190,3 +190,11 @@
 
   Completed modularization Stage 6. Extracted fixed-star equatorial-coordinate calculation from starRD() into content/js/astronomy/star-ephemeris.js as createStarEphemerisCalculator(Astronomy,STARS). main.js imports the factory; starRD() copies returned Float32Array RA/Dec values into the existing buffers and retains starT0 behavior. Scene/horizon/geometry/constellation updates remain in main. The extracted module was executed with a deterministic Astronomy stub and matched the original inline calculation for six catalogue entries at three dates (18 RA/Dec pairs). Syntax checks passed; all 79 DOM IDs remain unique. Pages workflow run 47285365717 succeeded and published blobs match source. No real-browser or physical Samsung Android 9 / Chrome runtime test was performed.
   Message End.
+
+
+34, 2026-12-04, 06:58 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Completed modularization Stage 7. Extracted the orbital-path RA/Dec sampling loop from orbRD() into content/js/astronomy/orbit-ephemeris.js as createOrbitEphemerisCalculator(Astronomy,dwarfHelioVector,ON). main.js supplies simple descriptors and copies returned Float32Array results into the existing per-orbit buffers. orbUpdate() retains Astronomy Horizon projection, observer handling, geometry updates, visibility and throttling. The original date/rotation/Earth-vector/Moon/dwarf calculation paths and 96-sample cadence remain unchanged.
+
+  Executed the extracted factory with a deterministic Astronomy stub and compared it with the original inline loop for all 13 orbital objects, 96 samples each, at three dates: all 3,744 RA/Dec pairs matched exactly. Syntax checks passed. Pages workflow run 47285572025 succeeded; published HTML, main.js, and all astronomy/worker assets match source blobs. The canonical HTML remains unchanged with 79 unique DOM IDs. No browser or physical Samsung Android 9 / Chrome runtime test was performed.
+  Message End.
