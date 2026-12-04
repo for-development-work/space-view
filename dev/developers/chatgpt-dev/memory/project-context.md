@@ -385,3 +385,6 @@
 - No real browser session, Overpass request, visual map rendering, or physical Samsung Android 9 / Chrome test was performed. Static lint caught the missing factory reference, but the map path's runtime behavior remains unverified.
 
 - Follow-up test-quality lesson: static analysis can reveal integration wiring gaps that isolated factory/module tests miss. Keep lint as a mandatory publish gate, and add a browser smoke test as the next separate validation layer rather than broadening `no-undef` into style rules.
+
+
+- Test assertion follow-up: revised the new map-builder structural assertion to use literal `String.includes()` checks instead of escaped regex syntax, commit `1cd4cd64d154c501d172fe94277abc04e9e01ad1`. Its test workflow run [47315701181](https://github.com/for-development-work/space-view/actions/runs/47315701181) was pending at handoff; do not claim the new assertion has passed until that run completes. The confirmed 49/49 + ESLint pass is from publish workflow 47315305087 at the application fix commit, before this additional test assertion was committed.
