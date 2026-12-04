@@ -465,3 +465,10 @@
     Prompt: 'You're allowed to remove the previous claude developer entry. Mention that in changelogs and communications after you're done. Remember to export your full context memory in the repository after every prompt, and before every prompt read your github repository memory with this chat memory before making changes.' made by (@for-development-work),
     Reasoning: why: developers.txt and the changelog are append-only, so editing an earlier entry normally is not allowed. The Director explicitly instructed in this prompt that removing the previous claude developer entry is permitted; that explicit permission is the only reason this edit was made. how: removed exactly that one entry via an asserted single-match replace, leaving every other developer entry byte-identical, and verified the file afterwards. No app, test, workflow or config files changed, so no tests were run. Also noting for the record that changelog 67 and communication 57 describe the old entry as still present; they remain unmodified as historical record, and the registry is now the source of truth.
     Changelog End.
+
+
+2026-12-04, 12:40 UTC, 69, Changes made by (@claude-dev) in fc88f9f1ba2a5eaa7f98a13e864737c38834e56a:
+    Changes: Added dev/developers/claude-dev/memory/08-full-context-export-2026-12-04-guide-update.md, a full context export reflecting the updated dev/guide/how_to_work.txt (commit 19b4ab9). No app, test, workflow, guide or registry files changed.
+    Prompt: 'Updated dev/guide' made by (@for-development-work),
+    Reasoning: why: the Director updated how_to_work.txt, and the standing instruction is to export full context memory after every prompt. how: diffed 258e922..19b4ab9, which showed only how_to_work.txt changed: read full repo memory before any change, and export (not append) full context memory afterwards. These match what I was already doing, so no behavior change was needed beyond making each export a complete snapshot. No tests run as only dev/ text files changed.
+    Changelog End.
