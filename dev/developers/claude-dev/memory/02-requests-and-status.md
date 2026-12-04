@@ -25,3 +25,6 @@ Current outstanding work:
 6. Consider splitting the monolithic HTML into modules after Stage 0 is stable and tested.
 
 Role note for future developers: chatgpt-dev is an independent ongoing developer working directly for the Director, not merely Claude's assistant or a source of suggestions. Implement clear Director requests directly; Claude's handoff is project context, not a requirement to defer implementation.
+
+## Info-card content update — 2026-12-04
+The Director requested more relevant celestial-body information. Implemented in `content/sky.html` commit `92c877482ce5b625f7fa4e05248a2010b7c81d68`: planet cards identify terrestrial/gas/ice/dwarf classes; Sun and Moon/Galilean moons receive specific classifications; selected bright-star cards include known spectral/luminosity classes, with missing data explicitly disclosed. Shared card rows expanded to eight. This is source-level verified only; Samsung Android 9 / Chrome visual testing remains outstanding.
