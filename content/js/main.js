@@ -420,6 +420,7 @@ function drawLabel(o,t2){const c=o.l.material.map.image,g=c.getContext('2d');c.w
 for(const o of objs)drawLabel(o,'');
 function updLabels(){for(const o of objs){const t=(o.alt<=0&&o.ev&&o.ev.k===1&&isFinite(o.ev.t))?'rises in '+fmtP(o.ev.t-simTime,false):'';if(o._lt!==t){o._lt=t;drawLabel(o,t)}}}
 // Eclipse ephemeris searches can take long enough to block mobile rendering.
+// Keep the classic worker external and create it only when eclipse details are first requested.
 let eclipseWorker=null,eclipseWorkerFailed=false,eclSeq=0,eclPending={};
 function getEclipseWorker(){if(eclipseWorker||eclipseWorkerFailed)return eclipseWorker;try{eclipseWorker=new Worker(new URL('./eclipse-worker.js',import.meta.url));eclipseWorker.onmessage=e=>{const d=e.data;if(!d||!eclPending[d.id])return;delete eclPending[d.id];const key=d.name+'2',old=eclC[key];if(old&&old.id===d.id)eclC[key]=d.error?{t:Infinity,t0:old.t0,loc:d.loc,s:['eclipse data unavailable','']}:{...d.result,t0:old.t0,loc:d.loc};};eclipseWorker.onerror=()=>{eclipseWorkerFailed=true;eclipseWorker=null;for(const id in eclPending){const key=Object.keys(eclC).find(k=>eclC[k].id===+id);if(key)eclC[key]={t:Infinity,t0:eclC[key].t0,loc:eclC[key].loc,pending:false,s:['Eclipse details unavailable in this browser','']};delete eclPending[id]}};return eclipseWorker}catch(e){eclipseWorkerFailed=true;return null}}
 function eclipse2(o){const k=o.name,now=simTime,lk=lat+','+lon,key=k+'2';let c=eclC[key];
