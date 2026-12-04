@@ -172,7 +172,7 @@ try {
   });
   await command('Browser.grantPermissions', {
     origin, permissions: ['geolocation']
-  }, undefined);
+  }, null);
   await command('Emulation.setGeolocationOverride', {
     latitude: 37.7749, longitude: -122.4194, accuracy: 5
   });
@@ -189,7 +189,7 @@ try {
   });
 
   await command('Page.navigate', { url: origin + '/sky.html' });
-  await waitFor(async () => await evaluate("typeof window.THREE !== 'undefined' && typeof window.Astronomy !== 'undefined'"), 'external astronomy and rendering libraries');
+  await waitFor(async () => await evaluate("typeof window.THREE !== 'undefined' && typeof window.Astronomy !== 'undefined'"), 'external astronomy and rendering libraries', 30000);
   await waitFor(async () => await evaluate("document.getElementById('go') !== null"), 'application DOM');
   await evaluate("document.getElementById('go').click()");
   await waitFor(async () => await evaluate("window.__smokeFrames > 10"), 'animation frames');
