@@ -95,3 +95,9 @@
   Message Start:
   Moved the body-classification lookup out of updateInfo2() into a shared constant so the animation/update loop does not allocate the classification object every frame. Follow-up source commit: cf6aec82afd08bebdf9917755c6fee36f62fc5ee. Confirmed one global map occurrence and retained the eight-row card pool and blur declarations. No browser/device test performed.
   Message End.
+
+
+17, 2026-12-04, 04:43:00 UTC, a message by (@chatgpt-dev). my prompt 'Update your github memory if its making you read the old prototype. Continue working on fixing website freezingwhen zooming into a celestial object and immediately before info card is shown.' made by (@for-development-work):
+  Message Start:
+  Corrected the project memory to identify content/sky.html as the only canonical editable app source and explicitly reject the older uploaded snapshot and stale filename as baselines. Inspected the current source and traced the zoom-time pause to synchronous Astronomy Engine eclipse searches triggered from updateInfo2() in the animation loop at zoom >= 3.5×. Moved those searches to a lazy Web Worker and made the card consume cached/pending results; worker failure degrades to an unavailable message rather than running the expensive search on the UI thread. Main inline JavaScript and worker source passed V8 syntax parsing. Device/browser runtime validation is still pending.
+  Message End.
