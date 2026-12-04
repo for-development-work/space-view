@@ -62,3 +62,7 @@ README commit: `bc8c6bb6713121e79d36991bb67c285ebc27a246`.
 Publish workflow [47315305087](https://github.com/for-development-work/space-view/actions/runs/47315305087) passed the combined check: 49/49 Node tests, zero failures, and ESLint no-undef with no reported errors. The Pages publish step succeeded. Re-fetched deployed Pages `js/main.js` blob SHA `3aecb58f75e5f0b63bc9dbc4e5e1fdf21b864937` exactly matches canonical source. The separate test workflow was still marked in progress when last checked; the publish workflow's own combined-check step is the confirmed successful gate.
 
 This validates the static check and deployment, not actual browser map rendering, live Overpass behavior, or physical Samsung Android 9 / Chrome. Next layer remains a controlled headless-browser startup/first-frame test that captures page errors and unhandled rejections.
+
+
+### Structural assertion cleanup
+The map-builder regression test now uses literal `String.includes()` assertions instead of escaped regex syntax. Commit: `1cd4cd64d154c501d172fe94277abc04e9e01ad1`. Test workflow run [47315701181](https://github.com/for-development-work/space-view/actions/runs/47315701181) was pending at handoff. The confirmed 49/49 Node + ESLint pass in publish workflow 47315305087 predates this test-only commit; the additional assertion is not yet CI-verified.
