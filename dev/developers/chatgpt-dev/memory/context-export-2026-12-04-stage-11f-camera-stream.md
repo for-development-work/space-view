@@ -67,3 +67,5 @@ This establishes source changes, deterministic contract/race tests, successful p
 
 ## Next direction
 Review camera acquisition within the broader startup/permissions path before selecting another modular boundary. Do not extract camera UI/compositing mechanically. Keep the app's permission and activation sequence stable, especially for the Android 9 / Chrome target, and do not claim device compatibility without actual testing.
+
+- Deployment follow-up: the GitHub Pages repository's Pages build/deployment workflow [47310635004](https://github.com/for-development-work/for-development-work.github.io/actions/runs/47310635004) completed successfully for the newly published site commit. This is deployment confirmation, not a browser camera test.
