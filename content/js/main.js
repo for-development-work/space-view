@@ -388,7 +388,7 @@ const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferA
 const conMat=new THREE.LineBasicMaterial({color:0x5d7bb8,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false}),conL=new THREE.LineSegments(cg,conMat);conL.frustumCulled=false;scene.add(conL);
 const andC=document.createElement('canvas');andC.width=andC.height=128;{const g=andC.getContext('2d');g.translate(64,64);g.rotate(-.6);g.scale(1,.3);const gr=g.createRadialGradient(0,0,0,0,0,62);gr.addColorStop(0,'rgba(255,240,215,.95)');gr.addColorStop(.35,'rgba(200,215,255,.45)');gr.addColorStop(1,'rgba(150,170,255,0)');g.fillStyle=gr;g.fillRect(-64,-64,128,128)}
 const andM=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(andC),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));andM.scale.set(8,8,1);scene.add(andM);
-const starLbl=STARS.map(s=>{if(!(s[3]<1.4||['Polaris','Proxima Centauri','Andromeda Galaxy'].includes(s[0])))return null;const l=lab(s[0],'#cfe2ff');l.renderOrder=1;scene.add(l);return l});
+const starLbl=STARS.map(s=>{if(!(s[3]<1.4||['Polaris','Proxima Centauri','Andromeda Galaxy'].includes(s[0])))return null;const l=label(s[0],'#cfe2ff');l.renderOrder=1;scene.add(l);return l});
 const calculateStarEquatorialPositions=createStarEphemerisCalculator(Astronomy,STARS);
 function starRD(d){const p=calculateStarEquatorialPositions(d);sRA.set(p.ra);sDec.set(p.dec);starT0=d.getTime()}
 function starUpdate(d,obs){
