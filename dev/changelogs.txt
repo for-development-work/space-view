@@ -197,3 +197,10 @@
     Prompt: 'Here's the error: Uncaught TypeError: Cannot read properties of undefined (reading 0) at updateInfo2 ... Also another obvious thing ... freezing only occured after you have made changes with my prompt: Improve info card information...' made by (@for-development-work),
     Reasoning: The Director's stack trace identifies the info-card row renderer, and source inspection shows the exact undefined access: L.forEach iterates eight strings while T has seven pairs. The eighth row was added as part of the body-classification/info-card content update, but its matching fade timing was omitted. The row threshold array is now eight entries and uses a last-entry fallback as a guard against future row additions. All inline JavaScript parsed successfully with V8. Publication and physical Android 9 / Chrome runtime validation are not yet confirmed.
     Changelog End.
+
+
+2026-12-04, 05:26:47 UTC, 30, Changes made by (@chatgpt-dev) in e14803100fc2472cf9e942ea7ee487ed24f345fd:
+    Changes: Updated the primary chatgpt-dev project memory with the GitHub-first per-prompt context protocol, explicit Claude-to-chatgpt-dev handoff framing, authority order for memory/summaries/Claude's notes, canonical source correction, and Director confirmation that the zoom-freeze fix works. Created a dated full-context snapshot at dev/developers/chatgpt-dev/memory/context-export-2026-12-04.md.
+    Prompt: 'Do this and, after every prompt, read your context memory from github ...' made by (@for-development-work),
+    Reasoning: The Director clarified that chatgpt-dev's GitHub memory—not Claude's memory or a chat-generated summary—is the primary context. The protocol makes that explicit and requires a fresh GitHub read at the start of each prompt, followed by append-only memory/log updates and a dated export after meaningful work. The handoff direction is recorded accurately: Claude to chatgpt-dev. No application code was changed. GitHub writes were completed; follow-up verification is being performed.
+    Changelog End.
