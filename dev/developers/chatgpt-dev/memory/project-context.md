@@ -288,3 +288,5 @@
 - Architecture specification: `dev/developers/chatgpt-dev/memory/celestial-object-interface-2026-12-04.md`.
 - Tests expanded to 20 and passed in Pages workflow run [47299464246](https://github.com/for-development-work/space-view/actions/runs/47299464246) on commit `97ebb3879c0b1b93aa0016f5c2654d5a5f524408`, Node 20.20.2. Initial CI caught a missing Galilean target-name binding; fixed and reran successfully. This remains deterministic stub/contract testing, not scientific accuracy, real Astronomy Engine runtime, browser rendering, sensor, or Android validation.
 - No new celestial object or ephemeris algorithm was added. JPL benchmarking remains optional and separate from modularity.
+
+- Supersession note: this provider-interface decision supersedes Stage 10B2's earlier immediate-next recommendation to capture JPL fixtures. Stage 10B3 is now an optional future accuracy-benchmark task, not a prerequisite or blocker for modularization or adding supported objects.
