@@ -158,3 +158,12 @@ Start with the low-risk static extraction: move the existing CSS verbatim to `co
 ## 8. Verification boundaries
 
 This inventory was based on a fresh fetch of the complete canonical source and current Pages workflow. It is static source analysis only. No application files were edited in this inventory step, no JavaScript modules were created, no Pages deployment was triggered, and no physical Samsung Android 9 / Chrome testing was performed.
+
+
+## 9. Stage 1 completed — stylesheet extraction
+- Extracted the existing inline CSS verbatim into `content/css/sky.css` (5,728 characters; commit `7b3e14c11d7a51fce70a036372c449f32686dd4e`).
+- Updated `content/sky.html` to load `./css/sky.css` (commit `555e38b17839b66ae03c5dd90256c2dc4cdf4096`). The HTML now has no inline `<style>` block. All 79 DOM IDs remain present and unique; the inline application script remains 65,477 characters and both CDN script references are unchanged.
+- Updated `.github/workflows/publish-pages.yml` to trigger on `content/css/**` and `content/js/**`, copy those asset trees into Pages with their relative directories, and stage the copied assets (commit `e2d13e008cea35681d3e9f8973bb1001a31ea1c5`).
+- GitHub Actions publish run `47277796800` completed successfully. Pages `index.html` blob `a4bac44daca958383109513246cf16b042b34f57` matches the source HTML blob; Pages `css/sky.css` blob `0fe4cc7638c9a443c6982965ff1ff653f3bd0517` matches the source CSS blob.
+- This verifies source-level invariants and deployment asset publication. It is not a physical Samsung Android 9 / Chrome visual test. JavaScript remains in the original single inline script; no JS module conversion has started.
+- Next implementation step: convert the unchanged inline script into `content/js/main.js` as a native ES module, preserving order and startup, with explicit `globalThis.THREE` and `globalThis.Astronomy` bindings. The workflow already supports publishing `content/js/**`.
