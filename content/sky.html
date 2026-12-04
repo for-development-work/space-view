@@ -169,10 +169,14 @@ async function geocode(){
   const city=a.city||a.town||a.village||a.county||'';
   $('loc').textContent=[a.road,a.neighbourhood||a.suburb,city,a.state,a.country].filter((x,i,arr)=>x&&arr.indexOf(x)===i).join(', ')||j.display_name||'No address found';
  }catch(e){$('loc').textContent='Address lookup unavailable ('+(e.message||'blocked')+')'}}
+const fmtQ=q=>[q.x,q.y,q.z,q.w].map(v=>v.toFixed(3)).join(',');
 function dbg(hd,pt){
  let fr='?';try{fr=window.top!==window.self?'YES':'no'}catch(e){fr='YES'}
  const age=lastEv?((performance.now()-lastEv)/1000).toFixed(1)+'s ago':'never';
- $('dbg').textContent='secure: '+(isSecureContext?'yes':'NO')+' | in frame: '+fr+'\ngeo: '+permState+' | '+lastGeo+'\nsensor: '+evType+(evAbs===false?' (relative, north unreliable)':'')+' | '+sSrc+' | filter '+(tau?tau+'ms':'off')+(sErr?' | ERR '+sErr:'')+' | events '+nEv+(nEv?'':' ⚠ NONE')+' | last '+age+'\n'+(dev?'alpha '+dev.a.toFixed(0)+' beta '+dev.b.toFixed(0)+' gamma '+dev.g.toFixed(0):'-')+'\nusing: '+used+' | abs '+nA+(eA?' ERR '+eA:'')+' | rel '+nR+(eR?' ERR '+eR:'')+'\ncompass raw '+phiT.toFixed(1)+'° smoothed '+phiS.toFixed(1)+'° align offset '+yawOff.toFixed(1)+'°'}
+ const ah=haveA?hdOf(gsQuat(qa)):null,rh=haveR?hdOf(gsQuat(qr)):null;
+ const hdg=(v)=>v===null?'—':v.toFixed(1)+'°';
+ const delta=ah!==null&&rh!==null?wrap(ah-rh).toFixed(1)+'°':'—';
+ $('dbg').textContent='secure: '+(isSecureContext?'yes':'NO')+' | in frame: '+fr+'\ngeo: '+permState+' | '+lastGeo+'\nsensor: '+evType+(evAbs===false?' (relative, north unreliable)':'')+' | '+sSrc+' | filter '+(tau?tau+'ms':'off')+(sErr?' | ERR '+sErr:'')+' | events '+nEv+(nEv?'':' ⚠ NONE')+' | last '+age+'\n'+(dev?'alpha '+dev.a.toFixed(0)+' beta '+dev.b.toFixed(0)+' gamma '+dev.g.toFixed(0):'-')+'\nusing: '+used+' | abs '+nA+(eA?' ERR '+eA:'')+' | rel '+nR+(eR?' ERR '+eR:'')+'\nA q(x,y,z,w): '+(haveA?fmtQ(qa):'—')+'\nR q(x,y,z,w): '+(haveR?fmtQ(qr):'—')+'\nA heading '+hdg(ah)+' | R heading '+hdg(rh)+' | Δ '+delta+'*\n*R heading is relative-reference; Δ is diagnostic only\ncompass raw '+phiT.toFixed(1)+'° smoothed '+phiS.toFixed(1)+'° align offset '+yawOff.toFixed(1)+'°'}
 $('locb').onclick=locate;
 let fbOn=false;
 function fbEvents(){if(fbOn)return;fbOn=true;sSrc='DeviceOrientation events';addEventListener('ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation',onOri)}
