@@ -48,3 +48,9 @@
 - Source commit: `92c877482ce5b625f7fa4e05248a2010b7c81d68`. Source-level assertions confirmed the classification maps, row capacity, and preserved backdrop blur. No browser or Samsung Android 9 / Chrome visual test was performed.
 
 - Follow-up optimization: `BODY_CLASS` is a single shared constant outside the per-frame card updater (commit `cf6aec82afd08bebdf9917755c6fee36f62fc5ee`), avoiding repeated map allocation.
+
+
+## Canonical-source correction and zoom-freeze investigation (2026-12-04)
+- The canonical editable application is content/sky.html in for-development-work/space-view. Do not use the uploaded Sky Through Your Phone – Stage 0 (12).html.txt snapshot or the older content/Space View - Stage 0.html path as the working baseline. The prior stale path in this memory was a contributing source-selection error; fetch the current content/sky.html from GitHub before diagnosing or changing application behavior.
+- Director reported that zooming toward a celestial body stalls the page immediately before its info card appears. Inspection of current source found updateInfo2() runs every animation frame and, once zoom reaches 3.5×, called eclipse2() synchronously. On a cold cache, this invokes Astronomy Engine's global and local solar-eclipse searches for the Sun or a lunar-eclipse search for the Moon on the main thread. This is a credible direct cause of the pause.
+- Latest source commit c1812f27ad1ccb9fbe9ff8ec56ab070f960973ea moves eclipse searches into a lazily created Web Worker, with a cached/pending result read by the per-frame updater. Worker failure returns an unavailable message instead of falling back to a synchronous search. Main inline script and extracted worker source both passed V8 syntax parsing. This is source-level validation only; worker loading and actual zoom responsiveness remain unverified in browser and on Samsung Android 9 / Chrome.
