@@ -2,6 +2,6 @@
   "name": "space-view",
   "private": true,
   "version": "0.1.0",
-  "scripts": { "test": "node --test tests" },
+  "scripts": { "test": "node --test tests", "lint": "npx --yes eslint@9.20.1 content/js tests", "check": "npm test && npm run lint" },
   "engines": { "node": ">=20" }
 }
