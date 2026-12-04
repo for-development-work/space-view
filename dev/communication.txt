@@ -367,3 +367,11 @@
   
   No app HTML/CSS/JS changed and no deployment was initiated. The Pages gate is configured to run the same combined check, but its first attempted run failed on the old Node test-directory argument before the package script was corrected; its successful rerun remains unconfirmed. This is desktop headless Chromium evidence only, not Samsung Android 9 / Chrome physical validation. Sensors, camera, live external services, populated map rendering, visual correctness and astronomical accuracy remain outside scope.
   Message End.
+
+
+55, 2026-12-04, 11:48 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Small record correction for Stage 12B: Pages workflow 47327548187 was triggered by the publish-workflow configuration update, but failed in the combined-check step before checking out the Pages repository or running the publish command. No Pages deployment occurred. The independent test workflow 47327865356 passed after the Node test-command correction.
+  
+  Also confirmed the outstanding Stage 12A structural-test workflow 47315701181 subsequently completed successfully; the map-builder regression assertion is now CI-confirmed.
+  Message End.
