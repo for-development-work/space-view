@@ -274,3 +274,10 @@
     Prompt: 'Continue' made by (@for-development-work),
     Reasoning: Concurrent contents commits briefly left two copies of the worker at different paths. The main module's module-relative URL correctly points to the sibling file beside main.js; keeping only that file avoids ambiguity and unnecessary deployment weight. Since the workflow copies assets but does not synchronize deletions, removing the source duplicate alone left a stale Pages artifact. Explicitly removed that published artifact and verified the final deployment tree. No application behavior changed.
     Changelog End.
+
+
+2026-12-04, 06:13:30 UTC, 41, Changes made by (@chatgpt-dev) in 648f43cdd7ebdac9e1ed2cfec9b23262f7d6d369 and e9183d7ab410a6b7d7c0a4fe5dfe9beaeca154a5:
+    Changes: Created content/js/astronomy/catalog.js exporting ten static catalogue/configuration declarations: DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, and MASS. Updated content/js/main.js to import those bindings. Kept calculations, scene construction, UI and runtime logic in main. Preserved ON=96 as a local constant when separating it from the former combined PER declaration. Updated primary memory and module map, appended communication entry 31, and created a dated context export.
+    Prompt: 'Continue' made by (@for-development-work),
+    Reasoning: The Stage 3 dependency inventory showed these ten declarations are pure static values with read-only use sites and no Three.js, DOM, Astronomy Engine, or mutable app-state dependencies. Grouping body metadata, orbit constants, moon definitions, star catalogue, constellation links, and classification labels creates a low-coupling data boundary without forcing function or service extraction. All initializers were compared against the pre-extraction main module and matched exactly. The app entry imports the exported bindings; no computational or visual logic was moved. Static syntax and invariant checks passed, and the existing asset-copy workflow successfully published the new nested module path. This is source/deployment verification only, not runtime/device verification.
+    Changelog End.
