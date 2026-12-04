@@ -40,6 +40,7 @@ test('dwarf geocentric ephemeris subtracts Earth and applies one light-time iter
   const vectorCalls = [];
   const earthCalls = [];
   const Astronomy = {
+    MakeTime: at => ({ date: at }),
     HelioVector: (name, date) => {
       earthCalls.push([name, date]);
       return earth;
