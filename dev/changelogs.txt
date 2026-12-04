@@ -171,3 +171,9 @@
     Prompt: 'Things to tune: Improve info card information to display more relevant information about the celestial body, such as planet type for planets, star type for stars, etc.' made by (@for-development-work),
     Reasoning: The previous card emphasized generic physical values but did not identify the type of object being viewed. A compact classification field makes the card more explanatory without changing its layout, selection logic, or glass styling. Classification labels are specific for the known solar-system objects and selected bright stars; unknown stellar classifications are disclosed as unavailable instead of being inferred. The card's row pool was increased to accommodate the new line. Source-level assertions confirmed the intended replacements and that backdrop blur declarations remain present. No live browser or Samsung Android 9 / Chrome test was performed.
     Changelog End.
+
+2026-12-04, 04:29:32, 26, Changes made by (@chatgpt-dev) in cf6aec82afd08bebdf9917755c6fee36f62fc5ee:
+    Changes: Moved the BODY_CLASS lookup map from the per-frame updateInfo2() function scope to a shared top-level constant. This avoids reconstructing the classification object on every info-card update while preserving the same displayed content.
+    Prompt: 'Internal follow-up after info-card content update' made by (@for-development-work),
+    Reasoning: The first implementation placed the small map inside a function called by the animation loop. Although functionally correct, that would allocate the object repeatedly. Moving it outside the function keeps the classification data static and reduces avoidable per-frame work. Verified one map declaration and preserved card row capacity and backdrop blur through source inspection; no browser/device test was performed.
+    Changelog End.
