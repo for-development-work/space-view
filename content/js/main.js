@@ -7,6 +7,7 @@ import { createAstronomyEngineProvider } from './astronomy/astronomy-engine-prov
 import { createKeplerOrbitProvider } from './astronomy/kepler-orbit-provider.js';
 import { createOrientationSensorSource } from './orientation-sensors.js';
 import { createOverpassElementNormalizer } from './map/overpass-data.js';
+import { createMapGeometryBuilder } from './map/geometry-builder.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -239,22 +240,18 @@ async function loadMap(){
  mapTry=0;buildMap(j.elements)}
 async function buildMap(els){
  for(const m of mapObjs){world.remove(m);m.geometry.dispose()}mapObjs=[];mapBlds=[];mapRoads=[];for(const s of lblObjs)world.remove(s);lblObjs=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
- const normalizeElement=createOverpassElementNormalizer(lat,lon),P=[],N=[],E=[],S=[];let nb=0,nr=0;
- let ix=0;for(const el of els){if(++ix%40===0){setLoad('Building 3D… '+ix+'/'+els.length,.8+.2*ix/els.length);await new Promise(r=>setTimeout(r))}
-  const normalized=normalizeElement(el);if(!normalized)continue;
-  const pts=normalized.points;
-  if(normalized.kind==='building'){try{
-   const t=normalized.tags,h=normalized.height;mapBlds.push({pts:pts.slice(),t,h});
-   const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1]))),{depth:h,bevelEnabled:false});
-   g.rotateX(-Math.PI/2);
-   P.push(g.attributes.position.array);N.push(g.attributes.normal.array);
-   E.push(new THREE.EdgesGeometry(g,25).attributes.position.array);nb++}catch(e){}}
-  else if(normalized.kind==='road'){const name=normalized.name;mapRoads.push({pts,name});for(let i=0;i<pts.length-1;i++)S.push(pts[i][0],0,-pts[i][1],pts[i+1][0],0,-pts[i+1][1]);nr++}}
- const cat=a=>{const o=new Float32Array(a.reduce((s,x)=>s+x.length,0));let k=0;for(const x of a){o.set(x,k);k+=x.length}return o};
+ const normalizeElement=createOverpassElementNormalizer(lat,lon);
+ const geometry=await buildMapGeometry(els,normalizeElement,{
+  onProgress:(ix,total)=>setLoad('Building 3D… '+ix+'/'+total,.8+.2*ix/total),
+  yieldControl:()=>new Promise(r=>setTimeout(r))
+ });
+ mapBlds=geometry.buildings;mapRoads=geometry.roads;
  const add=(pos,nor,line)=>{if(!pos.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));if(nor)g.setAttribute('normal',new THREE.BufferAttribute(nor,3));
   const m=line?new THREE.LineSegments(g,mk3(true)):new THREE.Mesh(g,mk3(false));m.frustumCulled=false;world.add(m);mapObjs.push(m)};
- add(cat(P),cat(N),false);add(cat(E),null,true);add(new Float32Array(S),null,true);
- $('mst').textContent=nb+' bldg, '+nr+' roads';makeLabels();mmDirty=true;setLoad('Done: '+nb+' buildings',1);setTimeout(()=>setLoad(null),1500)}
+ add(geometry.buildingPositions,geometry.buildingNormals,false);
+ add(geometry.buildingEdges,null,true);
+ add(geometry.roadPositions,null,true);
+ $('mst').textContent=geometry.buildingCount+' bldg, '+geometry.roadCount+' roads';makeLabels();mmDirty=true;setLoad('Done: '+geometry.buildingCount+' buildings',1);setTimeout(()=>setLoad(null),1500)}
 $('bld').onchange=e=>{world.visible=e.target.value==='1'};
 let ldT=0,ldI=0;
 function ease(a,b,tau,txt){clearInterval(ldI);const t0=performance.now(),tick=()=>setLoad(txt,a+(b-a)*(1-Math.exp(-(performance.now()-t0)/1000/tau)),false,true);tick();ldI=setInterval(tick,150)}
