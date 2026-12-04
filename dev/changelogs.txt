@@ -218,3 +218,10 @@
     Prompt: 'Info card change confirmed. What is left on the TODO list' made by (@for-development-work),
     Reasoning: The Director's confirmation upgrades the info-card change from deployment-verified to target-device-confirmed, so it should no longer appear as an open validation task. The remaining items were reconciled against current primary memory and the latest communication/changelog history, preserving the distinction between implemented-but-unverified work and future feature/architecture work.
     Changelog End.
+
+
+2026-12-04, 05:48:37.821, 33, Changes made by (@chatgpt-dev) in status/policy update (no application commit):
+    Changes: Recorded the Director's policy that routine pending tests are not standing TODOs unless explicitly requested, and that an implemented feature is considered complete when the next prompt is unrelated unless the Director explicitly reports failure or requests further work/testing. Updated primary memory and created a dated context export. No application source changed.
+    Prompt: 'Consider all TODO testings dismissed unless I'm explicitly stating that a feature requires further work or testing. After implementing a feature, if my next prompt is unrelated to that feature then consider it done unless my next prompt is explicitly expressing that it isn't working properly.' made by (@for-development-work),
+    Reasoning: Project status should reflect the Director's acceptance convention rather than treating silence or unreported device tests as unresolved work. This prevents routine validation reminders from accumulating as TODOs while preserving explicit regression reports and requested follow-ups. Implementation-time checks still need accurate reporting; only post-implementation TODO bookkeeping changes.
+    Changelog End.
