@@ -66,3 +66,18 @@ The renderer-facing orchestration remains in `main.js`: it converts right ascens
 This is an initial moving-object boundary, not yet a universal model for every catalogue type. Fixed-star bulk coordinates remain in their existing typed-array path; they should only join a shared interface if a future use case benefits without sacrificing the efficient batch representation. A new provider can be added by implementing the small provider contract and returning the shared position record. It does not need JPL fixtures to be eligible.
 
 The provider-contract tests verify dispatch, output units, epoch, frame, origin and adapter behavior with deterministic stubs. They do not establish independent astronomical accuracy. JPL or another trusted reference remains an optional accuracy benchmark for suitable objects and algorithms, separate from provider compatibility and modularity.
+
+
+## Headless browser smoke test
+
+Run the browser-level startup check with:
+
+```sh
+npm run test:browser
+```
+
+The smoke test launches Chromium against the real `content/sky.html` entry point and local ES modules. It loads the pinned CDN versions of Three.js r128 and Astronomy Engine 2.1.19, grants a deterministic geolocation permission/position, and intercepts reverse-geocoding and Overpass requests with small controlled JSON responses. It presses the actual Start control, verifies that the animation loop advances and that the observer coordinates reach the app, and fails on uncaught browser exceptions or unhandled promise rejections.
+
+Chromium must be installed and discoverable as `chromium`, `chromium-browser`, or `google-chrome`; alternatively set `CHROME_BIN`. CI provisions stable Chrome with `browser-actions/setup-chrome`. The full `npm run check` now includes this browser smoke test after Node tests and ESLint, and the Pages publish workflow uses the same gate.
+
+This test executes the actual application in desktop headless Chromium, but it is not a physical Android 9 / Samsung Chrome test. It does not validate motion-sensor hardware, camera permissions/video, real network services, visual correctness, or astronomical accuracy. CDN availability is required because the production Three.js and Astronomy Engine dependencies remain externally hosted.
