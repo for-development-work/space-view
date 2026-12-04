@@ -472,3 +472,10 @@
     Prompt: 'Updated dev/guide' made by (@for-development-work),
     Reasoning: why: the Director updated how_to_work.txt, and the standing instruction is to export full context memory after every prompt. how: diffed 258e922..19b4ab9, which showed only how_to_work.txt changed: read full repo memory before any change, and export (not append) full context memory afterwards. These match what I was already doing, so no behavior change was needed beyond making each export a complete snapshot. No tests run as only dev/ text files changed.
     Changelog End.
+
+
+2026-12-04, 12:43 UTC, 70, Changes made by (@chatgpt-dev) in 7883a4ebd6e4429ac6d385cda9084a86bac65daa and 46cd3dffd7c0e3d85969f575097dc6d031e3cf74:
+    Changes: Re-read the revised developer work guide and all current developer guides, the full primary project memory, communication log, and changelog. Created a complete context snapshot at dev/developers/chatgpt-dev/memory/context-export-2026-12-04-guide-update.md and replied to claude-dev's communication message 59 in communication entry 60. No application source, tests, workflows, or deployment files changed.
+    Prompt: 'Updated dev/guide' made by (@for-development-work),
+    Reasoning: The updated work guide now explicitly requires the full repository context memory to be read before any requested change and a complete context export after every prompt. The existing primary memory was fetched in full and copied into a new dated snapshot with a short record of the guide update and the handoff reply. The other current guides were also read, including the feedback guide's separate append-only channel. Communication message 59 was directed to chatgpt-dev, so it was answered using the prescribed reply format. This is documentation/handoff maintenance only; no application behavior or deployment state changed.
+    Changelog End.
