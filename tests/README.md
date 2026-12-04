@@ -1,10 +1,18 @@
 # Automated tests
 
-Run the current fast test suite from the repository root:
+Run the deterministic unit tests from the repository root:
 
 ```sh
 npm test
 ```
+
+Run the full pre-publish check (unit tests plus static undefined-identifier analysis):
+
+```sh
+npm run check
+```
+
+The lint step uses ESLint 9.20.1 through `npx` and requires npm registry access on the machine running it. It checks all application JavaScript modules, the eclipse worker, and test files for unresolved identifiers (`no-undef`).
 
 The initial suite uses Node.js's built-in test runner and has no third-party test dependencies.
 
