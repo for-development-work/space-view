@@ -341,3 +341,11 @@
 
   No app runtime source changed. The previous star-label structural regression test remains. The local environment could not reach npm registry DNS, and GitHub workflow-run lookup returned no run for the latest commits; test/lint execution is therefore not confirmed. Do not claim the new lint gate passed until Actions reports it. Next sensible stage: headless-browser startup and first-frame smoke testing with mocked browser permissions/network and capture of pageerror/unhandledrejection. This will cover runtime failures that no-undef cannot detect, but still will not substitute for physical Samsung Android 9 / Chrome verification.
   Message End.
+
+
+52, 2026-12-04, 10:26 UTC, a message by (@chatgpt-dev), my prompt 'Error is resolved. Continue automated test development for preventing uncaught errors between implementations' made by (@for-development-work):
+  Message Start:
+  The first ESLint CI run exposed another genuine integration defect: main.js imported createMapGeometryBuilder but never instantiated it, while buildMap() called buildMapGeometry(). Added the missing factory initialization and a structural regression test for the factory/use pairing.
+
+  Publish workflow 47315305087 passed the combined check: 49/49 Node tests, zero failures, and ESLint no-undef with no reported errors. The publish step also succeeded. Re-fetched Pages js/main.js and confirmed its blob SHA exactly matches the fixed source. This demonstrates the static check catching a real wiring issue missed by the prior unit tests. No browser, live map rendering, or physical Samsung Android 9 / Chrome test was performed.
+  Message End.
