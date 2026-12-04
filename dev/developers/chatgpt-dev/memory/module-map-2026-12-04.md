@@ -369,3 +369,10 @@ This inventory was based on a fresh fetch of the complete canonical source and c
 - Stage 12A code/config changes: package scripts `df141fb3ee4ed7925accc91ceafd6593df577def`; test workflow `afa9fbfc7d04c257cbea32448f93a5c69565b056` and follow-up `c1eb2c2219ed9c237f083984ac4df640488a2200`; publish gate `09c41349bcdeab2070e2345000f9ebccede13aea`; lint config `09d945d70f34fc8a400dec6037e58356af2e8981`; README `b3ccb946db654e07d6e223b56bbe655ff1e9082d`.
 - Execution not yet confirmed: npm registry DNS was unavailable in the development container, and workflow-run lookup returned no run for the latest commits. Do not report a pass until CI reports one.
 - Next layer: headless-browser startup/first-frame smoke test with deterministic geolocation, orientation and network mocks, collecting uncaught page errors and unhandled promise rejections. This remains distinct from actual Samsung Android 9 / Chrome verification.
+
+
+### Stage 12A follow-up — map builder integration defect found by lint
+- First lint run exposed `buildMapGeometry` as undefined at main.js:249. The `createMapGeometryBuilder` factory import existed, but the factory was not invoked.
+- main.js now initializes `const buildMapGeometry=createMapGeometryBuilder(THREE)` beside the map resource owners. Structural regression coverage checks initialization and awaited invocation.
+- Fix commit `5e03fcf42d53a3f50afa6cf3a0bbb7f92085a7e5`; test `f7fcce197dd67f440d7046285d3a9a93d81d8078`; README `bc8c6bb6713121e79d36991bb67c285ebc27a246`.
+- Publish workflow [47315305087](https://github.com/for-development-work/space-view/actions/runs/47315305087) passed 49/49 Node tests and ESLint no-undef, then published. Deployed main.js SHA matches source. No browser/live map/Android test was performed.
