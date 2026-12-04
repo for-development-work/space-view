@@ -5,6 +5,7 @@ import { createGalileanMoonEphemerisCalculator } from './astronomy/galilean-moon
 import { createPlanetEphemerisCalculator } from './astronomy/planet-ephemeris.js';
 import { createAstronomyEngineProvider } from './astronomy/astronomy-engine-provider.js';
 import { createKeplerOrbitProvider } from './astronomy/kepler-orbit-provider.js';
+import { createOrientationSensorSource } from './orientation-sensors.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -75,7 +76,7 @@ function updateGalileanMoons(d,obs){
 
 // state
 let lat=0,lon=0,located=false,simTime=Date.now(),speed=1,useSensors=true,dev=null,gotSensor=false,snap=true,nEv=0,evType='none',evAbs=null,lastEv=0,lastGeo='not requested',permState='?';
-let heading=0,pitch=0.3,sMode='hyb',sSrc='none',sErr='',haveQ=false,tau=0,yawOff=0,hold=null,hdT=0,vis=[],sA=null,sR=null,haveA=false,haveR=false,nA=0,nR=0,eA='',eR='',phiT=0,phiS=0,phiInit=false,tauH=1000,used='none',sizeMode='abs',zoom=1,pinch=0,sunAlt=-30;
+let heading=0,pitch=0.3,sMode='hyb',sSrc='none',sErr='',haveQ=false,tau=0,yawOff=0,hold=null,hdT=0,vis=[],haveA=false,haveR=false,nA=0,nR=0,eA='',eR='',phiT=0,phiS=0,phiInit=false,tauH=1000,used='none',sizeMode='abs',zoom=1,pinch=0,sunAlt=-30;
 const qa=new THREE.Quaternion(),qr=new THREE.Quaternion(),qY2=new THREE.Quaternion(),tmp=new THREE.Quaternion(),tmp2=new THREE.Quaternion(),qs=new THREE.Quaternion(),qY=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0);
 
 const calculatePlanetEquatorialPositions=createPlanetEphemerisCalculator({
@@ -156,18 +157,23 @@ addEventListener('error',e=>{
  d.textContent='RUNTIME ERROR — animation may have stopped\n'+(e.message||'Unknown error')+'\n'+(e.filename||'inline script')+':'+(e.lineno||'?')+':'+(e.colno||'?')+'\n'+(e.error&&e.error.stack?e.error.stack:'No stack trace available');
 });
 $('locb').onclick=locate;
-let fbOn=false;
-function fbEvents(){if(fbOn)return;fbOn=true;sSrc='DeviceOrientation events';addEventListener('ondeviceorientationabsolute' in window?'deviceorientationabsolute':'deviceorientation',onOri)}
-function mk(C,qq,abs){
- if(!C)return null;
- try{const s=new C({frequency:60});
-  s.onreading=()=>{const q=s.quaternion;if(!q)return;qq.set(q[0],q[1],q[2],q[3]);if(abs){haveA=true;nA++}else{haveR=true;nR++}nEv++;lastEv=performance.now();evType=abs?'abs sensor':'rel sensor';evAbs=abs};
-  s.onerror=e=>{const m=e.error.name+': '+e.error.message;if(abs){eA=m;haveA=false}else{eR=m;haveR=false}if(eA&&eR)fbEvents()};
-  s.start();return s}catch(e){const m=e.name+': '+e.message;if(abs)eA=m;else eR=m;return null}}
+const orientationSensors=createOrientationSensorSource({
+ window,
+ onSourceChange:source=>{sSrc=source},
+ onReading:({quaternion,absolute,eventType})=>{
+  (absolute?qa:qr).set(quaternion[0],quaternion[1],quaternion[2],quaternion[3]);
+  if(absolute){haveA=true;nA++}else{haveR=true;nR++}
+  nEv++;lastEv=performance.now();evType=eventType;evAbs=absolute
+ },
+ onError:({absolute,message})=>{
+  if(absolute){eA=message;haveA=false}else{eR=message;haveR=false}
+ },
+ onDeviceOrientation:onOri
+});
 function startSensor(){
  sSrc='Generic Sensor API';eA=eR='';
- sA=mk(window.AbsoluteOrientationSensor,qa,true);sR=mk(window.RelativeOrientationSensor,qr,false);
- if(!sA&&!sR)fbEvents()}
+ orientationSensors.start()
+}
 function pickQ(dt){
  let m=sMode;
  if(m==='hyb'&&!(haveA&&haveR))m=haveR?'loc':'abs';
