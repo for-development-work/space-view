@@ -35,6 +35,14 @@ jobs:
       - name: Check out space-view
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run automated tests before publishing
+        run: npm test
+
       - name: Check out GitHub Pages repository
         uses: actions/checkout@v4
         with:
