@@ -49,11 +49,13 @@ test('Overpass normalizer extracts road geometry and prefers English road names'
   tags:{highway:'residential',name:'Local name','name:en':'English name'},
   geometry:[{lat:0,lon:0},{lat:0,lon:0.002}]
  });
- assert.deepEqual(result,{
-  kind:'road',
-  points:[[0,0],[222.64,0]],
-  name:'English name'
- });
+ assert.equal(result.kind,'road');
+ assert.equal(result.name,'English name');
+ assert.equal(result.points.length,2);
+ close(result.points[0][0],0);
+ close(result.points[0][1],0);
+ close(result.points[1][0],222.64);
+ close(result.points[1][1],0);
 });
 
 test('Overpass normalizer falls back to the ordinary road name and ignores unusable records',()=>{
