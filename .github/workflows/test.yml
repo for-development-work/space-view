@@ -10,6 +10,7 @@ on:
       - "content/js/**"
       - "tests/**"
       - "package.json"
+      - "content/package.json"
       - ".github/workflows/test.yml"
   pull_request:
     paths:
