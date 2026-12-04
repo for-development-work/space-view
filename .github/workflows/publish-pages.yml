@@ -40,8 +40,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Run automated tests before publishing
-        run: npm test
+      - name: Run automated tests and undefined-identifier lint before publishing
+        run: npm run check
 
       - name: Check out GitHub Pages repository
         uses: actions/checkout@v4
