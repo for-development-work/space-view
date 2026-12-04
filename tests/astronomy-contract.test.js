@@ -46,7 +46,7 @@ test('dwarf geocentric ephemeris subtracts Earth and applies one light-time iter
       return earth;
     },
     Vector: class {
-      constructor(x, y, z, t) { Object.assign(this, { x, y, z, t }); }
+      constructor(x, y, z, t) { Object.assign(this, { x, y, z, t }); vectorCalls.push(this); }
       Length() { return Math.hypot(this.x, this.y, this.z); }
     },
     Rotation_EQJ_EQD: date => ({ date }),
@@ -55,19 +55,14 @@ test('dwarf geocentric ephemeris subtracts Earth and applies one light-time iter
   };
   const elements = { id: 'test-dwarf' };
   const date = new Date('2026-01-01T00:00:00Z');
-  const dwarfHelioVector = (k, at) => {
-    vectorCalls.push([k, at]);
-    return { x: 10, y: 4, z: 2, t: at };
-  };
   const { dwarfEquator } = createDwarfOrbitCalculator(Astronomy, Math.PI / 180);
   const result = dwarfEquator(elements, date);
 
   const firstRange = Math.hypot(9, 3, 1);
   const lightDays = firstRange * 499.004783836 / 86400;
   assert.equal(vectorCalls.length, 2);
-  assert.ok(vectorCalls.every(([k]) => k === elements));
-  assert.equal(vectorCalls[0][1], date);
-  close(vectorCalls[1][1].getTime(), date.getTime() - lightDays * 86400000, 1e-5);
+  assert.equal(vectorCalls[0].t.date, date);
+  close(vectorCalls[1].t.date.getTime(), date.getTime() - lightDays * 86400000, 1e-5);
   assert.deepEqual(earthCalls, [['Earth', date]]);
   close(result.x, 9);
   close(result.y, 3);
