@@ -32,3 +32,10 @@ Director prompt: “Continue”
 
 ## Next step
 - Continue the module map with a low-coupling extraction selected from actual dependency inspection. Avoid moving broad sections based only on line ranges; identify the state, DOM, Three.js and service dependencies first. Keep behavioral changes separate.
+
+
+## Stage 3 deployment cleanup clarification (2026-12-04)
+- The initial worker extraction briefly produced two candidate paths during concurrent GitHub contents writes: canonical `content/js/eclipse-worker.js` and duplicate `content/js/workers/eclipse-worker.js`. The main module references only `./eclipse-worker.js` relative to `import.meta.url`, which resolves beside `main.js`.
+- Removed the duplicate nested source file in commit `3ead39bab83d7b7a3cfa3105d6395e9981aeb557`. The Pages workflow copies assets but does not prune deleted files, so removed the already-published stale `js/workers/eclipse-worker.js` in Pages repository commit `11ccddcc2cea4c521138e41424f274041b804f12`.
+- Final source-triggered Pages workflow run `47279251903` completed successfully. Verified Pages `index.html`, `js/main.js`, and `js/eclipse-worker.js` blobs match source, and `js/workers/eclipse-worker.js` is absent. Earlier run `47279190148` also succeeded before cleanup.
+- No application logic changed. No browser runtime or physical-device validation is claimed.
