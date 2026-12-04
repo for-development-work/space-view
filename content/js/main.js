@@ -6,6 +6,7 @@ import { createPlanetEphemerisCalculator } from './astronomy/planet-ephemeris.js
 import { createAstronomyEngineProvider } from './astronomy/astronomy-engine-provider.js';
 import { createKeplerOrbitProvider } from './astronomy/kepler-orbit-provider.js';
 import { createOrientationSensorSource } from './orientation-sensors.js';
+import { createOverpassElementNormalizer } from './map/overpass-data.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -238,16 +239,17 @@ async function loadMap(){
  mapTry=0;buildMap(j.elements)}
 async function buildMap(els){
  for(const m of mapObjs){world.remove(m);m.geometry.dispose()}mapObjs=[];mapBlds=[];mapRoads=[];for(const s of lblObjs)world.remove(s);lblObjs=[];org={lat,lon};off=[0,0];fine=[0,0];fineUI();applyOff();
- const mx=111320*Math.cos(lat*D),my=110574,P=[],N=[],E=[],S=[];let nb=0,nr=0;
+ const normalizeElement=createOverpassElementNormalizer(lat,lon),P=[],N=[],E=[],S=[];let nb=0,nr=0;
  let ix=0;for(const el of els){if(++ix%40===0){setLoad('Building 3D… '+ix+'/'+els.length,.8+.2*ix/els.length);await new Promise(r=>setTimeout(r))}
-  if(!el.geometry||el.geometry.length<2)continue;const t=el.tags||{},pts=el.geometry.map(p=>[(p.lon-lon)*mx,(p.lat-lat)*my]);
-  if(t.building&&pts.length>3){try{
-   pts.pop();const h=Math.max(3,Math.min(400,parseFloat(t.height)||(parseFloat(t['building:levels'])*3.2)||9));mapBlds.push({pts:pts.slice(),t,h});
+  const normalized=normalizeElement(el);if(!normalized)continue;
+  const pts=normalized.points;
+  if(normalized.kind==='building'){try{
+   const t=normalized.tags,h=normalized.height;mapBlds.push({pts:pts.slice(),t,h});
    const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1]))),{depth:h,bevelEnabled:false});
    g.rotateX(-Math.PI/2);
    P.push(g.attributes.position.array);N.push(g.attributes.normal.array);
    E.push(new THREE.EdgesGeometry(g,25).attributes.position.array);nb++}catch(e){}}
-  else if(t.highway){mapRoads.push({pts,name:t['name:en']||t.name||''});for(let i=0;i<pts.length-1;i++)S.push(pts[i][0],0,-pts[i][1],pts[i+1][0],0,-pts[i+1][1]);nr++}}
+  else if(normalized.kind==='road'){const name=normalized.name;mapRoads.push({pts,name});for(let i=0;i<pts.length-1;i++)S.push(pts[i][0],0,-pts[i][1],pts[i+1][0],0,-pts[i+1][1]);nr++}}
  const cat=a=>{const o=new Float32Array(a.reduce((s,x)=>s+x.length,0));let k=0;for(const x of a){o.set(x,k);k+=x.length}return o};
  const add=(pos,nor,line)=>{if(!pos.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));if(nor)g.setAttribute('normal',new THREE.BufferAttribute(nor,3));
   const m=line?new THREE.LineSegments(g,mk3(true)):new THREE.Mesh(g,mk3(false));m.frustumCulled=false;world.add(m);mapObjs.push(m)};
