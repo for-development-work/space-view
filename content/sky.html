@@ -443,12 +443,17 @@ function drawLabel(o,t2){const c=o.l.material.map.image,g=c.getContext('2d');c.w
  o.l.material.map.needsUpdate=true}
 for(const o of objs)drawLabel(o,'');
 function updLabels(){for(const o of objs){const t=(o.alt<=0&&o.ev&&o.ev.k===1&&isFinite(o.ev.t))?'rises in '+fmtP(o.ev.t-simTime,false):'';if(o._lt!==t){o._lt=t;drawLabel(o,t)}}}
-function eclipse2(o,obs){const k=o.name,now=simTime,lk=lat+','+lon;let c=eclC[k+'2'];
- if(!c||now>=c.t||now<c.t0||c.loc!==lk){const fd=x=>x.toLocaleDateString([],{year:'numeric',month:'short',day:'numeric'}),ft=x=>x.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  try{if(k==='Sun'){const g=Astronomy.SearchGlobalSolarEclipse(new Date(now)),gp=g.peak.date,e=Astronomy.SearchLocalSolarEclipse(new Date(now),obs),p=e.peak.time.date;
-   c={t:Math.min(gp.getTime(),p.getTime()),t0:now,loc:lk,s:['next solar eclipse (anywhere): '+fd(gp)+' · '+g.kind,'next one here: '+fd(p)+' '+ft(p)+' · '+e.kind+(e.peak.altitude<0?' (Sun below horizon)':'')]}}
-  else{const e=Astronomy.SearchLunarEclipse(new Date(now)),p=e.peak.date;c={t:p.getTime(),t0:now,loc:lk,s:['next lunar eclipse: '+fd(p)+' '+ft(p)+' · '+e.kind,'']}}}
-  catch(x){c={t:Infinity,t0:now,loc:lk,s:['eclipse data unavailable','']}}eclC[k+'2']=c}
+// Eclipse ephemeris searches can take long enough to block mobile rendering.
+const ECLIPSE_WORKER_CODE=`importScripts('https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js');
+onmessage=function(ev){var d=ev.data;try{var now=d.now,date=new Date(now),obs=new Astronomy.Observer(d.lat,d.lon,0),fd=function(x){return x.toLocaleDateString([],{year:'numeric',month:'short',day:'numeric'})},ft=function(x){return x.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})},c;
+if(d.name==='Sun'){var g=Astronomy.SearchGlobalSolarEclipse(date),gp=g.peak.date,e=Astronomy.SearchLocalSolarEclipse(date,obs),p=e.peak.time.date;c={t:Math.min(gp.getTime(),p.getTime()),s:['next solar eclipse (anywhere): '+fd(gp)+' · '+g.kind,'next one here: '+fd(p)+' '+ft(p)+' · '+e.kind+(e.peak.altitude<0?' (Sun below horizon)':'')]};}
+else{var e=Astronomy.SearchLunarEclipse(date),p=e.peak.date;c={t:p.getTime(),s:['next lunar eclipse: '+fd(p)+' '+ft(p)+' · '+e.kind,'']};}
+postMessage({id:d.id,name:d.name,loc:d.loc,result:c});
+}catch(err){postMessage({id:d.id,name:d.name,loc:d.loc,error:String(err&&err.message||err)});}};`;
+let eclipseWorker=null,eclipseWorkerFailed=false,eclSeq=0,eclPending={};
+function getEclipseWorker(){if(eclipseWorker||eclipseWorkerFailed)return eclipseWorker;try{const u=URL.createObjectURL(new Blob([ECLIPSE_WORKER_CODE],{type:'text/javascript'}));eclipseWorker=new Worker(u);eclipseWorker.onmessage=e=>{const d=e.data;if(!d||!eclPending[d.id])return;delete eclPending[d.id];const key=d.name+'2',old=eclC[key];if(old&&old.id===d.id)eclC[key]=d.error?{t:Infinity,t0:old.t0,loc:d.loc,s:['eclipse data unavailable','']}:{...d.result,t0:old.t0,loc:d.loc};};eclipseWorker.onerror=()=>{eclipseWorkerFailed=true;eclipseWorker=null;};return eclipseWorker}catch(e){eclipseWorkerFailed=true;return null}}
+function eclipse2(o){const k=o.name,now=simTime,lk=lat+','+lon,key=k+'2';let c=eclC[key];
+ if(!c||(!c.pending&&(now>=c.t||now<c.t0||c.loc!==lk))){const id=++eclSeq;c={id,pending:true,t:Infinity,t0:now,loc:lk,s:['Calculating eclipse details…','']};eclC[key]=c;const w=getEclipseWorker();if(w){eclPending[id]=true;w.postMessage({id,name:k,now,lat,lon,loc:lk})}else{c.pending=false;c.s=['Eclipse details unavailable in this browser','']}}
  return c.s}
 $('ic').innerHTML='';const icH=document.createElement('div');icH.style.cssText='font-size:15px;font-weight:700;margin-bottom:2px';$('ic').appendChild(icH);
 const icN=[0,1,2,3,4,5,6,7].map(()=>{const d=document.createElement('div');$('ic').appendChild(d);return d});
@@ -482,7 +487,7 @@ function updateInfo2(){
  ic.style.display='block';ic.style.opacity=ho.toFixed(2);
  const gap=16;
  ic.style.transform='translate('+(X+rp+gap).toFixed(1)+'px,'+(Y-16).toFixed(1)+'px)';
- const km=o.dist*149597870.7,ls=km/299792.458,ob=new Astronomy.Observer(lat,lon,0),ec=(o.name==='Sun'||o.name==='Moon')&&zoom>=3.5?eclipse2(o,ob):['',''];
+ const km=o.dist*149597870.7,ls=km/299792.458,ec=(o.name==='Sun'||o.name==='Moon')&&zoom>=3.5?eclipse2(o):['',''];
   const L=[o.ev&&isFinite(o.ev.t)?(o.ev.k===1?'rises in ':'sets in ')+fmtP(o.ev.t-simTime,true):'',BODY_CLASS[o.name]||'Celestial body',
   'distance '+(km>1e7?o.dist.toFixed(3)+' AU':Math.round(km).toLocaleString()+' km')+' · light '+(ls<120?ls.toFixed(1)+' s':ls<7200?(ls/60).toFixed(1)+' min':(ls/3600).toFixed(1)+' h'),
   'radius '+RKM[o.name].toLocaleString()+' km','mass '+MASS[o.name].toExponential(2).replace('e+',' × 10^')+' kg',
