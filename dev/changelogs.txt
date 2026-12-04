@@ -190,3 +190,10 @@
     Prompt: 'Continue' made by (@for-development-work),
     Reasoning: Source inspection confirmed that the animation loop schedules its next requestAnimationFrame only at the end of frame(). An uncaught exception before that call can halt scene updates while other UI controls remain responsive, matching the reported symptom pattern. The current body radius/mass maps were checked against all body names and no obvious missing entry was found. The narrow error listener exposes evidence if this is an exception-driven halt, without changing the normal update/render path. This is diagnostic instrumentation, not a claimed fix. No browser or Samsung Android 9 / Chrome test has been performed.
     Changelog End.
+
+
+2026-12-04, 05:18:01, 29, Changes made by (@chatgpt-dev) in 6cede64a2f4dc1cd6cf8957ba6dc3a1fca07ce10:
+    Changes: Fixed the object-zoom info-card runtime crash in updateInfo2(). The card content array L contains eight rows, but the zoom fade threshold array T had only seven entries. Added the missing eighth threshold pair and a defensive fallback to the last configured pair if a future content row has no explicit threshold. The exception at T[7][0] is eliminated by the aligned configuration.
+    Prompt: 'Here's the error: Uncaught TypeError: Cannot read properties of undefined (reading 0) at updateInfo2 ... Also another obvious thing ... freezing only occured after you have made changes with my prompt: Improve info card information...' made by (@for-development-work),
+    Reasoning: The Director's stack trace identifies the info-card row renderer, and source inspection shows the exact undefined access: L.forEach iterates eight strings while T has seven pairs. The eighth row was added as part of the body-classification/info-card content update, but its matching fade timing was omitted. The row threshold array is now eight entries and uses a last-entry fallback as a guard against future row additions. All inline JavaScript parsed successfully with V8. Publication and physical Android 9 / Chrome runtime validation are not yet confirmed.
+    Changelog End.
