@@ -103,3 +103,13 @@
 - Reduced the card surface fill from roughly 72% opacity to 20%, softened border/highlights/shadow and text shadow, and made card body text approximately 84% opacity (with the existing per-row fade opacity preserved). Star-card heading uses a lightly translucent cool-white tint; body-card heading and text use the selected body's color with alpha.
 - Restored backdrop blur on touch/coarse-pointer devices rather than disabling it. Desktop uses `blur(12px) saturate(1.3)`; touch/coarse pointers use a lighter `blur(8px) saturate(1.2)` profile to balance the requested glass effect with mobile rendering cost. WebKit-prefixed declarations remain for mobile Chrome compatibility. The translucent background remains the fallback if backdrop-filter is unsupported.
 - All inline script blocks passed V8 syntax parsing. GitHub Pages workflow run `47274593042` completed successfully; published `index.html` blob SHA `8125ef2e13d990a4e6e79714be293f6b15261508` exactly matches canonical source. This confirms deployment, not visual rendering or performance on Samsung Android 9 / Chrome. Director should hard-refresh and inspect a planet/star info card on the target phone.
+
+
+## Director confirmation and refreshed outstanding TODOs (2026-12-04)
+- Director confirmed the deployed info-card transparency and backdrop-blur change is working. Close the info-card glass styling/visual verification item; source commit: 6da6e8676301b4d4fb724137fa5a920d7bcb1925. The Pages workflow had already succeeded and the published blob matched the source. This is now Director-confirmed on the target device, not merely deployment-verified.
+- Current outstanding work, reconciled against the latest implementation and logs:
+  1. Target-device validation: absolute/relative phone-orientation sensor modes and camera response; mini-map/debug-panel layout; general runtime stability and performance. The info-card glass effect is closed.
+  2. Performance/accuracy: investigate ground/building rendering performance when looking down; validate Moon bright-limb orientation against the real sky; review the approximate two-body orbital model used for Ceres, Haumea, Makemake, and Eris.
+  3. Celestial coverage: add more planetary moons only when suitable orbital data is available; expand star catalogue and constellation coverage.
+  4. Architecture: split the monolithic Stage 0 implementation into modules after Stage 0 is stable.
+- No application source was changed for this status review. This list is a prioritized reconciliation of outstanding items, not a claim that any unverified behavior has been tested.
