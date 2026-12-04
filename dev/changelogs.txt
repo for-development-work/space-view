@@ -309,3 +309,10 @@
     Prompt: 'Continue' made by (@for-development-work),
     Reasoning: updateGalileanMoons() combines an Astronomy Engine calculation with observer-dependent Horizon projection and Three.js object mutation. Separating only the geocentric vector combination and equatorial-coordinate calculation establishes a narrow dependency-injected astronomy service without moving scene ownership. The wrapper still controls Horizon conversion, celestial group positions, altitude, distance and angular size. Deterministic stub parity matched all four moons' RA/Dec/distance values at three dates. The Pages workflow succeeded and all checked source/published blobs match. No real browser or device test was performed.
     Changelog End.
+
+
+2026-12-04, 07:02 UTC, 46, Changes made by (@chatgpt-dev) in 2933eecbfde852c9e6f06295798b891341b95049 and c48ab499729de2e369fd04dd88ed0d78af0f6ca6:
+    Changes: Extracted main-body equatorial ephemeris selection into content/js/astronomy/planet-ephemeris.js and updated main.js to consume ordered results. Updated primary memory and module map, appended communication entry 36, and created a dated Stage 9 context export.
+    Prompt: 'Continue' made by (@for-development-work),
+    Reasoning: updateSky() contains multiple distinct responsibilities and is too coupled to extract as one subsystem. The per-body equatorial result selection is a narrow calculation boundary: standard bodies use Astronomy.Equator with the existing observer/options, while dwarf planets use the already-extracted dwarfEquator service. A dependency-injected factory returns results in descriptor order. updateSky() continues to own Horizon projection, scene mutations, rise/set calculations/caching, visibility, effects and UI cadence. Stub-based parity matched all 14 configured bodies across three dates (126 RA/Dec/distance scalar values). The publish workflow succeeded and source/Pages blobs match. No real browser/device test was performed.
+    Changelog End.
