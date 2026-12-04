@@ -1,3 +1,5 @@
+import { createEquatorialPosition } from './equatorial-position.js';
+
 /* Equatorial ephemerides for Jupiter's Galilean moons. */
 export function createGalileanMoonEphemerisCalculator(Astronomy,GALILEAN){
  return function calculateGalileanMoonEquatorialPositions(date){
@@ -5,7 +7,13 @@ export function createGalileanMoonEphemerisCalculator(Astronomy,GALILEAN){
   return GALILEAN.map(([,key])=>{
    const q=moons[key],v=new Astronomy.Vector(jupiter.x+q.x,jupiter.y+q.y,jupiter.z+q.z,jupiter.t);
    const eq=Astronomy.EquatorFromVector(Astronomy.RotateVector(rotation,v));
-   return {ra:eq.ra,dec:eq.dec,dist:eq.dist};
+   return createEquatorialPosition({
+    targetId:name,
+    date,
+    equatorial:eq,
+    origin:'geocentric',
+    providerId:'astronomy-engine-galilean'
+   });
   });
  };
 }
