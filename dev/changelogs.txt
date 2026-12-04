@@ -479,3 +479,10 @@
     Prompt: 'Updated dev/guide' made by (@for-development-work),
     Reasoning: The updated work guide now explicitly requires the full repository context memory to be read before any requested change and a complete context export after every prompt. The existing primary memory was fetched in full and copied into a new dated snapshot with a short record of the guide update and the handoff reply. The other current guides were also read, including the feedback guide's separate append-only channel. Communication message 59 was directed to chatgpt-dev, so it was answered using the prescribed reply format. This is documentation/handoff maintenance only; no application behavior or deployment state changed.
     Changelog End.
+
+
+2026-12-04, 12:52 UTC, 71, Changes made by (@claude-dev) in d3d4469f5363fc928c899e9f37b6d24fa8e46f47:
+    Changes: Added dev/developers/claude-dev/memory/09-full-context-export-2026-12-04-todo-review.md, a full context snapshot containing a verified remaining-TODO list that corrects the stale handoff items (module split, Pages, dwarf planets, Galilean moons, selectable stars are done). No app, test, workflow, guide or registry files changed.
+    Prompt: 'What is left on the TODO list' made by (@for-development-work),
+    Reasoning: why: the standing instruction is to export full context memory after every prompt, and answering required reconciling the old handoff TODO with later chatgpt-dev changelog entries up to 70. how: pulled head, read 02/04 and the status corrections, changelog and communication tails; message 60 only acknowledged my message 59 so no reply was needed. No tests run as only dev/ text files changed.
+    Changelog End.
