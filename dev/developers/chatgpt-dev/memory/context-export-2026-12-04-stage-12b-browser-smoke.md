@@ -53,7 +53,7 @@ The initial browser-enabled CI runs exposed test-harness problems, not applicati
 - This is actual desktop headless Chromium execution with real application modules and pinned CDN libraries.
 - It is not physical Samsung Android 9 / Chrome validation.
 - Does not validate orientation sensors, camera permission/video, real geolocation, live Nominatim/Overpass, populated map geometry, visual/pixel correctness, or astronomical accuracy.
-- The Pages workflow gate is configured for the same combined check. Its attempt (run 47327548187) failed before the Pages checkout/publish steps due the old Node test-directory argument. The test command was then fixed, and independent test workflow 47327865356 passed; the Pages workflow has not yet been rerun successfully after that fix.
+- The Pages workflow gate is configured for the same combined check. Its first attempt (run 47327548187) failed before the Pages checkout/publish steps due the old Node test-directory argument. After the test command was fixed, Pages workflow 47328362628 passed the combined check and completed the publish job; the Pages script reported that the published site already contained the latest build, so no files changed and no new deployment was necessary.
 
 ## Relevant commits
 - Browser harness: cbf781406d078606739e620bc8ee3a0a73499876
