@@ -2,6 +2,7 @@ import { createDwarfOrbitCalculator } from './astronomy/dwarf-orbits.js';
 import { createStarEphemerisCalculator } from './astronomy/star-ephemeris.js';
 import { createOrbitEphemerisCalculator } from './astronomy/orbit-ephemeris.js';
 import { createGalileanMoonEphemerisCalculator } from './astronomy/galilean-moons.js';
+import { createPlanetEphemerisCalculator } from './astronomy/planet-ephemeris.js';
 import { DEF, RKM, KEPLER, GALILEAN, PER, STARS, CL, STAR_CLASS, BODY_CLASS, MASS } from './astronomy/catalog.js';
 
 const THREE = globalThis.THREE;
@@ -75,10 +76,11 @@ let lat=0,lon=0,located=false,simTime=Date.now(),speed=1,useSensors=true,dev=nul
 let heading=0,pitch=0.3,sMode='hyb',sSrc='none',sErr='',haveQ=false,tau=0,yawOff=0,hold=null,hdT=0,vis=[],sA=null,sR=null,haveA=false,haveR=false,nA=0,nR=0,eA='',eR='',phiT=0,phiS=0,phiInit=false,tauH=1000,used='none',sizeMode='abs',zoom=1,pinch=0,sunAlt=-30;
 const qa=new THREE.Quaternion(),qr=new THREE.Quaternion(),qY2=new THREE.Quaternion(),tmp=new THREE.Quaternion(),tmp2=new THREE.Quaternion(),qs=new THREE.Quaternion(),qY=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0);
 
+const calculatePlanetEquatorialPositions=createPlanetEphemerisCalculator(Astronomy,dwarfEquator);
+const planetEphemerisBodies=objs.map(o=>({name:o.name,kepler:o.kepler}));
 function updateSky(){
- const d=new Date(simTime),obs=new Astronomy.Observer(lat,lon,0);let rows='';vis=[];
- for(const o of objs){
-  const eq=o.kepler?dwarfEquator(o.kepler,d):Astronomy.Equator(o.name,d,obs,true,true);
+ const d=new Date(simTime),obs=new Astronomy.Observer(lat,lon,0),equatorial=calculatePlanetEquatorialPositions(d,obs,planetEphemerisBodies);let rows='';vis=[];
+ for(let i=0;i<objs.length;i++){const o=objs[i],eq=equatorial[i];
   const h=Astronomy.Horizon(d,obs,eq.ra,eq.dec,'normal');
   o.grp.position.copy(dirOf(h.azimuth*D,h.altitude*D).multiplyScalar(R));
   {const want=h.altitude<=0?1:-1,lk=lat+','+lon;if(!o.ev||o.ev.k!==want||o.ev.loc!==lk||simTime>=o.ev.t||simTime<o.ev.t0){try{const rr=Astronomy.SearchRiseSet(o.name,obs,want,d,2);o.ev={k:want,t:rr?rr.date.getTime():Infinity,t0:simTime,loc:lk}}catch(e){o.ev={k:want,t:Infinity,t0:simTime,loc:lk}}}}if(h.altitude>2)vis.push(o.name);if(o.name==='Sun')sunAlt=h.altitude;o.alt=h.altitude;o.dist=eq.dist;o.ang=2*Math.atan(o.rkm/(eq.dist*149597870.7))/D;o.st=(h.altitude<=0?(o.ev&&o.ev.k===1&&isFinite(o.ev.t)?'rises in '+fmtP(o.ev.t-simTime,false):''):(o.ev&&o.ev.k===-1&&isFinite(o.ev.t)?'sets in '+fmtP(o.ev.t-simTime,false):''));o.st2='\n'}
