@@ -281,3 +281,8 @@ This inventory was based on a fresh fetch of the complete canonical source and c
 - Updated test documentation with the boundary between contract checks and reference accuracy checks. JPL Horizons is the intended independent reference source, but numeric reference fixtures are not yet included. Before adding them, match Horizons observer center, epoch/time scale, ICRF/of-date frame, apparent/astrometric quantity, and tolerances to the Astronomy Engine output semantics.
 - Final CI: run 47296327636 passed 15/15 on Node 20.20.2. No app source changes, deployment, browser, or physical-device test.
 - Remaining Stage 10B work: independently sourced numeric reference cases, especially standard bodies, Moon, Galilean moons, and the approximate dwarf-planet path (which must be evaluated separately and clearly labelled approximate).
+
+
+### Stage 10B1 follow-up — dwarf geocentric light-time check
+- Extended the dwarf test to cover the geocentric vector calculation: Earth heliocentric vector subtraction, one light-time iteration, and expected time-shift behavior. The test derives the expected light-time from the first geocentric range and accounts for JavaScript Date's millisecond resolution.
+- Final CI run 47296837547 passes all 16 tests (Node 20.20.2). This remains a deterministic stub test, not validation of the Astronomy Engine implementation or the scientific quality of the custom dwarf orbit.
