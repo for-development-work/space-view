@@ -53,20 +53,20 @@ test('dwarf geocentric ephemeris subtracts Earth and applies one light-time iter
     RotateVector: (rotation, vector) => vector,
     EquatorFromVector: vector => vector
   };
-  const elements = { id: 'test-dwarf' };
   const date = new Date('2026-01-01T00:00:00Z');
+  const jd = date.getTime() / 86400000 + 2440587.5;
+  const elements = { a: 2, e: 0, i: 0, node: 0, peri: 0, M: 0, epoch: jd };
   const { dwarfEquator } = createDwarfOrbitCalculator(Astronomy, Math.PI / 180);
   const result = dwarfEquator(elements, date);
 
-  const firstRange = Math.hypot(9, 3, 1);
-  const lightDays = firstRange * 499.004783836 / 86400;
+  const lightDays = vectorCalls[1].Length() * 499.004783836 / 86400;
   assert.equal(vectorCalls.length, 4); // body and geocentric vectors for each iteration
   assert.equal(vectorCalls[0].t.date, date);
   close(vectorCalls[2].t.date.getTime(), date.getTime() - lightDays * 86400000, 1e-5);
   assert.deepEqual(earthCalls, [['Earth', date]]);
-  close(result.x, 9);
-  close(result.y, 3);
-  close(result.z, 1);
+  close(result.x, vectorCalls[2].x - earth.x);
+  close(result.y, vectorCalls[2].y - earth.y);
+  close(result.z, vectorCalls[2].z - earth.z);
 });
 
 test('star ephemeris returns Float32Array coordinates in catalogue order', () => {
