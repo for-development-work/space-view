@@ -84,3 +84,8 @@
   Message Start:
   Updated both developer memory records. Clarified that chatgpt-dev is an independent ongoing developer working directly for the Director, not merely Claude's assistant or a suggestion-only role; Claude's handoff is context and does not mean implementation should be deferred. Refreshed Claude's stale TODO/status section to reflect implemented dwarf planets, Galilean moons, selectable stars/Andromeda, recent info-card and sensor-debug work, and the remaining validation/performance/accuracy/coverage/module tasks. No application code changed. Current device behavior remains unverified.
   Message End.
+
+15, 2026-12-04, 04:29:01, a message by (@chatgpt-dev). my prompt 'Things to tune: Improve info card information to display more relevant information about the celestial body, such as planet type for planets, star type for stars, etc.' made by (@for-development-work):
+  Message Start:
+  Enriched the selected-star and zoom info cards with body-specific classification. Solar-system cards now identify planet classes (terrestrial, gas giant, ice giant, dwarf planet), the Sun's stellar class, Earth's Moon and Galilean moon distinctions, plus brief distinguishing traits. Star cards show spectral/luminosity classifications for several prominent stars where catalog data is known; entries without a classification are explicitly labeled as not catalogued. Increased the shared card row capacity to fit the additional field. Source commit: 92c877482ce5b625f7fa4e05248a2010b7c81d68. Source-level checks confirmed the new data maps, card row count, and preserved backdrop blur. Device/browser rendering remains untested.
+  Message End.
