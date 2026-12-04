@@ -1,16 +1,7 @@
-Developer Name: for-development-work
-  Type: Human
-  Rank: Director
-
 Developer Name: chatgpt-dev
   Type: AI
   Model: OpenAI GPT-6
-  Rank: Medium-Low (given by Director)
-
-Developer Name: github-copilot
-  Type: AI
-  Model: GitHub Copilot (underlying model not disclosed)
-  Rank: High (given by Director)
+  Rank: Medium (given by Director)
 
 Developer Name: claude-dev
   Type: AI
