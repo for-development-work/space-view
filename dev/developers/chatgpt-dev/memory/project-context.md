@@ -27,3 +27,9 @@
 - Before editing HTML, read the current file in `content`. Inspect Pages-repo instructions before changing that repository.
 - After work, append a memory under `dev/developers/chatgpt-dev/memory/`, and append required communication/changelog records. Changelog entries include UTC date/time, incrementing ID, commit SHA, Changes, Prompt, Reasoning, and Changelog End. Communication entries use their own incrementing IDs and prescribed format.
 - Distinguish clearly between inspected, changed, committed, and tested. Never overstate validation.
+
+
+## Debug panel layout revision (2026-12-04)
+- Director reported the debug panel was too wide and overlapped the mini-map.
+- Updated `content/sky.html` in commit `7b16cb08b133faef7d9fecb2c2b0d7346c836290`: moved `#dbg` from `#hud` into `#cw` immediately after the mini-map canvas, set a 220px width with viewport-safe max width, and removed the rule hiding debug while the map is expanded. The mini-map/debug stack now follows the column's normal flow and can scroll within its existing container.
+- No Samsung Android 9 / Chrome visual verification was performed; confirm spacing and panel readability on-device.
