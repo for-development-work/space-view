@@ -27,7 +27,7 @@ This is **Stage 10B1**, not completion of all Stage 10B. Independent ephemeris a
 
 - Several initial test runs caught omissions in the deterministic test doubles and assumptions in expected call counts/time precision. The test fixtures were corrected to reflect the actual production call sequence (including Earth's initial heliocentric vector, body plus geocentric vectors per light-time iteration, and JavaScript Date's millisecond precision).
 - Final run [47296837547](https://github.com/for-development-work/space-view/actions/runs/47296837547) succeeded: **16 passed, 0 failed**, Node 20.20.2.
-- Main test file: `tests/astronomy-contract.test.js`; final source commit `b1789552f280e3ecb0aa7ab88db75407df0dc6a4`, with subsequent fixture corrections `fa7f0d46d05daaf9d205cdcd15d587c68d072adb`, `3a8e14512d9f357d45f58e11360f830ec4d84e51`, `c8b69aa7c1225f48f69c079c02c118f6fc40ac50`, `b1789552f280e3ecb0aa7ab88db75407df0dc6a4`, and `3675a1fdd577910521f1abfd09b2252a91e5c8b1`.
+- Main test file: `tests/astronomy-contract.test.js`; initial test commit `89f6a0054b8d7ce31f79270b226e6f5d55d80241`; geocentric/light-time test and fixture follow-ups `fa7f0d46d05daaf9d205cdcd15d587c68d072adb`, `3a8e14512d9f357d45f58e11360f830ec4d84e51`, `c8b69aa7c1225f48f69c079c02c118f6fc40ac50`, `b1789552f280e3ecb0aa7ab88db75407df0dc6a4`, `f495a6f061bf9e8a56dbfd49f419693b77645a67`, and final test commit `3675a1fdd577910521f1abfd09b2252a91e5c8b1`.
 - Test documentation follow-up commit: `930d57d0f02ed1d7e5ee0d5dac8a040dc7410f8c).
 
 ## Validation boundaries
