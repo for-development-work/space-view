@@ -49,7 +49,7 @@ The initial browser-enabled CI runs exposed test-harness problems, not applicati
 
 ## Scope and limitations
 - No application HTML/CSS/JS source changed.
-- No deployment was initiated.
+- Pages workflow 47327548187 was triggered by the workflow-file update but failed before the Pages repository checkout and publish steps, so no deployment occurred.
 - This is actual desktop headless Chromium execution with real application modules and pinned CDN libraries.
 - It is not physical Samsung Android 9 / Chrome validation.
 - Does not validate orientation sensors, camera permission/video, real geolocation, live Nominatim/Overpass, populated map geometry, visual/pixel correctness, or astronomical accuracy.
