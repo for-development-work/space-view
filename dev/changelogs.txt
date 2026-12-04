@@ -183,3 +183,10 @@
     Prompt: 'Update your github memory if its making you read the old prototype. Continue working on fixing website freezingwhen zooming into a celestial object and immediately before info card is shown.' made by (@for-development-work),
     Reasoning: The Director's symptom occurs near the info-card reveal threshold. Current source inspection showed updateInfo2() is called each frame and starts expensive Astronomy Engine eclipse searches at 3.5× zoom. Running these searches on the main thread can prevent the current frame from rendering. A worker isolates the calculation while preserving eclipse details in the card, and the fallback avoids reintroducing the blocking work if workers are unavailable. Syntax checks passed for both scripts; actual worker loading and mobile runtime performance remain unverified.
     Changelog End.
+
+
+2026-12-04, 05:13:14, 28, Changes made by (@chatgpt-dev) in b46b39a0afd2c613f955803af3bdc7bd7f545faf:
+    Changes: Added an on-screen uncaught JavaScript error listener to the existing debug panel in content/sky.html. When a runtime error occurs, the panel displays its message, source file/line/column, and stack trace, making animation-loop failures inspectable on mobile without remote DevTools.
+    Prompt: 'Continue' made by (@for-development-work),
+    Reasoning: Source inspection confirmed that the animation loop schedules its next requestAnimationFrame only at the end of frame(). An uncaught exception before that call can halt scene updates while other UI controls remain responsive, matching the reported symptom pattern. The current body radius/mass maps were checked against all body names and no obvious missing entry was found. The narrow error listener exposes evidence if this is an exception-driven halt, without changing the normal update/render path. This is diagnostic instrumentation, not a claimed fix. No browser or Samsung Android 9 / Chrome test has been performed.
+    Changelog End.
