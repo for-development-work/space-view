@@ -63,6 +63,11 @@ test('classic CDN dependencies load before the application module', () => {
   assert.match(html.slice(entry, entry + 200), /src=["']\.\/js\/main\.js["']/);
 });
 
+test('map geometry builder factory is initialized before map construction', () => {
+  assert.match(main, /const buildMapGeometry=createMapGeometryBuilder\\(THREE\\)/);
+  assert.match(main, /await buildMapGeometry\\(els,normalizeElement/);
+});
+
 test('star labels use the shared label-sprite helper', () => {
   assert.match(main, /const starLbl=STARS\.map\(s=>[\s\S]*?const l=label\(s\[0\],'#cfe2ff'\)/);
   assert.doesNotMatch(main, /\blab\s*\(/, 'removed map-label helper must not be referenced');
