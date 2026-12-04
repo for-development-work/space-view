@@ -10,6 +10,7 @@ The initial suite uses Node.js's built-in test runner and has no third-party tes
 
 Current coverage:
 - HTML DOM-ID uniqueness and literal DOM lookup integrity.
+- Star-label initialization references the shared sprite-label helper rather than the removed map-only helper.
 - Existence of local HTML assets.
 - Ordering of the classic Three.js and Astronomy Engine CDN scripts before the ES-module entry point.
 - Recursive resolution of local ES-module imports and module-relative worker assets.
