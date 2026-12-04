@@ -113,3 +113,11 @@
   3. Celestial coverage: add more planetary moons only when suitable orbital data is available; expand star catalogue and constellation coverage.
   4. Architecture: split the monolithic Stage 0 implementation into modules after Stage 0 is stable.
 - No application source was changed for this status review. This list is a prioritized reconciliation of outstanding items, not a claim that any unverified behavior has been tested.
+
+
+## Director's completion and testing policy (2026-12-04)
+- Director instruction: treat all TODO items that are merely pending tests/verification as dismissed by default. Do not keep asking for or listing routine tests, device checks, or validation as open TODOs unless the Director explicitly says a feature needs further work or testing.
+- Feature completion rule: after implementing a feature, if the Director's next prompt is unrelated to that feature, consider the feature done/accepted. Reopen it only if the Director explicitly says it is not working properly or explicitly requests further work/testing on it.
+- Apply this as the default project-status and handoff policy going forward. Do not infer unresolved work solely because a test was not reported, and do not treat silence as a request to test. Actual failures or explicit follow-up requests override the default.
+- This changes TODO/status bookkeeping, not the technical requirement to run appropriate checks while implementing code. Report checks actually performed accurately, but do not carry routine post-implementation testing as a standing TODO absent explicit Director direction.
+- Recorded at 2026-12-04 05:48:37.821 UTC. No application source changed.
