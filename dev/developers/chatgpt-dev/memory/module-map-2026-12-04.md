@@ -393,3 +393,8 @@ This inventory was based on a fresh fetch of the complete canonical source and c
 ### Stage 12B record clarification
 - Handoff check: test workflow 47315701181 subsequently completed successfully; the Stage 12A map-builder structural assertion is confirmed passed.
 - Clarification on publishing: Pages workflow 47327548187 was triggered by the workflow-file update, but its automated-check step failed before the Pages repository checkout and publish steps. Therefore no Pages deployment occurred; saying the workflow was not initiated would be inaccurate.
+
+
+### Stage 12B final Pages-gate verification
+- After the Node 22 test command correction, Pages workflow [47328362628](https://github.com/for-development-work/space-view/actions/runs/47328362628) completed successfully. It passed the combined Node tests, ESLint, and headless Chromium smoke test, then checked the Pages repository. The publish step reported "Pages already contains the latest sky.html build" and exited successfully; no site files changed and no new deployment was necessary.
+- Stage 12B is therefore confirmed in both the independent test workflow (47327865356) and the complete Pages pre-publish gate (47328362628).
