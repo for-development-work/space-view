@@ -206,3 +206,11 @@
 
   The actual extracted factory was executed with a deterministic Astronomy stub and matched the original calculation for all four Galilean moons at three dates: RA, Dec and distance all matched (36 scalar values). Syntax checks passed. Publish run 47285822752 succeeded, and published HTML, main.js, and all current astronomy/worker assets match source blobs. The canonical HTML remains unchanged with 79 unique IDs. No browser or physical Samsung Android 9 / Chrome runtime test was performed.
   Message End.
+
+
+36, 2026-12-04, 07:02 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Completed modularization Stage 9. Extracted per-body equatorial ephemeris selection into content/js/astronomy/planet-ephemeris.js via createPlanetEphemerisCalculator(Astronomy,dwarfEquator). Main supplies ordered descriptors and consumes the returned results. updateSky() still owns Horizon conversion, scene mutation, rise/set search/cache, visibility list, sky/effects updates and UI refresh cadence. No wholesale extraction or algorithm changes.
+
+  Executed the actual extracted factory with deterministic Astronomy/dwarf-equator stubs and compared it with the original selection logic for all 14 configured bodies at three dates. All 126 RA/Dec/distance scalar values matched. Syntax checks passed. Publish run 47286006969 succeeded and all checked Pages blobs match source. HTML remains unchanged with 79 unique DOM IDs. No browser or physical Samsung Android 9 / Chrome runtime test was performed.
+  Message End.
