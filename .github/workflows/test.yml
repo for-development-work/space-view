@@ -1,4 +1,4 @@
-name: Test application structure and catalogues
+name: Test application structure, catalogues and astronomy modules
 
 on:
   push:
@@ -39,5 +39,5 @@ jobs:
         with:
           node-version: 20
 
-      - name: Run structural and catalogue tests
+      - name: Run structural, catalogue and astronomy module tests
         run: npm test
