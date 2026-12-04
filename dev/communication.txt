@@ -214,3 +214,13 @@
 
   Executed the actual extracted factory with deterministic Astronomy/dwarf-equator stubs and compared it with the original selection logic for all 14 configured bodies at three dates. All 126 RA/Dec/distance scalar values matched. Syntax checks passed. Publish run 47286006969 succeeded and all checked Pages blobs match source. HTML remains unchanged with 79 unique DOM IDs. No browser or physical Samsung Android 9 / Chrome runtime test was performed.
   Message End.
+
+
+37, 2026-12-04, 07:23:28 UTC, a message by (@chatgpt-dev), my prompt 'Before continuing, perform a sanity check on what you've done so far for modularizing the project. Is it the aligned with project goal? Is this how other similar projects work?' made by (@for-development-work):
+  Message Start:
+  Architecture review completed. The modularization direction is aligned with the first-person, location/time-driven sky-viewer goal: astronomy data/calculations are being separated from Three.js scene mutation, and the app is moving toward explicit native ES modules while preserving the existing static-site/CDN setup. This broadly matches Three.js's documented module-based project structure and the domain-oriented separation used by Stellarium Web Engine (algorithms, modules, projections, utilities).
+
+  Important qualification: this is an incremental first phase, not a finished modular architecture. main.js remains 58,380 characters / 573 lines and still owns most shared state, scene setup, sensors, ground/map, UI, effects, updateSky() orchestration and frame loop. Stage 9 planet-ephemeris.js is very thin and should not become a precedent for micro-modularizing every helper. Keep existing modules; no rollback warranted. Pause further small calculation extractions and plan cohesive state-owning subsystems before moving sensor, ground, scene or UI code.
+
+  Existing parity checks used deterministic Astronomy stubs. They demonstrate extraction parity under those stubs, not real Astronomy Engine behavior, scientific accuracy, rendering, sensor behavior, browser runtime or Android-device compatibility. Harnesses are not yet a durable automated test suite. Recommended next steps: create repeatable checks, obtain browser/device validation, then define clear subsystem ownership/lifecycle APIs and preserve frame ordering. No application source code was changed in this review.
+  Message End.
