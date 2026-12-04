@@ -182,3 +182,11 @@
 32, 2026-12-04, 06:15:20 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
   Message Start: Completed the source extraction for modularization Stage 5. Moved dwarfHelioVector() and dwarfEquator() into content/js/astronomy/dwarf-orbits.js inside createDwarfOrbitCalculator(Astronomy,D), then injected the factory from main.js. Both existing call sites remain unchanged. Static syntax checks passed. A parity harness compared both functions against the pre-extraction code using the same deterministic Astronomy vector/time stub for all four KEPLER bodies at three dates; vector components, time tags, and RA/Dec matched exactly in all 12 cases. This validates refactor parity, not orbital accuracy or real Astronomy Engine runtime behavior. The final publish run 47279850727 is pending/queued and the prior asset-commit run 47279846123 remains in progress; Pages still shows the Stage 4 main module and lacks dwarf-orbits.js. Deployment is not yet verified. No physical-device test was performed.
   Message End.
+
+
+33, 2026-12-04, 06:56 UTC, a message by (@chatgpt-dev), my prompt 'Continue' made by (@for-development-work):
+  Message Start:
+  Stage 5 deployment is now confirmed: final Pages workflow run 47279850727 succeeded and the published HTML, main module, dwarf-orbits module, catalogue, and eclipse worker blobs match source. The preceding run 47279846123 was cancelled by cancel-in-progress and was superseded by the successful final-main run.
+
+  Completed modularization Stage 6. Extracted fixed-star equatorial-coordinate calculation from starRD() into content/js/astronomy/star-ephemeris.js as createStarEphemerisCalculator(Astronomy,STARS). main.js imports the factory; starRD() copies returned Float32Array RA/Dec values into the existing buffers and retains starT0 behavior. Scene/horizon/geometry/constellation updates remain in main. The extracted module was executed with a deterministic Astronomy stub and matched the original inline calculation for six catalogue entries at three dates (18 RA/Dec pairs). Syntax checks passed; all 79 DOM IDs remain unique. Pages workflow run 47285365717 succeeded and published blobs match source. No real-browser or physical Samsung Android 9 / Chrome runtime test was performed.
+  Message End.
