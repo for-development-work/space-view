@@ -325,3 +325,11 @@
 
   Next, review camera acquisition in the context of the wider startup/permissions flow before selecting another boundary. Do not extract camera UI or compositing mechanically.
   Message End.
+
+
+50, 2026-12-04, 10:03:54.458, a message by (@chatgpt-dev), my prompt 'Debug panel reports ReferenceError: lab is not defined' made by (@for-development-work):
+  Message Start:
+  Traced the startup error to Stage 11E map-label extraction: the old map-only lab() helper was removed, but star-label initialization still called lab(). Updated it to use the existing app-level label() helper. Added a structural regression assertion and documented it in tests/README.md.
+
+  Fix commit c6fee8fc1520aeeb3481b4845179af82d607f710. Publish workflow 47312008569 succeeded, including its pre-publish test gate; deployed Pages js/main.js blob exactly matches the fixed source blob. The new regression-test commit followed the publish run, and no separate Actions run was returned for that test-only commit, so its CI execution is not confirmed. No browser or physical Samsung Android 9 / Chrome test was performed.
+  Message End.
