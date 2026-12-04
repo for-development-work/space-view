@@ -14,6 +14,7 @@ Current coverage:
 - Ordering of the classic Three.js and Astronomy Engine CDN scripts before the ES-module entry point.
 - Recursive resolution of local ES-module imports and module-relative worker assets.
 - Orientation sensor acquisition, Generic Sensor API fallback, device-orientation event registration, and sensor-listener cleanup.
+- Overpass building/road normalization, local-coordinate conversion, tag/name handling, and height bounds.
 - Static celestial catalogue integrity (body metadata, Galilean moons, Kepler elements, orbital periods, star coordinates and constellation indices).
 
 ## Astronomy module regression checks
