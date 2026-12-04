@@ -50,3 +50,15 @@ The new static rule catches undeclared identifiers, including stale or misspelle
 
 ## Recommended Stage 12B
 Add a headless-browser startup and first-frame smoke test. Use a controlled local server and deterministic mocks for geolocation, orientation sensors, and external map/reverse-geocoding requests. Capture Playwright `pageerror`, console errors and `unhandledrejection`; assert the application module starts and several animation frames progress. Keep this separate from the fast Node unit tests. Such a test is still not equivalent to physical Samsung Android 9 / Chrome validation.
+
+
+## Stage 12A follow-up — defect found and corrected by lint
+The first CI run passed all 49 Node tests but ESLint found `buildMapGeometry` undefined at main.js:249. The app imported `createMapGeometryBuilder` but had never called the factory. This would fail when a successful location/Overpass response reached map construction. Fixed by initializing `const buildMapGeometry=createMapGeometryBuilder(THREE)` beside the map resource owners. Added a structural regression test for both initialization and awaited invocation.
+
+Fix commit: `5e03fcf42d53a3f50afa6cf3a0bbb7f92085a7e5`.
+Test commit: `f7fcce197dd67f440d7046285d3a9a93d81d8078`.
+README commit: `bc8c6bb6713121e79d36991bb67c285ebc27a246`.
+
+Publish workflow [47315305087](https://github.com/for-development-work/space-view/actions/runs/47315305087) passed the combined check: 49/49 Node tests, zero failures, and ESLint no-undef with no reported errors. The Pages publish step succeeded. Re-fetched deployed Pages `js/main.js` blob SHA `3aecb58f75e5f0b63bc9dbc4e5e1fdf21b864937` exactly matches canonical source. The separate test workflow was still marked in progress when last checked; the publish workflow's own combined-check step is the confirmed successful gate.
+
+This validates the static check and deployment, not actual browser map rendering, live Overpass behavior, or physical Samsung Android 9 / Chrome. Next layer remains a controlled headless-browser startup/first-frame test that captures page errors and unhandled rejections.
